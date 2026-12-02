@@ -1,0 +1,2442 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: Munim — Retail Intelligence API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: auth
+    description: Authentication
+  - name: network
+    description: Network-level analytics
+  - name: stores
+    description: Store operations
+  - name: drops
+    description: Product drop / range analytics
+  - name: inventory
+    description: Inventory aging
+  - name: campaigns
+    description: Campaign attribution
+  - name: ask
+    description: Ask-anything chat
+  - name: targets
+    description: Store monthly targets
+  - name: pulse-config
+    description: Pulse configuration and backtest
+  - name: boards
+    description: Board and card composability model
+  - name: cards
+    description: Card template library
+  - name: metric-requests
+    description: Metric dictionary change requests
+
+paths:
+  /auth/register:
+    post:
+      operationId: authRegister
+      tags: [auth]
+      summary: Register a new user account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuthCredentials"
+      responses:
+        "201":
+          description: User created and session started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthUser"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthError"
+        "409":
+          description: Email already registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthError"
+
+  /auth/login:
+    post:
+      operationId: authLogin
+      tags: [auth]
+      summary: Log in with email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuthCredentials"
+      responses:
+        "200":
+          description: Session started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthUser"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthError"
+
+  /auth/logout:
+    post:
+      operationId: authLogout
+      tags: [auth]
+      summary: Destroy the current session
+      responses:
+        "204":
+          description: Session destroyed
+
+  /auth/me:
+    get:
+      operationId: authMe
+      tags: [auth]
+      summary: Return the currently authenticated user
+      responses:
+        "200":
+          description: Authenticated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthUser"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthError"
+
+  /auth/brands:
+    get:
+      operationId: authBrands
+      tags: [auth]
+      summary: Every brand this deployment serves, for a super admin's brand switcher
+      responses:
+        "200":
+          description: Brands, demo first, and the one being acted in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BrandList"
+        "403":
+          description: Not a super admin
+
+  /auth/acting-brand:
+    post:
+      operationId: authSetActingBrand
+      tags: [auth]
+      summary: Act in another brand (or the demo) for this session — super admins only, logged
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ActingBrandInput"
+      responses:
+        "200":
+          description: The brand now acted in (null = the account's own)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActingBrand"
+        "400":
+          description: Not a brand this deployment serves
+        "403":
+          description: Not a super admin
+
+  /demo/enter:
+    get:
+      operationId: demoEnter
+      tags: [auth]
+      summary: Start a read-only guest visit to the full app on the demo brand
+      description: >
+        "Explore the full demo app". Starts a guest session bound to the demo
+        brand only (never a real brand), read-only on the server (every write
+        but asking a question and opening the guest's own conversations is
+        403 with code demo_read_only; WhatsApp surfaces are 403
+        demo_coming_soon), with live Ask capped per visitor and per day. The
+        visit lasts DEMO_GUEST_TTL_HOURS (24). Redirects to the app home; to
+        /demo when the guest entry is off or the day's new-visitor cap is
+        reached. The web path /demo/enter redirects here.
+      responses:
+        "302":
+          description: Redirect to the app home (or /demo)
+        "429":
+          description: Too many visits from this address in a minute
+    post:
+      operationId: demoEnterPost
+      tags: [auth]
+      summary: Same as GET /demo/enter
+      responses:
+        "302":
+          description: Redirect to the app home (or /demo)
+        "429":
+          description: Too many visits from this address in a minute
+
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /brand:
+    get:
+      operationId: getBrand
+      tags: [health]
+      summary: The brand this instance serves (MUNIM_BRAND_DIR), or null in legacy mode
+      description: >
+        Public, like /healthz: the sidebar logo and app name read it, and it
+        carries no data. `brand` is null when no brand folder is loaded (the
+        legacy deployment), which keeps the built-in mark.
+      responses:
+        "200":
+          description: The loaded brand, or null
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BrandResponse"
+
+  /network/summary:
+    get:
+      operationId: getNetworkSummary
+      tags: [network]
+      summary: Network-wide KPI summary for the founder view
+      responses:
+        "200":
+          description: Network summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NetworkSummary"
+
+  /network/pulse:
+    get:
+      operationId: getNetworkPulse
+      tags: [network]
+      summary: Daily pulse for all stores — morning briefing data
+      responses:
+        "200":
+          description: List of store pulses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StorePulse"
+
+  /stores:
+    get:
+      operationId: listStores
+      tags: [stores]
+      summary: List all stores
+      responses:
+        "200":
+          description: List of stores
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Store"
+
+  /stores/{storeId}:
+    get:
+      operationId: getStore
+      tags: [stores]
+      summary: Get a single store
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Store"
+
+  /stores/{storeId}/daily:
+    get:
+      operationId: getStoreDailyMetrics
+      tags: [stores]
+      summary: 30-day daily metrics for a store (sales, bills, avg bill)
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Daily metrics array
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DailyMetric"
+
+  /stores/{storeId}/hourly:
+    get:
+      operationId: getStoreHourlyMetrics
+      tags: [stores]
+      summary: Hourly billing rhythm vs roster for a store
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Hourly data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HourlyMetric"
+
+  /stores/compare:
+    get:
+      operationId: compareStores
+      tags: [stores]
+      summary: Store-vs-store comparison for a category or SKU
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Comparison data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoreComparison"
+
+  /drops:
+    get:
+      operationId: listDrops
+      tags: [drops]
+      summary: List all product drops/ranges
+      responses:
+        "200":
+          description: List of drops
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Drop"
+
+  /drops/{dropId}/sellthrough:
+    get:
+      operationId: getDropSellthrough
+      tags: [drops]
+      summary: Sell-through by store for a given drop
+      parameters:
+        - name: dropId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Sell-through data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DropSellthrough"
+
+  /inventory/aging:
+    get:
+      operationId: getInventoryAging
+      tags: [inventory]
+      summary: Inventory aging — cash frozen on shelves by store and SKU
+      responses:
+        "200":
+          description: Aging inventory
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventoryAging"
+
+  /campaigns:
+    get:
+      operationId: listCampaigns
+      tags: [campaigns]
+      summary: List all campaigns
+      responses:
+        "200":
+          description: Campaigns
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Campaign"
+
+  /campaigns/{campaignId}:
+    get:
+      operationId: getCampaign
+      tags: [campaigns]
+      summary: Full campaign attribution detail with holdout comparison
+      parameters:
+        - name: campaignId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Campaign detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CampaignDetail"
+
+  /targets:
+    get:
+      operationId: listTargets
+      tags: [targets]
+      summary: List all store targets
+      responses:
+        "200":
+          description: All target entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TargetEntry"
+
+  /targets/{storeId}/{metric}/{period}:
+    put:
+      operationId: putTarget
+      tags: [targets]
+      summary: Set a single store target
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: metric
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [revenue, bills, avgBill]
+        - name: period
+          in: path
+          required: true
+          schema:
+            type: string
+            description: "YYYY-MM format"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TargetValueInput"
+      responses:
+        "200":
+          description: Updated target entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TargetEntry"
+
+  /pulse-config/{id}/backtest:
+    post:
+      operationId: backtestPulseConfig
+      tags: [pulse-config]
+      summary: Simulate how often a tile's fire condition would have fired in the last 30 days
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Backtest result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BacktestResult"
+        "422":
+          description: Fire condition has no simulatable threshold
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BacktestError"
+
+  /semantic-layer:
+    get:
+      operationId: getSemanticLayer
+      tags: [metric-requests]
+      summary: Metric dictionary — all tables and their metric definitions
+      responses:
+        "200":
+          description: Semantic layer tables and metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SemanticLayerResponse"
+
+  /capabilities:
+    get:
+      operationId: getCapabilities
+      tags: [boards]
+      summary: What this brand's data can feed — null in legacy mode
+      description: >
+        Brand capability gating (d2c brand contract §1). Null when the
+        deployment has no capabilities.json (legacy: nothing is hidden).
+        Otherwise the brand's flags and per-metric statuses plus the built-in
+        boards and tiles it does not see, computed server-side from the tile
+        declarations. Hidden, never zero.
+      responses:
+        "200":
+          description: The brand's capability view, or null
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/CapabilityView"
+                  - type: "null"
+
+  /ask/presets:
+    get:
+      operationId: getAskPresets
+      tags: [ask]
+      summary: The ready-made questions this brand's data can answer — null in legacy mode
+      description: >
+        One list per surface (Ask landing, board, tile, pulse, new board, board
+        dock, actions dock, tour, dock example, WhatsApp), from the brand's
+        semantic_overlay.json sample_questions and a built-in brand-safe set,
+        each kept only when it maps to a computable metric for the brand and
+        names nothing the brand does not have (features/ask/preset-questions.ts).
+        `presets` is null with no brand folder (live Munim, the demo): the web
+        app keeps its built-in lists.
+      responses:
+        "200":
+          description: The preset questions by surface, or null
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AskPresetsResponse"
+
+  /boards:
+    get:
+      operationId: listBoards
+      tags: [boards]
+      summary: List all boards (summaries, no card detail)
+      responses:
+        "200":
+          description: Board summaries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BoardSummary"
+    post:
+      operationId: createBoard
+      tags: [boards]
+      summary: Create a new board
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBoardInput"
+      responses:
+        "201":
+          description: Created board
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Board"
+
+  /boards/suggest:
+    post:
+      operationId: suggestBoardTargets
+      tags: [boards]
+      summary: Ranked boards a card could go on, for the board picker
+      description: >
+        Runs as the requesting user: only boards the user can edit are
+        returned, and a private board of someone else is never seen. Ranking —
+        the board named in the question, the conversation's origin board, the
+        boards with the most similar ask-added tiles (at most 20 boards read),
+        pinned, WIP. Writes nothing. Registered before /boards/{id}.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SuggestBoardTargetsInput"
+      responses:
+        "200":
+          description: Ranked suggestions, best first
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BoardTargetSuggestionList"
+        "400":
+          description: cardSpec.title missing
+
+  /boards/{id}:
+    get:
+      operationId: getBoard
+      tags: [boards]
+      summary: Get a board with its card specs
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Board detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Board"
+        "404":
+          description: Not found
+    put:
+      operationId: updateBoard
+      tags: [boards]
+      summary: Update a board
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateBoardInput"
+      responses:
+        "200":
+          description: Updated board
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Board"
+
+  /cards:
+    get:
+      operationId: listCards
+      tags: [cards]
+      summary: List all available card templates
+      responses:
+        "200":
+          description: Card templates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CardTemplate"
+
+  /semantic-layer/metric-requests/suggested:
+    get:
+      operationId: getSuggestedMetrics
+      tags: [metric-requests]
+      summary: The rawSpec promotion queue — metrics Ask keeps composing that the dictionary lacks
+      description: >
+        Dictionary-miss rawSpecs Ask Munim executed in the trailing window,
+        aggregated by formula shape (real table, aggregation, column,
+        preAggregate shape, divideBy, latestOnly — never filter values,
+        dates or dimension) and ranked by distinct questions. Each item
+        carries a DRAFT definition in the munim-add-metric shape for a
+        person to review; nothing is registered by code (approve-first).
+        Empty when the ledger cannot be read.
+      parameters:
+        - name: minQuestions
+          in: query
+          required: false
+          schema:
+            type: number
+          description: Keep gaps asked in at least this many distinct questions (default 2).
+        - name: days
+          in: query
+          required: false
+          schema:
+            type: number
+          description: Trailing window in days (default 30, max 365).
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: number
+          description: Maximum items (default 20, max 100).
+      responses:
+        "200":
+          description: Ranked suggestions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuggestedMetricsResponse"
+
+  /semantic-layer/metric-requests:
+    get:
+      operationId: listMetricRequests
+      tags: [metric-requests]
+      summary: List every request for a metric that does not exist yet
+      description: >
+        Newest first. A change to an EXISTING metric lives on that metric's
+        own changelog row (`/semantic-layer/dictionary/{id}/requests`); this
+        list is the new-metric queue.
+      responses:
+        "200":
+          description: Metric requests
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MetricRequest"
+    post:
+      operationId: createMetricRequest
+      tags: [metric-requests]
+      summary: Request a metric that does not exist yet
+      description: >
+        Files the request; registers nothing (a person takes it through the
+        munim-add-metric skill). With `sourceGapKey`, one open request per
+        gap key — a second is refused with 409 pointing at the existing one,
+        so the suggestions list can say "already requested".
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MetricRequestInput"
+      responses:
+        "201":
+          description: Created request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MetricRequest"
+        "400":
+          description: description missing or requestType unknown
+        "409":
+          description: An open request already cites this sourceGapKey
+
+  /semantic-layer/metric-requests/{id}:
+    patch:
+      operationId: reviewMetricRequest
+      tags: [metric-requests]
+      summary: Approve or reject a draft metric (admin)
+      description: >
+        Admin-only. Approving registers nothing — the daily job merges
+        approved drafts into the semantic layer. Only an open (pending or
+        acknowledged) request can be reviewed.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MetricRequestReview"
+      responses:
+        "200":
+          description: The reviewed request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MetricRequest"
+        "400":
+          description: status is not approved or rejected
+        "403":
+          description: Not an admin
+        "404":
+          description: No such request
+        "409":
+          description: Already reviewed
+
+  /ask:
+    post:
+      operationId: askQuestion
+      tags: [ask]
+      summary: Ask-anything natural language query
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AskInput"
+      responses:
+        "200":
+          description: Answer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AskAnswer"
+        "403":
+          description: A visitor-demo guest asked with live questions off, an attachment or a skill save.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DemoRefusal"
+        "429":
+          description: A visitor-demo guest has used today's demo questions (per visitor, per address or the demo's day).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DemoRefusal"
+        "503":
+          description: >
+            No answer was produced (the model or the Data Service failed). Not
+            persisted as a reply. Carries the run's runId when the run was
+            checkpointed (ASK_CHECKPOINTER=postgres), for POST /ask/resume.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AskFailure"
+
+  /ask/resume:
+    post:
+      operationId: resumeAsk
+      tags: [ask]
+      summary: Retry a failed answer from its LangGraph checkpoint
+      description: >
+        Continues a FAILED run at the node that failed, with the plan and the
+        gathered data intact (the planner and executor do not run again).
+        Needs ASK_CHECKPOINTER=postgres. The run must belong to the caller's
+        thread and the thread's last message must be its unanswered question.
+        Streams like POST /ask when called with ?stream=1 or
+        Accept text/event-stream (stage events, then result or error). The
+        answer is persisted into the conversation exactly as POST /ask does.
+        Nothing to resume is answered as JSON before any stream opens (404 /
+        409) — the client then re-asks the question.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AskResumeInput"
+      responses:
+        "200":
+          description: The resumed answer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AskAnswer"
+        "400":
+          description: Malformed runId, or a threadId that is not the run's
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AskFailure"
+        "404":
+          description: "No checkpoint for the run, or not the caller's thread (reason: no-checkpoint)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AskFailure"
+        "409":
+          description: "No checkpointer on this server (resume-unavailable), the question already answered (answered), or the run belongs to an earlier question (stale-run)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AskFailure"
+        "503":
+          description: The resumed run failed again; runId is set when it can be resumed once more
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AskFailure"
+
+  /ask/inflight:
+    post:
+      operationId: getAskInflight
+      tags: [ask]
+      summary: Where this thread's latest ask stands, after the answer stream dropped
+      description: >
+        The client calls this when the answer stream of POST /ask?stream=1
+        broke before its result arrived (a phone backgrounding the tab, a
+        network switch). The run keeps going on the server, and its answer is
+        saved into the conversation, so the client waits on this and then reads
+        the reply from the conversation. Kept in the API process's memory for
+        15 minutes; `none` means this process has no record of it (unknown
+        thread, another question since, expired, or another machine). A POST
+        so the question never sits in a logged URL.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [threadId, question]
+              properties:
+                threadId:
+                  type: string
+                question:
+                  type: string
+                  description: The question asked; another question's state is never returned.
+      responses:
+        "200":
+          description: The ask's state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AskInflight"
+        "400":
+          description: threadId or question missing
+
+  /ask/cancel:
+    post:
+      operationId: cancelAsk
+      tags: [ask]
+      summary: Cancel this thread's running ask
+      description: >
+        The user pressed Cancel. Stops the run at its next step (no new model
+        call is sent) and its answer is not saved. Closing the stream alone no
+        longer cancels: a dropped connection keeps the run going.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [threadId]
+              properties:
+                threadId:
+                  type: string
+      responses:
+        "200":
+          description: Whether a running ask was cancelled
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [cancelled]
+                properties:
+                  cancelled:
+                    type: boolean
+
+components:
+  schemas:
+    AskInflight:
+      type: object
+      required: [state]
+      properties:
+        state:
+          type: string
+          enum: [running, answered, failed, cancelled, none]
+        runId:
+          type: string
+          description: A failed run's checkpoint id, for POST /ask/resume.
+        error:
+          type: string
+          description: A failed run's message for the reader.
+    CapabilityMetric:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [yes, partial, no]
+        unblocker:
+          type: string
+          description: What would make an unavailable metric available.
+
+    CapabilityView:
+      type: object
+      required: [brandId, flags, metrics, hiddenBoards, hiddenTiles]
+      properties:
+        brandId:
+          type: string
+        flags:
+          type: object
+          description: Brand flags (stock_reliable, has_physical_stores, has_sessions, has_customer_ids, has_forecast, has_targets).
+          additionalProperties:
+            type: boolean
+        metrics:
+          type: object
+          description: Per `table.metric` status. A metric missing here is unavailable.
+          additionalProperties:
+            $ref: "#/components/schemas/CapabilityMetric"
+        hiddenBoards:
+          type: array
+          items:
+            type: string
+        hiddenTiles:
+          type: array
+          description: tileRefs ("boardSlug:tile") this brand does not see.
+          items:
+            type: string
+
+    AuthCredentials:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+
+    AuthUser:
+      type: object
+      required: [id, email]
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        isAdmin:
+          type: boolean
+          description: May administer the brand being viewed — a super admin, or that brand's own admin (two-tier admin).
+        isSuperAdmin:
+          type: boolean
+          description: Deployment-wide admin (the demo and every brand); sees the brand switcher.
+        brandRole:
+          type: string
+          nullable: true
+          description: The role d2c sign-in sent for the user's brand ("admin" | "viewer"), or null.
+        actingBrandId:
+          type: string
+          nullable: true
+          description: The brand a super admin chose to act in (POST /auth/acting-brand), or null for their own.
+        guest:
+          $ref: "#/components/schemas/DemoGuest"
+
+    BrandOption:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+
+    BrandList:
+      type: object
+      required: [brands, actingBrandId, ownBrandId]
+      properties:
+        brands:
+          type: array
+          items:
+            $ref: "#/components/schemas/BrandOption"
+        actingBrandId:
+          type: string
+          nullable: true
+        ownBrandId:
+          type: string
+          nullable: true
+          description: The brand the account itself runs as (users.brand_id, else default_brand_id, else the demo); null when this deployment does not hold it. The switcher names it on "Your own" instead of listing it twice.
+
+    ActingBrandInput:
+      type: object
+      properties:
+        brandId:
+          type: string
+          nullable: true
+          description: A brand this deployment serves (or "demo"); null returns to the account's own brand.
+
+    ActingBrand:
+      type: object
+      required: [actingBrandId]
+      properties:
+        actingBrandId:
+          type: string
+          nullable: true
+
+    DemoGuest:
+      type: object
+      description: Present only for a visitor-demo guest session (GET /demo/enter).
+      required: [expiresAt, askEnabled, questionsPerDay, contactUrl]
+      properties:
+        expiresAt:
+          type: string
+          format: date-time
+        askEnabled:
+          type: boolean
+        questionsPerDay:
+          type: number
+        questionsLeft:
+          type: number
+          nullable: true
+          description: Live questions left today; null when the count could not be read.
+        contactUrl:
+          type: string
+          description: The website's check-up form, DEMO_CONTACT_URL ("Ask Abhishek for your own store").
+
+    DemoRefusal:
+      type: object
+      description: >
+        A visitor-demo guest was refused: demo_read_only (a write),
+        demo_coming_soon (WhatsApp), demo_ask_limit (today's live questions are
+        used), demo_ask_off (live questions paused), demo_expired (the visit ended).
+      required: [error, code, demo]
+      properties:
+        error:
+          type: string
+        code:
+          type: string
+          enum: [demo_read_only, demo_coming_soon, demo_ask_limit, demo_ask_off, demo_expired, demo_unavailable]
+        demo:
+          type: boolean
+        limit:
+          type: string
+          enum: [visitor, address, daily]
+        sampleQuestions:
+          type: array
+          items:
+            type: object
+            required: [id, question]
+            properties:
+              id:
+                type: string
+              question:
+                type: string
+        contactUrl:
+          type: string
+
+    AuthError:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+
+    BrandProfile:
+      type: object
+      required: [brandId, displayName, shortName, description, logoUrl, storeCount]
+      properties:
+        brandId:
+          type: string
+        displayName:
+          type: string
+        shortName:
+          type: string
+        description:
+          type: ["string", "null"]
+        logoUrl:
+          type: ["string", "null"]
+        storeCount:
+          type: number
+        source:
+          type: ["string", "null"]
+          description: >
+            The commerce platform the brand's sales come from (brand.json
+            `source`, e.g. "shopify"), or null. Names the channel in the
+            single-channel note ("Overall = Online store (Shopify) …").
+
+    BrandResponse:
+      type: object
+      required: [brand]
+      properties:
+        brand:
+          oneOf:
+            - $ref: "#/components/schemas/BrandProfile"
+            - type: "null"
+        controlPlaneUrl:
+          type: ["string", "null"]
+          description: >
+            Origin of the d2c control plane (Settings, Business profile,
+            Sources, People) for a brand user's "Store settings & sources"
+            link: CONTROL_PLANE_URL, else MUNIM_D2C_URL's origin. Null when
+            `brand` is null (legacy, the demo) or neither is set.
+
+    AskPresetsResponse:
+      type: object
+      required: [presets]
+      properties:
+        presets:
+          oneOf:
+            - $ref: "#/components/schemas/AskPresets"
+            - type: "null"
+
+    AskPresets:
+      type: object
+      required: [landing, board, tile, pulse, newBoard, boardEdit, actions, tour, dockExample, whatsapp]
+      properties:
+        landing: { type: array, items: { type: string } }
+        board: { type: array, items: { type: string } }
+        tile: { type: array, items: { type: string } }
+        pulse: { type: array, items: { type: string } }
+        newBoard: { type: array, items: { type: string } }
+        boardEdit: { type: array, items: { type: string } }
+        actions: { type: array, items: { type: string } }
+        tour: { type: array, items: { type: string } }
+        dockExample: { type: array, items: { type: string } }
+        whatsapp: { type: array, items: { type: string } }
+
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+
+    BacktestResult:
+      type: object
+      required: [firedCount, dates, fireCondition]
+      properties:
+        firedCount:
+          type: number
+        dates:
+          type: array
+          items:
+            type: string
+        threshold:
+          type: number
+          nullable: true
+        fireCondition:
+          type: string
+        note:
+          type: string
+          nullable: true
+
+    BacktestError:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+
+    TargetEntry:
+      type: object
+      required: [storeId, metric, period, value]
+      properties:
+        storeId:
+          type: string
+        metric:
+          type: string
+          enum: [revenue, bills, avgBill]
+        period:
+          type: string
+          description: "YYYY-MM"
+        value:
+          type: number
+
+    TargetValueInput:
+      type: object
+      required: [value]
+      properties:
+        value:
+          type: number
+
+    NetworkSummary:
+      type: object
+      required:
+        - reportDateLabel
+        - baselineWeekday
+        - totalSalesYesterday
+        - totalBillsYesterday
+        - avgBillNetwork
+        - salesVs4wkAvgPct
+        - topStore
+        - bottomStore
+        - storesAboveAvg
+        - storesBelowAvg
+        - networkSalesLast30d
+        - totalSkusAtRisk
+        - cashFrozenTotal
+      properties:
+        reportDateLabel:
+          type: string
+          description: Human-readable date label, e.g. "Yesterday, Sat 8 Aug"
+        baselineWeekday:
+          type: string
+          description: The weekday name of the reported date, e.g. "Saturday"
+        totalSalesYesterday:
+          type: number
+        totalBillsYesterday:
+          type: number
+        avgBillNetwork:
+          type: number
+        salesVs4wkAvgPct:
+          type: ["number", "null"]
+          description: vs 4-week same-weekday baseline; null when no baseline exists (date gap)
+        baselineDays:
+          type: number
+          description: Distinct prior same-weekday dates behind the 4-week baseline; 0 = date gap
+        storesReporting:
+          type: number
+          description: Stores that reported a row for the latest date
+        storesExpected:
+          type: number
+          description: Total stores expected to report
+        topStore:
+          type: string
+        bottomStore:
+          type: string
+        storesAboveAvg:
+          type: number
+        storesBelowAvg:
+          type: number
+        networkSalesLast30d:
+          type: array
+          items:
+            $ref: "#/components/schemas/DailySalesPoint"
+        totalSkusAtRisk:
+          type: number
+        cashFrozenTotal:
+          type: number
+        mtdActual:
+          type: number
+          nullable: true
+          description: Month-to-date actual sales (network total)
+        mtdTarget:
+          type: number
+          nullable: true
+          description: Month-to-date target pace (prorated monthly target)
+        mtdPct:
+          type: number
+          nullable: true
+          description: mtdActual / mtdTarget × 100
+
+    DailySalesPoint:
+      type: object
+      required: [date, sales]
+      properties:
+        date:
+          type: string
+        sales:
+          type: number
+
+    StorePulse:
+      type: object
+      required:
+        - storeId
+        - storeName
+        - location
+        - salesYesterday
+        - billsYesterday
+        - avgBill
+        - salesVs4wkAvgPct
+        - billsVs4wkAvgPct
+        - avgBillVs4wkAvgPct
+        - slippageHours
+        - topAlert
+        - alertType
+        - syncStatus
+      properties:
+        storeId:
+          type: string
+        storeName:
+          type: string
+        location:
+          type: string
+        salesYesterday:
+          type: number
+        billsYesterday:
+          type: number
+        avgBill:
+          type: number
+        salesVs4wkAvgPct:
+          type: ["number", "null"]
+          description: vs 4-week same-weekday baseline; null when this store has no baseline (date gap)
+        billsVs4wkAvgPct:
+          type: ["number", "null"]
+        avgBillVs4wkAvgPct:
+          type: ["number", "null"]
+        baselineDays:
+          type: number
+          description: Distinct prior same-weekday dates behind this store's baseline; 0 = date gap
+        slippageHours:
+          type: ["string", "null"]
+        topAlert:
+          type: ["string", "null"]
+        alertType:
+          type: string
+          enum: [critical, warning, positive, neutral]
+          description: Semantic classification of topAlert — drives colour coding in the UI
+        syncStatus:
+          type: string
+          enum: [synced, stale, error]
+        monthlyTarget:
+          type: number
+          nullable: true
+          description: Monthly revenue target for this store
+        mtdActual:
+          type: number
+          nullable: true
+          description: Month-to-date actual sales
+        mtdTarget:
+          type: number
+          nullable: true
+          description: Month-to-date target pace (prorated)
+        mtdPct:
+          type: number
+          nullable: true
+          description: mtdActual / mtdTarget × 100
+        group:
+          type: string
+          nullable: true
+          enum: [needs_you, watch, running_well]
+          description: Attention grouping derived from variance + target signals
+
+    Store:
+      type: object
+      required: [id, name, location, zone, openDate, sqft, staffCount]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        location:
+          type: string
+        zone:
+          type: string
+        openDate:
+          type: string
+        sqft:
+          type: number
+        staffCount:
+          type: number
+
+    DailyMetric:
+      type: object
+      required: [date, sales, bills, avgBill, vs4wkAvgPct]
+      properties:
+        date:
+          type: string
+        sales:
+          type: number
+        bills:
+          type: number
+        avgBill:
+          type: number
+        vs4wkAvgPct:
+          type: number
+
+    HourlyMetric:
+      type: object
+      required: [hour, label, bills, staffOnShift, expectedBills]
+      properties:
+        hour:
+          type: number
+        label:
+          type: string
+        bills:
+          type: number
+        staffOnShift:
+          type: number
+        expectedBills:
+          type: number
+
+    StoreComparison:
+      type: object
+      required: [category, stores, insight]
+      properties:
+        category:
+          type: string
+        insight:
+          type: string
+        stores:
+          type: array
+          items:
+            $ref: "#/components/schemas/StoreCompareRow"
+
+    StoreCompareRow:
+      type: object
+      required: [storeId, storeName, salesPerSqft, sellthroughPct, avgBill, attachRate]
+      properties:
+        storeId:
+          type: string
+        storeName:
+          type: string
+        salesPerSqft:
+          type: number
+        sellthroughPct:
+          type: number
+        avgBill:
+          type: number
+        attachRate:
+          type: number
+
+    Drop:
+      type: object
+      required: [id, name, launchDate, totalSkus, rangeEndDate, daysLive, status]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        launchDate:
+          type: string
+        rangeEndDate:
+          type: string
+        totalSkus:
+          type: number
+        daysLive:
+          type: number
+        status:
+          type: string
+          enum: [active, closed]
+
+    DropSellthrough:
+      type: object
+      required: [dropId, dropName, daysLive, skuBreakdown, byStore]
+      properties:
+        dropId:
+          type: string
+        dropName:
+          type: string
+        daysLive:
+          type: number
+        skuBreakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/SkuSellthroughRow"
+        byStore:
+          type: array
+          items:
+            $ref: "#/components/schemas/StoreSellthroughRow"
+
+    SkuSellthroughRow:
+      type: object
+      required: [skuId, skuName, category, networkSellthroughPct, unitsSold, unitsLeft, cashAtRisk]
+      properties:
+        skuId:
+          type: string
+        skuName:
+          type: string
+        category:
+          type: string
+        networkSellthroughPct:
+          type: number
+        unitsSold:
+          type: number
+        unitsLeft:
+          type: number
+        cashAtRisk:
+          type: number
+
+    StoreSellthroughRow:
+      type: object
+      required: [storeId, storeName, sellthroughPct, flyingSkus, dyingSkus]
+      properties:
+        storeId:
+          type: string
+        storeName:
+          type: string
+        sellthroughPct:
+          type: number
+        flyingSkus:
+          type: number
+        dyingSkus:
+          type: number
+
+    InventoryAging:
+      type: object
+      required: [summary, byStore, byCategory]
+      properties:
+        summary:
+          $ref: "#/components/schemas/AgingSummary"
+        byStore:
+          type: array
+          items:
+            $ref: "#/components/schemas/StoreAgingRow"
+        byCategory:
+          type: array
+          items:
+            $ref: "#/components/schemas/CategoryAgingRow"
+
+    AgingSummary:
+      type: object
+      required: [frozen30d, frozen60d, frozen90d, totalFrozenValue, totalSkusAtRisk]
+      properties:
+        frozen30d:
+          type: number
+        frozen60d:
+          type: number
+        frozen90d:
+          type: number
+        totalFrozenValue:
+          type: number
+        totalSkusAtRisk:
+          type: number
+
+    StoreAgingRow:
+      type: object
+      required: [storeId, storeName, skusOver30d, skusOver60d, skusOver90d, frozenValue]
+      properties:
+        storeId:
+          type: string
+        storeName:
+          type: string
+        skusOver30d:
+          type: number
+        skusOver60d:
+          type: number
+        skusOver90d:
+          type: number
+        frozenValue:
+          type: number
+
+    CategoryAgingRow:
+      type: object
+      required: [category, skusOver30d, skusOver60d, skusOver90d, frozenValue]
+      properties:
+        category:
+          type: string
+        skusOver30d:
+          type: number
+        skusOver60d:
+          type: number
+        skusOver90d:
+          type: number
+        frozenValue:
+          type: number
+
+    Campaign:
+      type: object
+      required: [id, name, sentDate, channel, recipientCount, offerType, status]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        sentDate:
+          type: string
+        channel:
+          type: string
+        recipientCount:
+          type: number
+        offerType:
+          type: string
+        status:
+          type: string
+          enum: [active, completed]
+
+    CampaignDetail:
+      type: object
+      required:
+        - id
+        - name
+        - sentDate
+        - recipientCount
+        - deliveryRate
+        - openRate
+        - matchRate
+        - treated
+        - holdout
+        - incrementalRevenue
+        - revenuePerThousandSent
+        - costPerIncrementalRupee
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        sentDate:
+          type: string
+        recipientCount:
+          type: number
+        deliveryRate:
+          type: number
+        openRate:
+          type: number
+        matchRate:
+          type: number
+        treated:
+          $ref: "#/components/schemas/CampaignGroup"
+        holdout:
+          $ref: "#/components/schemas/CampaignGroup"
+        incrementalRevenue:
+          type: number
+        revenuePerThousandSent:
+          type: number
+        costPerIncrementalRupee:
+          type: number
+
+    CampaignGroup:
+      type: object
+      required: [count, purchaseRate, avgBasket, totalRevenue]
+      properties:
+        count:
+          type: number
+        purchaseRate:
+          type: number
+        avgBasket:
+          type: number
+        totalRevenue:
+          type: number
+
+    CardTemplate:
+      type: object
+      required: [id, title, metricIds, scope, vizType]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        metricIds:
+          type: array
+          items:
+            type: string
+        scope:
+          type: string
+          enum: [network, store_all, region]
+        vizType:
+          type: string
+          enum: [kpi, table, chart, comparison, mixed]
+
+    CardSpec:
+      type: object
+      required: [id, title, metricIds, scope, vizType]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        metricIds:
+          type: array
+          items:
+            type: string
+        scope:
+          type: string
+        vizType:
+          type: string
+
+    BoardSummary:
+      type: object
+      required: [id, slug, title, icon, description, order, isSystem, createdAt, cardCount]
+      properties:
+        id:
+          type: string
+        slug:
+          type: string
+        title:
+          type: string
+        icon:
+          type: string
+        description:
+          type: string
+        order:
+          type: number
+        isSystem:
+          type: boolean
+        createdAt:
+          type: string
+        cardCount:
+          type: number
+
+    Board:
+      type: object
+      required: [id, slug, title, icon, description, order, isSystem, cards, createdAt]
+      properties:
+        id:
+          type: string
+        slug:
+          type: string
+        title:
+          type: string
+        icon:
+          type: string
+        description:
+          type: string
+        order:
+          type: number
+        isSystem:
+          type: boolean
+        createdAt:
+          type: string
+        cards:
+          type: array
+          items:
+            $ref: "#/components/schemas/CardSpec"
+
+    CreateBoardInput:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+        icon:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        cardIds:
+          type: array
+          items:
+            type: string
+        section:
+          type: string
+          enum: [trading, inventory, product, marketing, people]
+          description: The board's function label. Defaults to trading.
+        visibility:
+          type: string
+          enum: [public, private]
+          description: >
+            Defaults to public (boards are a team surface). The board picker's
+            "Only I can see this board" sends private.
+        askId:
+          type: string
+          description: The Ask answer whose proposal this board accepts (ask_llm_run.proposal_accepted).
+
+    UpdateBoardInput:
+      type: object
+      properties:
+        title:
+          type: string
+          nullable: true
+        icon:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        cardIds:
+          type: array
+          items:
+            type: string
+
+    MetricRequest:
+      type: object
+      required: [id, metricName, tableName, requestType, description, submittedAt, status]
+      properties:
+        id:
+          type: string
+        metricName:
+          type: string
+        tableName:
+          type: string
+        requestType:
+          type: string
+          enum: [formula_change, add_metric, rename, other]
+        description:
+          type: string
+        submittedAt:
+          type: string
+        status:
+          type: string
+          enum: [pending, acknowledged, approved, rejected]
+          description: A draft metric saved from Ask stays pending until an admin approves or rejects it; approved drafts are merged by the daily job.
+        sourceGapKey:
+          type: string
+          nullable: true
+          description: The rawspec_gap key this request was drafted from, when it came from the promotion queue.
+        draft:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/DraftMetric"
+          description: The draft definition as saved; null for a free-form ask.
+        submittedBy:
+          type: string
+          nullable: true
+        reviewedBy:
+          type: string
+          nullable: true
+        reviewedAt:
+          type: string
+          nullable: true
+        reviewNote:
+          type: string
+          nullable: true
+
+    MetricRequestReview:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [approved, rejected]
+        note:
+          type: string
+          nullable: true
+
+    DraftMetric:
+      type: object
+      description: >
+        A DRAFT definition in the munim-add-metric shape, rendered from a
+        recurring rawSpec for a person to review. Never registered by code.
+      required: [name, displayName, formulaDescription, unit, kind, spec]
+      properties:
+        name:
+          type: string
+          description: Suggested schema.ts name (snake_case from aggregation + column).
+        displayName:
+          type: string
+        formulaDescription:
+          type: string
+          description: The formula in words.
+        unit:
+          type: string
+          description: A guess from the column name — INR, %, count, days, ms or ratio — for the reviewer to confirm.
+        kind:
+          type: string
+          enum: [simple, ratio, registry]
+        spec:
+          type: object
+          additionalProperties: true
+          description: The executable formula shape as the planner ran it (table, aggregation, column, preAggregate shape, divideBy, latestOnly) — no filter values.
+
+    SuggestedMetric:
+      type: object
+      required: [key, table, aggregation, column, questions, users, uses, firstSeen, lastSeen, draft, alreadyRequested]
+      properties:
+        key:
+          type: string
+          description: The stable formula-shape key (rawspec-gap.ts gapKeyOf).
+        table:
+          type: string
+        aggregation:
+          type: string
+        column:
+          type: string
+        questions:
+          type: number
+          description: Distinct questions that composed this formula.
+        users:
+          type: number
+          description: Distinct users who asked them.
+        uses:
+          type: number
+          description: Executions of the formula.
+        firstSeen:
+          type: string
+        lastSeen:
+          type: string
+        exampleQuestion:
+          type: string
+          nullable: true
+          description: The most recent question's first 200 characters.
+        draft:
+          $ref: "#/components/schemas/DraftMetric"
+        alreadyRequested:
+          type: boolean
+          description: An open metric request already cites this key.
+
+    SuggestedMetricsResponse:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/SuggestedMetric"
+
+    SemanticMetricDef:
+      type: object
+      required: [name, displayName, formulaDescription, unit, baselineRule]
+      properties:
+        name:
+          type: string
+        displayName:
+          type: string
+        formulaDescription:
+          type: string
+        unit:
+          type: string
+        baselineRule:
+          type: string
+
+    SemanticTableDef:
+      type: object
+      required: [name, description, grain, metrics]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        grain:
+          type: string
+        metrics:
+          type: array
+          items:
+            $ref: "#/components/schemas/SemanticMetricDef"
+
+    SemanticLayerResponse:
+      type: object
+      required: [tables]
+      properties:
+        tables:
+          type: array
+          items:
+            $ref: "#/components/schemas/SemanticTableDef"
+
+    MetricRequestInput:
+      type: object
+      required: [description]
+      properties:
+        metricName:
+          type: string
+          nullable: true
+        tableName:
+          type: string
+          nullable: true
+        requestType:
+          type: string
+          nullable: true
+        description:
+          type: string
+        sourceGapKey:
+          type: string
+          nullable: true
+          description: Ties the request to the rawspec_gap key it was drafted from (one open request per key).
+        draft:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/DraftMetric"
+          description: The draft as shown to the requester, stored with the request for the reviewer.
+
+    AskInput:
+      type: object
+      required: [question]
+      properties:
+        question:
+          type: string
+        storeId:
+          type: ["string", "null"]
+
+    AskResumeInput:
+      type: object
+      required: [runId]
+      properties:
+        runId:
+          type: string
+          description: The runId a failed answer returned ("<threadId>/<uuid>").
+        threadId:
+          type: string
+          nullable: true
+          description: Optional; must equal the run's thread when given.
+
+    AskFailure:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+        reason:
+          type: string
+          description: >
+            request-failed | upstream-unavailable (the run failed);
+            no-checkpoint | resume-unavailable | answered | stale-run (nothing to resume).
+        retryable:
+          type: boolean
+        threadId:
+          type: string
+          nullable: true
+        runId:
+          type: string
+          description: >
+            Present when the failed run was checkpointed: send it to
+            POST /ask/resume to continue at the node that failed.
+
+    AskChartPoint:
+      type: object
+      required: [label, value]
+      properties:
+        label:
+          type: string
+        value:
+          type: number
+          description: The first series' value (the only series when chartSeries is absent)
+        values:
+          type: array
+          nullable: true
+          description: One value per chartSeries entry when the chart has 2+ series; values[0] equals value
+          items:
+            type: number
+
+    AskWorking:
+      type: object
+      required: [metricName, dateRange, filters, joinPath]
+      properties:
+        metricName:
+          type: string
+        dateRange:
+          type: string
+        filters:
+          type: string
+        joinPath:
+          type: string
+
+    AskMetricRef:
+      type: object
+      required: [table, metricName, displayLabel]
+      properties:
+        table:
+          type: string
+        metricName:
+          type: string
+        displayLabel:
+          type: string
+
+    AskReportSpec:
+      type: object
+      required: [name, shortDescription, grain, scheduleDescription, triggerRule, fireCondition, cadence, vizType, metrics]
+      properties:
+        name:
+          type: string
+        shortDescription:
+          type: string
+        grain:
+          type: string
+        scheduleDescription:
+          type: string
+        triggerRule:
+          type: string
+        fireCondition:
+          type: string
+        cadence:
+          type: string
+          enum: [daily, weekly, exception, bi-weekly, post-event]
+        vizType:
+          type: string
+          enum: [line, bar, stat_card, table]
+        metrics:
+          type: array
+          items:
+            $ref: "#/components/schemas/AskMetricRef"
+
+    AskAnswer:
+      type: object
+      required: [answer, confidence, sourceFunction, grain, answerType, working, spec]
+      properties:
+        answer:
+          type: string
+        confidence:
+          type: string
+          enum: [high, medium, low]
+        sourceFunction:
+          type: string
+        grain:
+          type: string
+        supportingData:
+          type: string
+          nullable: true
+        answerType:
+          type: string
+          enum: [prose, table, chart]
+          description: How the answer should be rendered — prose card, sortable table, or chart
+        chartType:
+          type: string
+          enum: [line, bar, hbar, stacked_bar, stacked_area]
+          nullable: true
+          description: >-
+            Chart type when answerType is chart. line and bar take 1-3 series (2+ = two lines /
+            grouped bars, e.g. actual vs baseline); hbar is a ranking; stacked_bar and stacked_area
+            stack 2-6 parts of one whole (per entity / over time). Never pie, donut, 3D or dual axis.
+        chartSeries:
+          type: array
+          nullable: true
+          description: Series names when the chart has 2+ series (first = the primary measure); absent for one series
+          items:
+            type: string
+        tableData:
+          type: array
+          nullable: true
+          description: Row objects for table rendering
+          items:
+            type: object
+            additionalProperties: true
+        tableColumns:
+          type: array
+          nullable: true
+          description: >-
+            The table's column order, label column first (20-Nov-2026). Row objects lose their key
+            order when the answer is stored as jsonb (keys sort by length), so the renderer reads the
+            order from here; absent on older answers.
+          items:
+            type: string
+        chartData:
+          type: array
+          nullable: true
+          description: Data points for chart rendering
+          items:
+            $ref: "#/components/schemas/AskChartPoint"
+        working:
+          $ref: "#/components/schemas/AskWorking"
+          description: Provenance info — metric used, date range, filters, join path
+        spec:
+          $ref: "#/components/schemas/AskReportSpec"
+          description: ReportSpec for save-as-view
+        askId:
+          type: string
+          description: >
+            The ledger id of this answer attempt (ask_llm_run.ask_id). Clients
+            send it back on the write that accepts a proposal carried by this
+            answer (board card add/replace/remove/move, create-board, draft
+            pulse), which sets ask_llm_run.proposal_accepted.
+        boardProposal:
+          $ref: "#/components/schemas/BoardEditProposal"
+        proposalRecord:
+          $ref: "#/components/schemas/AskProposalRecord"
+        pulseDraft:
+          $ref: "#/components/schemas/PulseDraft"
+        threadId:
+          type: string
+          nullable: true
+          description: The conversation thread the exchange was persisted to.
+        runId:
+          type: string
+          description: >
+            The graph run's checkpoint id ("<threadId>/<uuid>"), present only
+            when the run was checkpointed (ASK_CHECKPOINTER=postgres).
+
+    BoardEditProposal:
+      type: object
+      description: >
+        A proposed board edit, computed in code (the route's heuristics, or the
+        agent's propose_card tool validated by code). Nothing mutates until the
+        user approves it in the UI.
+      required: [action, targetCardId, targetTitle, similarity, reason]
+      properties:
+        action:
+          type: string
+          enum: [replace, add, remove, move]
+        boardSlug:
+          type: string
+          nullable: true
+          description: >
+            The board in context. Null only on a plain Ask turn with no board
+            context: the client opens the board picker, whose first option
+            creates a new board with this card.
+        targetCardId:
+          type: string
+          nullable: true
+        targetTitle:
+          type: string
+          nullable: true
+        direction:
+          type: string
+          enum: [up, down, top, bottom]
+        similarity:
+          type: number
+          nullable: true
+        reason:
+          type: string
+        candidates:
+          type: array
+          description: >
+            Only on a plain-Ask "add" (boardSlug null): the boards this card
+            most likely belongs on, best first, each with the one-line reason
+            the answer's board strip prints. Computed in code as the
+            requesting user (card-proposals.ts suggestBoardTargets); the
+            user's click is still the pick.
+          items:
+            $ref: "#/components/schemas/BoardTargetSuggestion"
+
+    BoardTargetSuggestion:
+      type: object
+      description: One ranked board target for a card — the board picker's Suggested group.
+      required: [boardId, slug, name, reasonKind, reason, score]
+      properties:
+        boardId:
+          type: string
+        slug:
+          type: string
+        name:
+          type: string
+        reasonKind:
+          type: string
+          enum: [named, origin, similar, pinned, wip]
+        reason:
+          type: string
+          description: Printed verbatim ("named in your question", "3 similar tiles", "close to \"Store Sales Ranking\"").
+        score:
+          type: number
+          description: 0–1 — named 1, origin 0.95, similar = the tile score, pinned 0.2, wip 0.1.
+
+    SuggestBoardTargetsInput:
+      type: object
+      required: [cardSpec]
+      properties:
+        cardSpec:
+          type: object
+          required: [title]
+          properties:
+            title:
+              type: string
+            sourceQuestion:
+              type: string
+              nullable: true
+            tableData:
+              type: array
+              nullable: true
+              items:
+                type: object
+                additionalProperties: true
+        question:
+          type: string
+          nullable: true
+          description: The user's question — a board named in it ranks first.
+        context:
+          type: object
+          nullable: true
+          description: The conversation's context (kind board or tile) — its board ranks second.
+          properties:
+            kind:
+              type: string
+            ref:
+              type: string
+              nullable: true
+        askId:
+          type: string
+          nullable: true
+          description: The Ask answer the card came from (telemetry only; the card spec drives the ranking).
+
+    BoardTargetSuggestionList:
+      type: object
+      required: [suggestions]
+      properties:
+        suggestions:
+          type: array
+          items:
+            $ref: "#/components/schemas/BoardTargetSuggestion"
+
+    AskProposalRecord:
+      type: object
+      description: What the ledger logs about the proposal this answer carried (ask_llm_run.proposal).
+      required: [tool, action, attachable, errors]
+      properties:
+        tool:
+          type: string
+          enum: [propose_card, draft_pulse, route]
+        action:
+          type: string
+        attachable:
+          type: boolean
+        errors:
+          type: array
+          items:
+            type: string
+
+    PulseDraft:
+      type: object
+      description: >
+        The agent's draft_pulse proposal on a turn with no pulse in context
+        (Decision 2): accepting it creates a DRAFT pulse (POST /pulses with
+        status "draft" and cards [card]). Nothing is created before that.
+      required: [spec, registryId, reportType, card]
+      properties:
+        spec:
+          $ref: "#/components/schemas/ReportDraft"
+        registryId:
+          type: string
+          nullable: true
+          description: R1…R9 when a registered report covers the ask (the card is that report).
+        reportType:
+          type: string
+          nullable: true
+        card:
+          $ref: "#/components/schemas/PulseDraftCard"
+
+    ReportDraft:
+      type: object
+      description: >
+        The ONE report-spec shape the Pulse Config drawer (/pulse-agent), the
+        Studio and chat share (metrics-registry.ts ReportDraft): a ReportSpec
+        without id/status/priorityOrder, plus the preview and its provenance.
+      required: [name, shortDescription, cadence, scheduleDescription, triggerRule, fireCondition, metrics, vizType, grain]
+      properties:
+        name:
+          type: string
+        shortDescription:
+          type: string
+        cadence:
+          type: string
+          enum: [daily, weekly, exception, bi-weekly, post-event]
+        scheduleDescription:
+          type: string
+        sendTime:
+          type: string
+          nullable: true
+          description: >
+            HH:MM — when the pulse sends, parsed from the ask ("every morning
+            at 9" → "09:00"). Accepting the draft creates the pulse with it;
+            absent or null = the pulse's default send time.
+        triggerRule:
+          type: string
+        fireCondition:
+          type: string
+        metrics:
+          type: array
+          items:
+            $ref: "#/components/schemas/AskMetricRef"
+        vizType:
+          type: string
+          enum: [line, bar, stat_card, table]
+        grain:
+          type: string
+        agentGenerated:
+          type: boolean
+        pendingSchedule:
+          type: boolean
+        filters:
+          type: array
+          items:
+            type: string
+        previewData:
+          nullable: true
+          description: Real numbers for the preview (never random) — rows for a table/bar/line, a label→value map for a stat card.
+        agentReasoning:
+          type: string
+        registryId:
+          type: string
+          nullable: true
+        metricCalls:
+          type: array
+          description: The executable plan whose results fill the card (refreshable).
+          items:
+            type: object
+            additionalProperties: true
+
+    PulseDraftCard:
+      type: object
+      required: [title, kind]
+      properties:
+        title:
+          type: string
+        kind:
+          type: string
+          enum: [report, answer]
+        reportType:
+          type: string
+          nullable: true
+        cardSpec:
+          type: object
+          nullable: true
+          additionalProperties: true

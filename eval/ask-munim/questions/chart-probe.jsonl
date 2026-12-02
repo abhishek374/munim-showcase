@@ -1,0 +1,4 @@
+{"id": "cht-01", "category": "chart", "question": "Show me the network sales trend over the last 30 days.", "ctx": null, "followUpDepth": 0, "notes": "explicit trend — should be a line chart"}
+{"id": "cht-02", "category": "chart", "question": "Chart yesterday's sales by store.", "ctx": null, "followUpDepth": 0, "notes": "explicit 'chart' + comparison — should be a bar chart"}
+{"id": "cht-03", "category": "chart", "question": "Can you look at this data and present any insights you have? Use a chart.", "ctx": null, "followUpDepth": 0, "notes": "open insight but chart explicitly demanded"}
+{"id": "cht-04", "category": "chart", "question": "My sales look down yesterday — show me the daily trend so I can see it.", "ctx": null, "followUpDepth": 0, "notes": "RCA framed to force a visual"}

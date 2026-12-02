@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "brand_id": "t_acme",
+  "display_name": "Acme Gifts",
+  "short_name": "Acme",
+  "description": "an online gifting brand selling through Shopify",
+  "logo_url": "https://cdn.example.com/acme-logo.png",
+  "currency": "INR",
+  "timezone": "Asia/Kolkata",
+  "source": "shopify",
+  "shop_domain": "acme-gifts.myshopify.com",
+  "stores": [{ "id": "web", "name": "Online store", "type": "online" }]
+}

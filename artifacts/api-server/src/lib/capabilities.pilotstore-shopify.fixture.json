@@ -1,0 +1,778 @@
+{
+  "version": 1,
+  "brand_id": "t_pilot",
+  "generated_at": "2026-10-02T00:00:00Z",
+  "flags": {
+    "stock_reliable": false,
+    "has_physical_stores": false,
+    "has_sessions": false,
+    "has_customer_ids": true,
+    "has_forecast": true,
+    "has_targets": false
+  },
+  "cost_coverage": 0.4,
+  "history_days": 90,
+  "tables": {
+    "sales_sku_day": true,
+    "fact_order_line": true,
+    "fact_returns": true,
+    "inventory_snapshot": false,
+    "footfall": false,
+    "fact_web_event": false,
+    "fact_web_event_item": false,
+    "fact_site_probe_minute": false,
+    "stock_movement": false
+  },
+  "metrics": {
+    "v4_trading_day.net_sales": {
+      "status": "yes"
+    },
+    "v4_trading_day.gross_sales": {
+      "status": "yes"
+    },
+    "v4_trading_day.units_sold": {
+      "status": "yes"
+    },
+    "v4_trading_day.bills": {
+      "status": "yes"
+    },
+    "v4_trading_day.baseline": {
+      "status": "yes"
+    },
+    "v4_trading_day.mtd_sales": {
+      "status": "yes"
+    },
+    "v4_trading_day.avg_bill_value": {
+      "status": "yes"
+    },
+    "v4_trading_day.forecast_net_sales": {
+      "status": "partial"
+    },
+    "forecast_accuracy.forecast_wape": {
+      "status": "yes"
+    },
+    "forecast_accuracy.forecast_mape": {
+      "status": "yes"
+    },
+    "forecast_accuracy.forecast_bias": {
+      "status": "yes"
+    },
+    "forecast_accuracy.forecast_band_coverage": {
+      "status": "yes"
+    },
+    "forecast_accuracy.naive_forecast_wape": {
+      "status": "yes"
+    },
+    "forecast_accuracy.forecast_sku_wape_p25": {
+      "status": "yes"
+    },
+    "forecast_accuracy.forecast_sku_wape_median": {
+      "status": "yes"
+    },
+    "forecast_accuracy.forecast_sku_wape_p75": {
+      "status": "yes"
+    },
+    "forecast_accuracy.forecast_sku_wape_p90": {
+      "status": "yes"
+    },
+    "forecast_lead_accuracy.forecast_horizon_wape": {
+      "status": "yes"
+    },
+    "forecast_lead_accuracy.forecast_horizon_bias": {
+      "status": "yes"
+    },
+    "forecast_lead_accuracy.forecast_horizon_band_coverage": {
+      "status": "yes"
+    },
+    "forecast_lead_accuracy.naive_horizon_wape": {
+      "status": "yes"
+    },
+    "forecast_lead_accuracy.forecast_live_wape": {
+      "status": "yes"
+    },
+    "forecast_lead_accuracy.forecast_live_band_coverage": {
+      "status": "yes"
+    },
+    "forecast_lead_accuracy.forecast_live_scored_days": {
+      "status": "yes"
+    },
+    "forecast_outlook.forecast_month_net_sales": {
+      "status": "yes"
+    },
+    "forecast_outlook.forecast_month_lower_80": {
+      "status": "yes"
+    },
+    "forecast_outlook.forecast_month_upper_80": {
+      "status": "yes"
+    },
+    "forecast_outlook.forecast_year_net_sales": {
+      "status": "yes"
+    },
+    "forecast_outlook.forecast_month_backtest_wape": {
+      "status": "yes"
+    },
+    "v4_trading_day.gross_profit": {
+      "status": "partial"
+    },
+    "v4_trading_day.baseline_profit": {
+      "status": "partial"
+    },
+    "v4_trading_day.gross_margin_pct": {
+      "status": "partial"
+    },
+    "v4_trading_day.mtd_pace": {
+      "status": "no",
+      "unblocker": "Upload monthly sales targets in the Business profile (targets-template.csv)"
+    },
+    "v4_inventory_current.capital_in_stock": {
+      "status": "no",
+      "unblocker": "Stock counts in Shopify are placeholder for this brand \u2014 mark stock reliable once inventory is counted"
+    },
+    "v4_inventory_current.aged_stock_value": {
+      "status": "no",
+      "unblocker": "Stock counts in Shopify are placeholder for this brand \u2014 mark stock reliable once inventory is counted"
+    },
+    "v4_inventory_snapshot.frozen_capital": {
+      "status": "no",
+      "unblocker": "Stock counts in Shopify are placeholder for this brand \u2014 mark stock reliable once inventory is counted"
+    },
+    "v4_inventory_snapshot.transfer_freeable": {
+      "status": "no",
+      "unblocker": "Stock counts in Shopify are placeholder for this brand \u2014 mark stock reliable once inventory is counted"
+    },
+    "v4_inventory_snapshot.stockouts_on_sellers": {
+      "status": "no",
+      "unblocker": "Stock counts in Shopify are placeholder for this brand \u2014 mark stock reliable once inventory is counted"
+    },
+    "v4_inventory_snapshot.stockout_risk_per_day": {
+      "status": "no",
+      "unblocker": "Stock counts in Shopify are placeholder for this brand \u2014 mark stock reliable once inventory is counted"
+    },
+    "v4_inventory_snapshot.stockout_lost_sales": {
+      "status": "no",
+      "unblocker": "Stock counts in Shopify are placeholder for this brand \u2014 mark stock reliable once inventory is counted"
+    },
+    "v4_inventory_snapshot.days_of_cover": {
+      "status": "no",
+      "unblocker": "Stock counts in Shopify are placeholder for this brand \u2014 mark stock reliable once inventory is counted"
+    },
+    "v4_inventory_snapshot.dead_stock_value": {
+      "status": "no",
+      "unblocker": "Stock counts in Shopify are placeholder for this brand \u2014 mark stock reliable once inventory is counted"
+    },
+    "v4_inventory_snapshot.inventory_to_sales_index": {
+      "status": "no",
+      "unblocker": "Stock counts in Shopify are placeholder for this brand \u2014 mark stock reliable once inventory is counted"
+    },
+    "v4_inventory_snapshot.gmroi": {
+      "status": "no",
+      "unblocker": "Stock counts in Shopify are placeholder for this brand \u2014 mark stock reliable once inventory is counted"
+    },
+    "v4_inventory_snapshot.turns": {
+      "status": "no",
+      "unblocker": "Stock counts in Shopify are placeholder for this brand \u2014 mark stock reliable once inventory is counted"
+    },
+    "v4_inventory_snapshot.aged_pct": {
+      "status": "no",
+      "unblocker": "Stock counts in Shopify are placeholder for this brand \u2014 mark stock reliable once inventory is counted"
+    },
+    "v4_inventory_snapshot.avg_stock_age_days": {
+      "status": "no",
+      "unblocker": "Stock counts in Shopify are placeholder for this brand \u2014 mark stock reliable once inventory is counted"
+    },
+    "v4_inventory_snapshot.stockout_rate": {
+      "status": "no",
+      "unblocker": "Stock counts in Shopify are placeholder for this brand \u2014 mark stock reliable once inventory is counted"
+    },
+    "v4_input_metrics.footfall": {
+      "status": "no",
+      "unblocker": "Needs door-counter footfall"
+    },
+    "v4_input_metrics.conversion_rate": {
+      "status": "no",
+      "unblocker": "Needs door-counter footfall"
+    },
+    "v4_input_metrics.avg_bill_value": {
+      "status": "yes"
+    },
+    "v4_input_metrics.items_per_bill": {
+      "status": "yes"
+    },
+    "v4_input_metrics.new_sku_share": {
+      "status": "yes"
+    },
+    "v4_input_metrics.in_stock_rate": {
+      "status": "no",
+      "unblocker": "Stock counts in Shopify are placeholder for this brand \u2014 mark stock reliable once inventory is counted"
+    },
+    "v4_input_metrics.repeat_customer_share": {
+      "status": "partial"
+    },
+    "v4_stock_movement.transfer_volume": {
+      "status": "no",
+      "unblocker": "Shopify transfers, adjustments and purchase orders are not pulled"
+    },
+    "v4_stock_movement.writeoff_value_inr": {
+      "status": "no",
+      "unblocker": "Shopify transfers, adjustments and purchase orders are not pulled"
+    },
+    "v4_stock_movement.writeoff_rate": {
+      "status": "no",
+      "unblocker": "Shopify transfers, adjustments and purchase orders are not pulled"
+    },
+    "v4_stock_movement.receipts_vs_expected": {
+      "status": "no",
+      "unblocker": "Shopify transfers, adjustments and purchase orders are not pulled"
+    },
+    "targets.target": {
+      "status": "no",
+      "unblocker": "Upload monthly sales targets in the Business profile (targets-template.csv)"
+    },
+    "targets.vs_target": {
+      "status": "no",
+      "unblocker": "Upload monthly sales targets in the Business profile (targets-template.csv)"
+    },
+    "business_targets.target_value": {
+      "status": "yes"
+    },
+    "business_targets.target_value_high": {
+      "status": "yes"
+    },
+    "order_lines.category_sales": {
+      "status": "yes"
+    },
+    "order_lines.attach_rate": {
+      "status": "no",
+      "unblocker": "PilotStore-specific greeting-card attach rate"
+    },
+    "sales_sku_day.sku_net_sales": {
+      "status": "yes"
+    },
+    "sales_sku_day.sku_units": {
+      "status": "yes"
+    },
+    "sales_sku_day.sku_gross_sales": {
+      "status": "yes"
+    },
+    "sales_sku_day.sku_discount": {
+      "status": "yes"
+    },
+    "sales_sku_day.sku_discount_rate_pct": {
+      "status": "yes"
+    },
+    "sales_sku_day.sku_avg_selling_price": {
+      "status": "yes"
+    },
+    "sales_sku_day.sku_cogs": {
+      "status": "partial"
+    },
+    "sales_line.median_bill_value": {
+      "status": "yes"
+    },
+    "sales_line.avg_bill_value": {
+      "status": "yes"
+    },
+    "sales_line.bill_count": {
+      "status": "yes"
+    },
+    "sales_line.units_per_bill": {
+      "status": "yes"
+    },
+    "sales_line.lines_per_bill": {
+      "status": "yes"
+    },
+    "sales_line.line_net_sales": {
+      "status": "yes"
+    },
+    "stores.sales_per_sqft": {
+      "status": "no",
+      "unblocker": "Needs physical-store sales (POS) \u2014 this brand's stores ring up outside Shopify"
+    },
+    "campaigns.incremental_revenue": {
+      "status": "no",
+      "unblocker": "Needs CRM campaign sends with holdouts"
+    },
+    "campaigns.roi": {
+      "status": "no",
+      "unblocker": "Needs CRM campaign sends with holdouts"
+    },
+    "campaigns.incremental_lift_pp": {
+      "status": "no",
+      "unblocker": "Needs CRM campaign sends with holdouts"
+    },
+    "campaigns.campaign_match_rate": {
+      "status": "no",
+      "unblocker": "Needs CRM campaign sends with holdouts"
+    },
+    "campaigns.treated_purchase_rate": {
+      "status": "no",
+      "unblocker": "Needs CRM campaign sends with holdouts"
+    },
+    "campaigns.holdout_purchase_rate": {
+      "status": "no",
+      "unblocker": "Needs CRM campaign sends with holdouts"
+    },
+    "campaigns.treated_avg_basket": {
+      "status": "no",
+      "unblocker": "Needs CRM campaign sends with holdouts"
+    },
+    "campaigns.holdout_avg_basket": {
+      "status": "no",
+      "unblocker": "Needs CRM campaign sends with holdouts"
+    },
+    "campaigns.delivery_rate": {
+      "status": "no",
+      "unblocker": "Needs CRM campaign sends with holdouts"
+    },
+    "campaigns.open_rate": {
+      "status": "no",
+      "unblocker": "Needs CRM campaign sends with holdouts"
+    },
+    "campaigns.revenue_per_1000_sent": {
+      "status": "no",
+      "unblocker": "Needs CRM campaign sends with holdouts"
+    },
+    "campaigns.cost_per_incremental_rupee": {
+      "status": "no",
+      "unblocker": "Needs CRM campaign sends with holdouts"
+    },
+    "meta_ads.meta_spend": {
+      "status": "no",
+      "unblocker": "Connect Meta Ads"
+    },
+    "meta_ads.meta_attributed_net_sales": {
+      "status": "no",
+      "unblocker": "Connect Meta Ads"
+    },
+    "meta_ads.meta_attributed_orders": {
+      "status": "no",
+      "unblocker": "Connect Meta Ads"
+    },
+    "meta_ads.meta_reported_purchases": {
+      "status": "no",
+      "unblocker": "Connect Meta Ads"
+    },
+    "meta_ads.roas": {
+      "status": "no",
+      "unblocker": "Connect Meta Ads"
+    },
+    "meta_ads.meta_reported_roas": {
+      "status": "no",
+      "unblocker": "Connect Meta Ads"
+    },
+    "meta_ads.meta_cost_per_order": {
+      "status": "no",
+      "unblocker": "Connect Meta Ads"
+    },
+    "meta_ads.meta_spend_below_breakeven": {
+      "status": "no",
+      "unblocker": "Connect Meta Ads"
+    },
+    "meta_ads.meta_adset_days_below_breakeven": {
+      "status": "no",
+      "unblocker": "Connect Meta Ads"
+    },
+    "hourly_billing.hourly_revenue": {
+      "status": "yes"
+    },
+    "hourly_billing.hourly_pacing": {
+      "status": "no",
+      "unblocker": "Not computable from Shopify orders"
+    },
+    "hourly_billing.billing_gap": {
+      "status": "no",
+      "unblocker": "Not computable from Shopify orders"
+    },
+    "drops.days_into_cycle": {
+      "status": "no",
+      "unblocker": "Needs the drop calendar configured"
+    },
+    "drop_sellthrough.sell_through_by_drop": {
+      "status": "no",
+      "unblocker": "Needs the drop calendar configured"
+    },
+    "v4_customer_day.identified_sales": {
+      "status": "partial"
+    },
+    "v4_customer_day.identified_customers": {
+      "status": "partial"
+    },
+    "v4_customer_day.identified_visits": {
+      "status": "partial"
+    },
+    "v4_customer_day.identified_spend_per_customer": {
+      "status": "partial"
+    },
+    "customer_cohorts.active_loyalty_base": {
+      "status": "partial"
+    },
+    "customer_cohorts.repeat_customers": {
+      "status": "partial"
+    },
+    "customer_cohorts.new_customers": {
+      "status": "partial"
+    },
+    "customer_cohorts.lapsed_customers": {
+      "status": "partial"
+    },
+    "customer_cohorts.reactivated_customers": {
+      "status": "partial"
+    },
+    "customer_cohorts.diwali_only_cohort": {
+      "status": "no",
+      "unblocker": "Needs a year of order history"
+    },
+    "customer_cohorts.rakhi_only_cohort": {
+      "status": "no",
+      "unblocker": "Needs a year of order history"
+    },
+    "customer_cohorts.multi_occasion_cohort": {
+      "status": "no",
+      "unblocker": "Needs a year of order history"
+    },
+    "sku_weekly_sales.sku_units_sold": {
+      "status": "yes"
+    },
+    "fact_web_event.sessions": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_web_event.unique_clients": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_web_event.viewing_sessions": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_web_event.cart_sessions": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_web_event.checkout_sessions": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_web_event.purchase_sessions": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_web_event.website_conversion_rate": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_web_event.cart_to_purchase_rate": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_web_event.session_to_view_rate": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_web_event.view_to_cart_rate": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_web_event.cart_to_checkout_rate": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_web_event.checkout_to_purchase_rate": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_web_event.orders_per_purchasing_session": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_web_event.funnel_revenue_exposure": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_web_event.funnel_stage_table": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_web_event.journey_path_sessions": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.journey_stage_transitions": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.journey_event_purchase_rate": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.journey_event_reach": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.search_query_sessions": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.search_post_search_view_rate": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.search_to_cart_rate": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.search_to_purchase_rate": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.search_revenue_exposure": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.search_suggestion_ctr": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.search_query_diagnosis": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.mobile_page_load_percentile": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.mobile_interaction_latency_percentile": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.mobile_error_session_rate": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.mobile_error_segment_conversion_rate": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.mobile_conversion_loss": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.mobile_error_session_rate_by_period": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.mobile_page_load_p75_by_period": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.mobile_interaction_latency_median_by_period": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.mobile_conversion_loss_by_period": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.payment_attempt_sessions": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.payment_failed_sessions": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.payment_retry_sessions": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.checkout_to_payment_rate": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.payment_success_rate": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.payment_failure_rate": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.payment_failure_rate_by_segment": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.payment_revenue_exposure": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.payment_failure_rate_by_period": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.payment_attempt_to_purchase_rate_by_period": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.checkout_to_purchase_rate_by_period": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.payment_funnel_stage_sessions": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.payment_funnel_stage_rate": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.payment_funnel_stage_baseline_rate": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event.payment_funnel_stage_gap": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event_item.sku_views": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event_item.sku_add_to_carts": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event_item.product_journey_role": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event_item.product_stock_context": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event_item.sku_entry_sessions": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event_item.sku_view_to_cart_rate": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event_item.sku_cart_to_purchase_rate": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event_item.sku_purchase_rate_vs_category_gap": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event_item.sku_view_sessions": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event_item.sku_purchase_sessions": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_web_event_item.product_opportunity_score": {
+      "status": "no",
+      "unblocker": "Needs a web pixel event stream"
+    },
+    "fact_order_line.orders": {
+      "status": "yes"
+    },
+    "fact_order_line.online_net_sales": {
+      "status": "yes"
+    },
+    "fact_order_line.sku_net_sales": {
+      "status": "yes"
+    },
+    "fact_order_line.online_units": {
+      "status": "yes"
+    },
+    "fact_order_line.online_aov": {
+      "status": "yes"
+    },
+    "fact_order_line.web_kpi_baseline": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_order_line.web_conversion_window": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_order_line.web_kpi_today_cumulative": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_order_line.net_sales_gap_contribution": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_order_line.net_sales_identity": {
+      "status": "no",
+      "unblocker": "Needs Shopify session data (protected customer data level 2)"
+    },
+    "fact_returns.return_rate": {
+      "status": "yes"
+    },
+    "fact_returns.return_value_inr": {
+      "status": "yes"
+    },
+    "fact_returns.return_count": {
+      "status": "yes"
+    },
+    "fact_returns.restock_rate": {
+      "status": "yes"
+    },
+    "fact_returns.return_exposure_value": {
+      "status": "no",
+      "unblocker": "Return exposure is valued off the stock snapshot, and stock counts are not reliable"
+    },
+    "fact_site_probe_minute.site_uptime_pct": {
+      "status": "no",
+      "unblocker": "Needs a site uptime probe"
+    },
+    "fact_site_probe_minute.avg_response_time_ms": {
+      "status": "no",
+      "unblocker": "Needs a site uptime probe"
+    },
+    "fact_site_probe_minute.site_probe_percentile": {
+      "status": "no",
+      "unblocker": "Needs a site uptime probe"
+    },
+    "fact_site_probe_minute.site_probe_uptime": {
+      "status": "no",
+      "unblocker": "Needs a site uptime probe"
+    },
+    "fact_site_probe_minute.site_health_now": {
+      "status": "no",
+      "unblocker": "Needs a site uptime probe"
+    },
+    "fact_price_change.markdown_depth": {
+      "status": "partial"
+    },
+    "fact_price_change.effective_discount_pct": {
+      "status": "partial"
+    },
+    "fact_price_change.price_change_frequency": {
+      "status": "no",
+      "unblocker": "Needs price history (Shopify products are a full refresh)"
+    },
+    "fact_price_change.days_since_last_price_change": {
+      "status": "no",
+      "unblocker": "Needs price history (Shopify products are a full refresh)"
+    },
+    "native_search_daily.searches": {
+      "status": "no",
+      "unblocker": "Shopify search data is not pulled"
+    },
+    "native_search_daily.zero_result_searches": {
+      "status": "no",
+      "unblocker": "Shopify search data is not pulled"
+    },
+    "native_search_daily.zero_result_search_rate": {
+      "status": "no",
+      "unblocker": "Shopify search data is not pulled"
+    }
+  }
+}

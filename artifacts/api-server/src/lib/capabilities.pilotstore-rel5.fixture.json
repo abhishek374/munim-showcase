@@ -1,0 +1,903 @@
+{
+  "version": 1,
+  "brand_id": "t_pilot",
+  "generated_at": "2026-10-04T08:13:23Z",
+  "flags": {
+    "stock_reliable": false,
+    "has_physical_stores": false,
+    "has_sessions": false,
+    "has_customer_ids": true,
+    "has_forecast": true,
+    "has_targets": false
+  },
+  "cost_coverage": 0.0,
+  "history_days": 877,
+  "data_window": {
+    "from": "2024-05-08",
+    "to": "2026-10-01"
+  },
+  "sessions_from": null,
+  "sessions_to": null,
+  "sessions_days": 0,
+  "targets_file": null,
+  "targets_parse_error": null,
+  "tables": {
+    "agg_drop_status": false,
+    "agg_inventory_day": false,
+    "bridge_drop_sku": false,
+    "business_targets": true,
+    "dim_customer": true,
+    "dim_date": true,
+    "dim_drop": false,
+    "dim_occasion": true,
+    "dim_sku": true,
+    "dim_store": true,
+    "dim_vendor": true,
+    "drop_daily": false,
+    "fact_customer_visit": true,
+    "fact_order_line": true,
+    "fact_price_change": false,
+    "fact_returns": true,
+    "fact_web_event": false,
+    "fact_web_event_item": false,
+    "footfall": false,
+    "inventory_snapshot": false,
+    "inventory_targets": true,
+    "native_sales_hourly": true,
+    "native_session_funnel_hourly": false,
+    "sales_line": true,
+    "sales_sku_day": true,
+    "sku_attribute": true,
+    "sku_channel_availability": true,
+    "sku_cohort": true,
+    "stock_movement": false,
+    "targets": false
+  },
+  "metrics": {
+    "v4_trading_day.net_sales": {
+      "status": "yes"
+    },
+    "v4_trading_day.gross_sales": {
+      "status": "yes"
+    },
+    "v4_trading_day.forecast_net_sales": {
+      "status": "partial",
+      "note": "One engine for both modes since 3-Oct: Munim builds the forecast from the exported sales"
+    },
+    "v4_trading_day.units_sold": {
+      "status": "yes"
+    },
+    "v4_trading_day.bills": {
+      "status": "yes"
+    },
+    "v4_trading_day.baseline": {
+      "status": "yes"
+    },
+    "v4_trading_day.gross_profit": {
+      "status": "no",
+      "unblocker": "Unit costs are entered for 0% of sales; needs 95%"
+    },
+    "v4_trading_day.baseline_profit": {
+      "status": "no",
+      "unblocker": "Unit costs are entered for 0% of sales; needs 95%"
+    },
+    "v4_trading_day.gross_margin_pct": {
+      "status": "no",
+      "unblocker": "Unit costs are entered for 0% of sales; needs 95%"
+    },
+    "v4_trading_day.mtd_sales": {
+      "status": "yes"
+    },
+    "v4_trading_day.avg_bill_value": {
+      "status": "yes"
+    },
+    "v4_trading_day.mtd_pace": {
+      "status": "no",
+      "unblocker": "The export has no targets; Upload monthly sales targets in the Business profile (targets-template.csv)"
+    },
+    "v4_inventory_current.capital_in_stock": {
+      "status": "no",
+      "unblocker": "Stock counts are not reliable; Unit costs are entered for 0% of sales; needs 95%"
+    },
+    "v4_inventory_current.aged_stock_value": {
+      "status": "no",
+      "unblocker": "Stock counts are not reliable; Unit costs are entered for 0% of sales; needs 95%"
+    },
+    "v4_inventory_snapshot.frozen_capital": {
+      "status": "no",
+      "unblocker": "Stock counts are not reliable; Unit costs are entered for 0% of sales; needs 95%"
+    },
+    "v4_inventory_snapshot.transfer_freeable": {
+      "status": "no",
+      "unblocker": "Stock counts are not reliable; Needs two or more stocking locations; Unit costs are entered for 0% of sales; needs 95%"
+    },
+    "v4_inventory_snapshot.stockouts_on_sellers": {
+      "status": "no",
+      "unblocker": "Stock counts are not reliable"
+    },
+    "v4_inventory_snapshot.stockout_risk_per_day": {
+      "status": "no",
+      "unblocker": "Stock counts are not reliable"
+    },
+    "v4_inventory_snapshot.stockout_lost_sales": {
+      "status": "no",
+      "unblocker": "Stock counts are not reliable"
+    },
+    "v4_inventory_snapshot.days_of_cover": {
+      "status": "no",
+      "unblocker": "Stock counts are not reliable; Unit costs are entered for 0% of sales; needs 95%"
+    },
+    "v4_inventory_snapshot.dead_stock_value": {
+      "status": "no",
+      "unblocker": "Stock counts are not reliable; Unit costs are entered for 0% of sales; needs 95%"
+    },
+    "v4_inventory_snapshot.inventory_to_sales_index": {
+      "status": "no",
+      "unblocker": "Stock counts are not reliable; Unit costs are entered for 0% of sales; needs 95%"
+    },
+    "v4_inventory_snapshot.gmroi": {
+      "status": "no",
+      "unblocker": "Stock counts are not reliable; Needs 28 days of stock snapshots; Unit costs are entered for 0% of sales; needs 95%"
+    },
+    "v4_inventory_snapshot.turns": {
+      "status": "no",
+      "unblocker": "Stock counts are not reliable; Needs 28 days of stock snapshots; Unit costs are entered for 0% of sales; needs 95%"
+    },
+    "v4_inventory_snapshot.aged_pct": {
+      "status": "no",
+      "unblocker": "Stock counts are not reliable"
+    },
+    "v4_inventory_snapshot.avg_stock_age_days": {
+      "status": "no",
+      "unblocker": "Stock counts are not reliable"
+    },
+    "v4_inventory_snapshot.stockout_rate": {
+      "status": "no",
+      "unblocker": "Stock counts are not reliable"
+    },
+    "v4_input_metrics.footfall": {
+      "status": "no",
+      "unblocker": "door counter [FOOT]"
+    },
+    "v4_input_metrics.conversion_rate": {
+      "status": "no",
+      "unblocker": "[FOOT]"
+    },
+    "v4_input_metrics.avg_bill_value": {
+      "status": "yes"
+    },
+    "v4_input_metrics.items_per_bill": {
+      "status": "yes"
+    },
+    "v4_input_metrics.in_stock_rate": {
+      "status": "no",
+      "unblocker": "The export has no agg_stockout_day; Stock counts are not reliable"
+    },
+    "v4_input_metrics.new_sku_share": {
+      "status": "yes"
+    },
+    "v4_input_metrics.repeat_customer_share": {
+      "status": "partial",
+      "note": "Protected level 1"
+    },
+    "v4_stock_movement.transfer_volume": {
+      "status": "no",
+      "unblocker": "Shopify transfers not pulled"
+    },
+    "v4_stock_movement.writeoff_value_inr": {
+      "status": "no",
+      "unblocker": "inventory adjustments not pulled"
+    },
+    "v4_stock_movement.writeoff_rate": {
+      "status": "no",
+      "unblocker": "as above"
+    },
+    "v4_stock_movement.receipts_vs_expected": {
+      "status": "no",
+      "unblocker": "purchase orders not in core Shopify"
+    },
+    "targets.target": {
+      "status": "no",
+      "unblocker": "The export has no targets; Upload monthly sales targets in the Business profile (targets-template.csv)"
+    },
+    "targets.vs_target": {
+      "status": "no",
+      "unblocker": "The export has no targets; Upload monthly sales targets in the Business profile (targets-template.csv)"
+    },
+    "business_targets.target_value": {
+      "status": "yes"
+    },
+    "business_targets.target_value_high": {
+      "status": "yes"
+    },
+    "order_lines.category_sales": {
+      "status": "yes"
+    },
+    "order_lines.attach_rate": {
+      "status": "yes"
+    },
+    "order_lines.category_co_occurrence": {
+      "status": "yes"
+    },
+    "order_lines.aov_with_category": {
+      "status": "yes"
+    },
+    "sales_sku_day.sku_net_sales": {
+      "status": "yes"
+    },
+    "sales_sku_day.sku_units": {
+      "status": "yes"
+    },
+    "sales_sku_day.sku_gross_sales": {
+      "status": "yes"
+    },
+    "sales_sku_day.sku_discount": {
+      "status": "yes"
+    },
+    "sales_sku_day.sku_cogs": {
+      "status": "no",
+      "unblocker": "Unit costs are entered for 0% of sales; needs 95%"
+    },
+    "sales_sku_day.sku_discount_rate_pct": {
+      "status": "yes"
+    },
+    "sales_sku_day.sku_avg_selling_price": {
+      "status": "yes"
+    },
+    "sales_line.median_bill_value": {
+      "status": "yes"
+    },
+    "sales_line.avg_bill_value": {
+      "status": "yes"
+    },
+    "sales_line.bill_count": {
+      "status": "yes"
+    },
+    "sales_line.units_per_bill": {
+      "status": "yes"
+    },
+    "sales_line.lines_per_bill": {
+      "status": "yes"
+    },
+    "sales_line.line_net_sales": {
+      "status": "yes"
+    },
+    "stores.sales_per_sqft": {
+      "status": "no",
+      "unblocker": "store sqft [POS]"
+    },
+    "campaigns.incremental_revenue": {
+      "status": "no",
+      "unblocker": "[CRM] sends with holdouts"
+    },
+    "campaigns.roi": {
+      "status": "no",
+      "unblocker": "[CRM]"
+    },
+    "campaigns.incremental_lift_pp": {
+      "status": "no",
+      "unblocker": "[CRM]"
+    },
+    "campaigns.campaign_match_rate": {
+      "status": "no",
+      "unblocker": "[CRM]"
+    },
+    "campaigns.treated_purchase_rate": {
+      "status": "no",
+      "unblocker": "[CRM]"
+    },
+    "campaigns.holdout_purchase_rate": {
+      "status": "no",
+      "unblocker": "[CRM]"
+    },
+    "campaigns.treated_avg_basket": {
+      "status": "no",
+      "unblocker": "[CRM]"
+    },
+    "campaigns.holdout_avg_basket": {
+      "status": "no",
+      "unblocker": "[CRM]"
+    },
+    "campaigns.delivery_rate": {
+      "status": "no",
+      "unblocker": "[CRM]"
+    },
+    "campaigns.open_rate": {
+      "status": "no",
+      "unblocker": "[CRM]"
+    },
+    "campaigns.revenue_per_1000_sent": {
+      "status": "no",
+      "unblocker": "[CRM]"
+    },
+    "campaigns.cost_per_incremental_rupee": {
+      "status": "no",
+      "unblocker": "[CRM]"
+    },
+    "hourly_billing.hourly_revenue": {
+      "status": "yes"
+    },
+    "hourly_billing.hourly_pacing": {
+      "status": "no",
+      "unblocker": "Not available from Shopify"
+    },
+    "hourly_billing.billing_gap": {
+      "status": "no",
+      "unblocker": "Not available from Shopify"
+    },
+    "drops.days_into_cycle": {
+      "status": "no",
+      "unblocker": "drop calendar [CFG]"
+    },
+    "drop_sellthrough.sell_through_by_drop": {
+      "status": "no",
+      "unblocker": "[CFG] + receipts"
+    },
+    "v4_customer_day.identified_sales": {
+      "status": "partial",
+      "note": "\"Visit\" = customer × day with an order"
+    },
+    "v4_customer_day.identified_customers": {
+      "status": "partial"
+    },
+    "v4_customer_day.identified_visits": {
+      "status": "partial"
+    },
+    "v4_customer_day.identified_spend_per_customer": {
+      "status": "partial"
+    },
+    "v4_customer_day.customers_came_back": {
+      "status": "partial",
+      "note": "Of one window's customers, how many bought again in the next window. Protected level 1"
+    },
+    "sku_weekly_sales.sku_units_sold": {
+      "status": "yes"
+    },
+    "fact_web_event.sessions": {
+      "status": "no",
+      "unblocker": "The export has no native_session_funnel_hourly; Needs Shopify sessions (protected customer data level 2)"
+    },
+    "fact_web_event.unique_clients": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.viewing_sessions": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.cart_sessions": {
+      "status": "no",
+      "unblocker": "The export has no native_session_funnel_hourly; Needs Shopify sessions (protected customer data level 2)"
+    },
+    "fact_web_event.checkout_sessions": {
+      "status": "no",
+      "unblocker": "The export has no native_session_funnel_hourly; Needs Shopify sessions (protected customer data level 2)"
+    },
+    "fact_web_event.purchase_sessions": {
+      "status": "no",
+      "unblocker": "The export has no fact_web_event; Needs Shopify sessions (protected customer data level 2)"
+    },
+    "fact_web_event.website_conversion_rate": {
+      "status": "no",
+      "unblocker": "The export has no native_session_funnel_hourly; Needs Shopify sessions (protected customer data level 2)"
+    },
+    "fact_web_event.cart_to_purchase_rate": {
+      "status": "no",
+      "unblocker": "The export has no native_session_funnel_hourly; Needs Shopify sessions (protected customer data level 2)"
+    },
+    "fact_web_event.session_to_view_rate": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.view_to_cart_rate": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.cart_to_checkout_rate": {
+      "status": "no",
+      "unblocker": "The export has no fact_web_event; Needs Shopify sessions (protected customer data level 2)"
+    },
+    "fact_web_event.checkout_to_purchase_rate": {
+      "status": "no",
+      "unblocker": "The export has no fact_web_event; Needs Shopify sessions (protected customer data level 2)"
+    },
+    "fact_web_event.orders_per_purchasing_session": {
+      "status": "no",
+      "unblocker": "Not available from Shopify"
+    },
+    "fact_web_event.funnel_revenue_exposure": {
+      "status": "no",
+      "unblocker": "The export has no fact_web_event; Needs Shopify sessions (protected customer data level 2)"
+    },
+    "fact_web_event.funnel_stage_table": {
+      "status": "no",
+      "unblocker": "The export has no fact_web_event; Needs Shopify sessions (protected customer data level 2)"
+    },
+    "fact_web_event.journey_path_sessions": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.journey_stage_transitions": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.journey_event_purchase_rate": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.journey_event_reach": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.search_query_sessions": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.search_post_search_view_rate": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.search_to_cart_rate": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.search_to_purchase_rate": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.search_revenue_exposure": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.search_suggestion_ctr": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.search_query_diagnosis": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.mobile_page_load_percentile": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.mobile_interaction_latency_percentile": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.mobile_error_session_rate": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.mobile_error_segment_conversion_rate": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.mobile_conversion_loss": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.mobile_error_session_rate_by_period": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.mobile_page_load_p75_by_period": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.mobile_interaction_latency_median_by_period": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.mobile_conversion_loss_by_period": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.payment_attempt_sessions": {
+      "status": "no",
+      "unblocker": "[PIX][PG]"
+    },
+    "fact_web_event.payment_failed_sessions": {
+      "status": "no",
+      "unblocker": "[PIX][PG]"
+    },
+    "fact_web_event.payment_retry_sessions": {
+      "status": "no",
+      "unblocker": "[PIX][PG]"
+    },
+    "fact_web_event.checkout_to_payment_rate": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.payment_success_rate": {
+      "status": "no",
+      "unblocker": "[PIX][PG]"
+    },
+    "fact_web_event.payment_failure_rate": {
+      "status": "no",
+      "unblocker": "[PIX][PG]"
+    },
+    "fact_web_event.payment_failure_rate_by_segment": {
+      "status": "no",
+      "unblocker": "[PIX][PG]"
+    },
+    "fact_web_event.payment_revenue_exposure": {
+      "status": "no",
+      "unblocker": "[PIX][PG]"
+    },
+    "fact_web_event.payment_failure_rate_by_period": {
+      "status": "no",
+      "unblocker": "[PIX][PG]"
+    },
+    "fact_web_event.payment_attempt_to_purchase_rate_by_period": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.checkout_to_purchase_rate_by_period": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.payment_funnel_stage_sessions": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.payment_funnel_stage_rate": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.payment_funnel_stage_baseline_rate": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event.payment_funnel_stage_gap": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event_item.sku_views": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event_item.sku_add_to_carts": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event_item.product_journey_role": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event_item.product_stock_context": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event_item.sku_entry_sessions": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event_item.sku_view_to_cart_rate": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event_item.sku_cart_to_purchase_rate": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event_item.sku_purchase_rate_vs_category_gap": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event_item.sku_view_sessions": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event_item.sku_purchase_sessions": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_web_event_item.product_opportunity_score": {
+      "status": "no",
+      "unblocker": "[PIX]"
+    },
+    "fact_order_line.orders": {
+      "status": "yes"
+    },
+    "fact_order_line.online_net_sales": {
+      "status": "yes"
+    },
+    "fact_order_line.sku_net_sales": {
+      "status": "yes"
+    },
+    "fact_order_line.online_units": {
+      "status": "yes"
+    },
+    "fact_order_line.online_aov": {
+      "status": "yes"
+    },
+    "fact_order_line.web_kpi_baseline": {
+      "status": "no",
+      "unblocker": "The export has no fact_web_event; Needs Shopify sessions (protected customer data level 2)"
+    },
+    "fact_order_line.web_conversion_window": {
+      "status": "no",
+      "unblocker": "The export has no fact_web_event; Needs Shopify sessions (protected customer data level 2)"
+    },
+    "fact_order_line.web_kpi_today_cumulative": {
+      "status": "no",
+      "unblocker": "The export has no fact_web_event; Needs Shopify sessions (protected customer data level 2)"
+    },
+    "fact_order_line.net_sales_gap_contribution": {
+      "status": "no",
+      "unblocker": "The export has no fact_web_event; Needs Shopify sessions (protected customer data level 2)"
+    },
+    "fact_order_line.net_sales_identity": {
+      "status": "no",
+      "unblocker": "The export has no fact_web_event; Needs Shopify sessions (protected customer data level 2)"
+    },
+    "fact_returns.return_rate": {
+      "status": "yes"
+    },
+    "fact_returns.return_value_inr": {
+      "status": "yes"
+    },
+    "fact_returns.return_count": {
+      "status": "yes"
+    },
+    "fact_returns.restock_rate": {
+      "status": "yes"
+    },
+    "fact_returns.return_exposure_value": {
+      "status": "no",
+      "unblocker": "Unit costs are entered for 0% of sales; needs 95%"
+    },
+    "fact_site_probe_minute.site_uptime_pct": {
+      "status": "no",
+      "unblocker": "[PROBE]"
+    },
+    "fact_site_probe_minute.avg_response_time_ms": {
+      "status": "no",
+      "unblocker": "[PROBE]"
+    },
+    "fact_site_probe_minute.site_probe_percentile": {
+      "status": "no",
+      "unblocker": "[PROBE]"
+    },
+    "fact_site_probe_minute.site_probe_uptime": {
+      "status": "no",
+      "unblocker": "[PROBE]"
+    },
+    "fact_site_probe_minute.site_health_now": {
+      "status": "no",
+      "unblocker": "[PROBE]"
+    },
+    "fact_price_change.markdown_depth": {
+      "status": "no",
+      "unblocker": "The export has no fact_price_change"
+    },
+    "fact_price_change.effective_discount_pct": {
+      "status": "no",
+      "unblocker": "The export has no fact_price_change"
+    },
+    "fact_price_change.price_change_frequency": {
+      "status": "no",
+      "unblocker": "price history (products is full_refresh)"
+    },
+    "fact_price_change.days_since_last_price_change": {
+      "status": "no",
+      "unblocker": "as above"
+    },
+    "native_search_daily.searches": {
+      "status": "no",
+      "unblocker": "not pulled; verify ShopifyQL"
+    },
+    "native_search_daily.zero_result_searches": {
+      "status": "no",
+      "unblocker": "Not available from Shopify"
+    },
+    "native_search_daily.zero_result_search_rate": {
+      "status": "no",
+      "unblocker": "Not available from Shopify"
+    },
+    "customer_facts.customer_count": {
+      "status": "partial",
+      "note": "Customers by their first order (Munim derived customer_facts). Protected level 1"
+    },
+    "customer_facts.repeat_rate_30d": {
+      "status": "partial",
+      "note": "Second order within 30 days of the first; right-censored customers excluded. Protected level 1"
+    },
+    "customer_facts.repeat_rate_60d": {
+      "status": "partial",
+      "note": "As 30d, 60 days. Protected level 1"
+    },
+    "customer_facts.repeat_rate_90d": {
+      "status": "partial",
+      "note": "As 30d, 90 days. Protected level 1"
+    },
+    "customer_facts.repeat_rate_180d": {
+      "status": "partial",
+      "note": "As 30d, 180 days. Protected level 1"
+    },
+    "customer_facts.median_days_to_second_order": {
+      "status": "partial",
+      "note": "Protected level 1"
+    },
+    "order_facts.order_count": {
+      "status": "yes"
+    },
+    "order_facts.avg_order_value": {
+      "status": "yes"
+    },
+    "order_facts.discount_code_order_share": {
+      "status": "yes"
+    },
+    "product_facts.products_launched": {
+      "status": "yes"
+    },
+    "product_facts.launch_units_30d": {
+      "status": "yes"
+    },
+    "product_facts.typical_launch_units_30d": {
+      "status": "yes"
+    },
+    "product_facts.launch_net_sales_30d": {
+      "status": "yes"
+    },
+    "product_facts.typical_launch_net_sales_30d": {
+      "status": "yes"
+    },
+    "forecast_accuracy.forecast_wape": {
+      "status": "yes"
+    },
+    "forecast_accuracy.forecast_mape": {
+      "status": "yes"
+    },
+    "forecast_accuracy.forecast_bias": {
+      "status": "yes"
+    },
+    "forecast_accuracy.forecast_band_coverage": {
+      "status": "yes"
+    },
+    "forecast_accuracy.naive_forecast_wape": {
+      "status": "yes"
+    },
+    "forecast_accuracy.forecast_sku_wape_p25": {
+      "status": "yes"
+    },
+    "forecast_accuracy.forecast_sku_wape_median": {
+      "status": "yes"
+    },
+    "forecast_accuracy.forecast_sku_wape_p75": {
+      "status": "yes"
+    },
+    "forecast_accuracy.forecast_sku_wape_p90": {
+      "status": "yes"
+    },
+    "forecast_lead_accuracy.forecast_horizon_wape": {
+      "status": "yes"
+    },
+    "forecast_lead_accuracy.forecast_horizon_bias": {
+      "status": "yes"
+    },
+    "forecast_lead_accuracy.forecast_horizon_band_coverage": {
+      "status": "yes"
+    },
+    "forecast_lead_accuracy.naive_horizon_wape": {
+      "status": "yes"
+    },
+    "forecast_lead_accuracy.forecast_live_wape": {
+      "status": "yes"
+    },
+    "forecast_lead_accuracy.forecast_live_band_coverage": {
+      "status": "yes"
+    },
+    "forecast_lead_accuracy.forecast_live_scored_days": {
+      "status": "yes"
+    },
+    "forecast_outlook.forecast_month_net_sales": {
+      "status": "yes"
+    },
+    "forecast_outlook.forecast_month_lower_80": {
+      "status": "yes"
+    },
+    "forecast_outlook.forecast_month_upper_80": {
+      "status": "yes"
+    },
+    "forecast_outlook.forecast_year_net_sales": {
+      "status": "yes"
+    },
+    "forecast_outlook.forecast_month_backtest_wape": {
+      "status": "yes"
+    }
+  },
+  "freshness": {
+    "version": 1,
+    "generated_at": "2026-10-04T08:13:23Z",
+    "timezone": "Asia/Kolkata",
+    "data_through": "2026-10-02T00:00:00+05:30",
+    "last_day": "2026-10-01",
+    "last_sync_at": "2026-10-02T03:23:09Z",
+    "settling_from": "2026-09-17",
+    "sources": {
+      "shopify/customers": {
+        "lastPullAt": "2026-10-01T23:53:34Z",
+        "lastAttemptAt": "2026-10-01T23:53:34Z",
+        "status": "fresh",
+        "settlingDays": 0,
+        "dataThrough": "2026-10-01T23:53:34Z",
+        "lastDay": null
+      },
+      "shopify/inventory_levels": {
+        "lastPullAt": "2026-10-01T23:53:10Z",
+        "lastAttemptAt": "2026-10-01T23:53:10Z",
+        "status": "fresh",
+        "settlingDays": 0,
+        "dataThrough": "2026-10-01T23:53:10Z",
+        "lastDay": "2026-10-02"
+      },
+      "shopify/locations": {
+        "lastPullAt": "2026-10-01T21:23:32Z",
+        "lastAttemptAt": "2026-10-01T21:23:32Z",
+        "status": "fresh",
+        "settlingDays": 0,
+        "dataThrough": "2026-10-01T21:23:32Z",
+        "lastDay": null
+      },
+      "shopify/orders": {
+        "lastPullAt": "2026-10-02T03:23:09Z",
+        "lastAttemptAt": "2026-10-02T03:23:09Z",
+        "status": "fresh",
+        "settlingDays": 15,
+        "dataThrough": "2026-10-02T00:00:00+05:30",
+        "lastDay": "2026-10-01"
+      },
+      "shopify/products": {
+        "lastPullAt": "2026-10-01T21:23:09Z",
+        "lastAttemptAt": "2026-10-01T21:23:09Z",
+        "status": "fresh",
+        "settlingDays": 0,
+        "dataThrough": "2026-10-01T21:23:09Z",
+        "lastDay": null
+      },
+      "shopify/sessions": {
+        "lastPullAt": null,
+        "lastAttemptAt": "2026-10-02T06:23:10Z",
+        "status": "stale",
+        "settlingDays": null,
+        "dataThrough": null,
+        "lastDay": null
+      },
+      "shopify/shipping_config": {
+        "lastPullAt": "2026-10-01T23:53:32Z",
+        "lastAttemptAt": "2026-10-01T23:53:32Z",
+        "status": "fresh",
+        "settlingDays": 0,
+        "dataThrough": "2026-10-01T23:53:32Z",
+        "lastDay": null
+      }
+    },
+    "table_sources": {
+      "agg_inventory_day": "shopify/inventory_levels",
+      "agg_store_league_day": "shopify/orders",
+      "agg_trading_day": "shopify/orders",
+      "agg_trading_hour": "shopify/orders",
+      "agg_trading_period": "shopify/orders",
+      "customer_facts": "shopify/orders",
+      "dim_customer": "shopify/customers",
+      "dim_sku": "shopify/products",
+      "dim_store": "shopify/locations",
+      "fact_customer_visit": "shopify/orders",
+      "fact_order_line": "shopify/orders",
+      "fact_returns": "shopify/orders",
+      "forecast_network_day": "shopify/orders",
+      "forecast_sku_day": "shopify/orders",
+      "forecast_store_day": "shopify/orders",
+      "inventory_snapshot": "shopify/inventory_levels",
+      "native_sales_hourly": "shopify/orders",
+      "native_session_funnel_hourly": "shopify/sessions",
+      "product_facts": "shopify/orders",
+      "sales_line": "shopify/orders",
+      "sales_sku_day": "shopify/orders",
+      "sku_attribute": "shopify/products",
+      "sku_channel_availability": "shopify/products"
+    }
+  }
+}

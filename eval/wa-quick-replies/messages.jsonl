@@ -1,0 +1,223 @@
+{"id": "m001", "text": "sales yesterday?", "pending": null, "expected": "ask"}
+{"id": "m002", "text": "What were total sales yesterday", "pending": null, "expected": "ask"}
+{"id": "m003", "text": "kal ki sale kitni thi", "pending": null, "expected": "ask"}
+{"id": "m004", "text": "aaj kitne orders aaye", "pending": null, "expected": "ask"}
+{"id": "m005", "text": "how many orders today so far", "pending": null, "expected": "ask"}
+{"id": "m006", "text": "top 10 products last week", "pending": null, "expected": "ask"}
+{"id": "m007", "text": "which products are not selling", "pending": null, "expected": "ask"}
+{"id": "m008", "text": "slow moving items in jayanagar store", "pending": null, "expected": "ask"}
+{"id": "m009", "text": "best seller in hampers category", "pending": null, "expected": "ask"}
+{"id": "m010", "text": "why did koramangala sales drop last week", "pending": null, "expected": "ask"}
+{"id": "m011", "text": "sales kyu gire is hafte", "pending": null, "expected": "ask"}
+{"id": "m012", "text": "why is aov down", "pending": null, "expected": "ask"}
+{"id": "m013", "text": "compare this month vs last month", "pending": null, "expected": "ask"}
+{"id": "m014", "text": "jayanagar vs indiranagar sales september", "pending": null, "expected": "ask"}
+{"id": "m015", "text": "online vs store sales this month", "pending": null, "expected": "ask"}
+{"id": "m016", "text": "show sales trend for last 30 days", "pending": null, "expected": "ask"}
+{"id": "m017", "text": "daily sales trend october", "pending": null, "expected": "ask"}
+{"id": "m018", "text": "what will october sales look like", "pending": null, "expected": "ask"}
+{"id": "m019", "text": "forecast diwali week sales", "pending": null, "expected": "ask"}
+{"id": "m020", "text": "how much should i stock for diwali", "pending": null, "expected": "ask"}
+{"id": "m021", "text": "refunds this week", "pending": null, "expected": "ask"}
+{"id": "m022", "text": "repeat customer rate last month", "pending": null, "expected": "ask"}
+{"id": "m023", "text": "how many new customers this week", "pending": null, "expected": "ask"}
+{"id": "m024", "text": "which store did best yesterday", "pending": null, "expected": "ask"}
+{"id": "m025", "text": "worst performing store this month", "pending": null, "expected": "ask"}
+{"id": "m026", "text": "sales by category last week", "pending": null, "expected": "ask"}
+{"id": "m027", "text": "payment mode split cod vs prepaid", "pending": null, "expected": "ask"}
+{"id": "m028", "text": "rto rate this month", "pending": null, "expected": "ask"}
+{"id": "m029", "text": "what's my average order value", "pending": null, "expected": "ask"}
+{"id": "m030", "text": "gross margin last month", "pending": null, "expected": "ask"}
+{"id": "m031", "text": "stock of scented candles", "pending": null, "expected": "ask"}
+{"id": "m032", "text": "what sold most on sunday", "pending": null, "expected": "ask"}
+{"id": "m033", "text": "which day of the week is best for sales", "pending": null, "expected": "ask"}
+{"id": "m034", "text": "how do I increase sales next month", "pending": null, "expected": "ask"}
+{"id": "m035", "text": "what should I do about slow stock", "pending": null, "expected": "ask"}
+{"id": "m036", "text": "sales", "pending": null, "expected": "ask"}
+{"id": "m037", "text": "revenue?", "pending": null, "expected": "ask"}
+{"id": "m038", "text": "orders", "pending": null, "expected": "ask"}
+{"id": "m039", "text": "aov", "pending": null, "expected": "ask"}
+{"id": "m040", "text": "top customers", "pending": null, "expected": "ask"}
+{"id": "m041", "text": "who are my top customers", "pending": null, "expected": "ask"}
+{"id": "m042", "text": "what's the date of highest sales this month", "pending": null, "expected": "ask"}
+{"id": "m043", "text": "which date had the best sales in september", "pending": null, "expected": "ask"}
+{"id": "m044", "text": "thanks, and what about last week?", "pending": null, "expected": "ask"}
+{"id": "m045", "text": "ok now show me by store", "pending": null, "expected": "ask"}
+{"id": "m046", "text": "cool. top 5 products?", "pending": null, "expected": "ask"}
+{"id": "m047", "text": "hi, what were sales yesterday", "pending": null, "expected": "ask"}
+{"id": "m048", "text": "good morning! today's sales?", "pending": null, "expected": "ask"}
+{"id": "m049", "text": "hello munim, how many orders did we get yesterday", "pending": null, "expected": "ask"}
+{"id": "m050", "text": "wrong, check again for jayanagar", "pending": null, "expected": "ask"}
+{"id": "m051", "text": "that's wrong, sales were higher on monday, recheck", "pending": null, "expected": "ask"}
+{"id": "m052", "text": "thank you! also compare with august", "pending": null, "expected": "ask"}
+{"id": "m053", "text": "bye the way what's the refund rate", "pending": null, "expected": "ask"}
+{"id": "m054", "text": "are sales up this week", "pending": null, "expected": "ask"}
+{"id": "m055", "text": "is diwali stock moving", "pending": null, "expected": "ask"}
+{"id": "m056", "text": "sale kaisi rahi kal", "pending": null, "expected": "ask"}
+{"id": "m057", "text": "pichle mahine ka total revenue batao", "pending": null, "expected": "ask"}
+{"id": "m058", "text": "kitne customers wapas aaye", "pending": null, "expected": "ask"}
+{"id": "m059", "text": "jo cheezein nahi bik rahi unki list do", "pending": null, "expected": "ask"}
+{"id": "m060", "text": "teh sales for yestarday pls", "pending": null, "expected": "ask"}
+{"id": "m061", "text": "top prodcts lst week", "pending": null, "expected": "ask"}
+{"id": "m062", "text": "whch store is lowest", "pending": null, "expected": "ask"}
+{"id": "m063", "text": "compair sep and oct", "pending": null, "expected": "ask"}
+{"id": "m064", "text": "septmber revenue", "pending": null, "expected": "ask"}
+{"id": "m065", "text": "Can you tell me how the brand is doing", "pending": null, "expected": "ask"}
+{"id": "m066", "text": "how are we doing this month", "pending": null, "expected": "ask"}
+{"id": "m067", "text": "how's business", "pending": null, "expected": "ask"}
+{"id": "m068", "text": "how is the store doing today", "pending": null, "expected": "ask"}
+{"id": "m069", "text": "any big drops I should know about", "pending": null, "expected": "ask"}
+{"id": "m070", "text": "anything unusual in sales yesterday", "pending": null, "expected": "ask"}
+{"id": "m071", "text": "what changed this week", "pending": null, "expected": "ask"}
+{"id": "m072", "text": "give me a summary of yesterday", "pending": null, "expected": "ask"}
+{"id": "m073", "text": "which products should I reorder", "pending": null, "expected": "ask"}
+{"id": "m074", "text": "what's selling in whitefield", "pending": null, "expected": "ask"}
+{"id": "m075", "text": "hampers ka sale trend", "pending": null, "expected": "ask"}
+{"id": "m076", "text": "gift box sales by store", "pending": null, "expected": "ask"}
+{"id": "m077", "text": "meta ads spend last week", "pending": null, "expected": "ask"}
+{"id": "m078", "text": "sessions this week", "pending": null, "expected": "ask"}
+{"id": "m079", "text": "conversion rate yesterday", "pending": null, "expected": "ask"}
+{"id": "m080", "text": "returns by reason", "pending": null, "expected": "ask"}
+{"id": "m081", "text": "thank you", "pending": null, "expected": "static:thanks"}
+{"id": "m082", "text": "thanks", "pending": null, "expected": "static:thanks"}
+{"id": "m083", "text": "thx", "pending": null, "expected": "static:thanks"}
+{"id": "m084", "text": "shukriya", "pending": null, "expected": "static:thanks"}
+{"id": "m085", "text": "dhanyavaad ji", "pending": null, "expected": "static:thanks"}
+{"id": "m086", "text": "great, thanks!", "pending": null, "expected": "static:thanks"}
+{"id": "m087", "text": "very helpful, thank u", "pending": null, "expected": "static:thanks"}
+{"id": "m088", "text": "superb, thanks a lot", "pending": null, "expected": "static:thanks"}
+{"id": "m089", "text": "ok", "pending": null, "expected": "static:ok_ack"}
+{"id": "m090", "text": "okay", "pending": null, "expected": "static:ok_ack"}
+{"id": "m091", "text": "cool", "pending": null, "expected": "static:ok_ack"}
+{"id": "m092", "text": "got it", "pending": null, "expected": "static:ok_ack"}
+{"id": "m093", "text": "theek hai", "pending": null, "expected": "static:ok_ack"}
+{"id": "m094", "text": "achha", "pending": null, "expected": "static:ok_ack"}
+{"id": "m095", "text": "hmm ok", "pending": null, "expected": "static:ok_ack"}
+{"id": "m096", "text": "nice", "pending": null, "expected": "static:ok_ack"}
+{"id": "m097", "text": "bye", "pending": null, "expected": "static:goodbye"}
+{"id": "m098", "text": "good night", "pending": null, "expected": "static:goodbye"}
+{"id": "m099", "text": "talk later", "pending": null, "expected": "static:goodbye"}
+{"id": "m100", "text": "chalo bye", "pending": null, "expected": "static:goodbye"}
+{"id": "m101", "text": "see you tomorrow", "pending": null, "expected": "static:goodbye"}
+{"id": "m102", "text": "what's the date today", "pending": null, "expected": "static:date_today"}
+{"id": "m103", "text": "aaj kya date hai", "pending": null, "expected": "static:date_today"}
+{"id": "m104", "text": "what day is it today", "pending": null, "expected": "static:date_today"}
+{"id": "m105", "text": "today's date?", "pending": null, "expected": "static:date_today"}
+{"id": "m106", "text": "aaj kaunsa din hai", "pending": null, "expected": "static:date_today"}
+{"id": "m107", "text": "what do you do", "pending": null, "expected": "static:what_do_you_do"}
+{"id": "m108", "text": "what is munim", "pending": null, "expected": "static:what_do_you_do"}
+{"id": "m109", "text": "kya kar sakte ho tum", "pending": null, "expected": "static:what_do_you_do"}
+{"id": "m110", "text": "what is this number for", "pending": null, "expected": "static:what_do_you_do"}
+{"id": "m111", "text": "who are you", "pending": null, "expected": "static:who_are_you"}
+{"id": "m112", "text": "tum kaun ho", "pending": null, "expected": "static:who_are_you"}
+{"id": "m113", "text": "what's your name", "pending": null, "expected": "static:who_are_you"}
+{"id": "m114", "text": "who made you", "pending": null, "expected": "static:who_are_you"}
+{"id": "m115", "text": "are you a bot", "pending": null, "expected": "static:are_you_bot"}
+{"id": "m116", "text": "is this AI", "pending": null, "expected": "static:are_you_bot"}
+{"id": "m117", "text": "am I talking to a real person", "pending": null, "expected": "static:are_you_bot"}
+{"id": "m118", "text": "insaan ho ya machine", "pending": null, "expected": "static:are_you_bot"}
+{"id": "m119", "text": "how do I use this", "pending": null, "expected": "static:help_usage"}
+{"id": "m120", "text": "how does this work", "pending": null, "expected": "static:help_usage"}
+{"id": "m121", "text": "kaise use karu isko", "pending": null, "expected": "static:help_usage"}
+{"id": "m122", "text": "what should I ask you", "pending": null, "expected": "static:help_usage"}
+{"id": "m123", "text": "that's wrong", "pending": null, "expected": "static:complaint_wrong"}
+{"id": "m124", "text": "galat hai", "pending": null, "expected": "static:complaint_wrong"}
+{"id": "m125", "text": "this doesn't make sense", "pending": null, "expected": "static:complaint_wrong"}
+{"id": "m126", "text": "not correct", "pending": null, "expected": "static:complaint_wrong"}
+{"id": "m127", "text": "these numbers look off", "pending": null, "expected": "static:complaint_wrong"}
+{"id": "m128", "text": "talk to a human", "pending": null, "expected": "static:human"}
+{"id": "m129", "text": "can I speak to someone", "pending": null, "expected": "static:human"}
+{"id": "m130", "text": "call me", "pending": null, "expected": "static:human"}
+{"id": "m131", "text": "connect me to support", "pending": null, "expected": "static:human"}
+{"id": "m132", "text": "I want to talk to your team", "pending": null, "expected": "static:human"}
+{"id": "m133", "text": "how are you", "pending": null, "expected": "static:how_are_you"}
+{"id": "m134", "text": "kaise ho", "pending": null, "expected": "static:how_are_you"}
+{"id": "m135", "text": "how's it going munim", "pending": null, "expected": "static:how_are_you"}
+{"id": "m136", "text": "hi munim", "pending": null, "expected": "static:greeting"}
+{"id": "m137", "text": "hello ji", "pending": null, "expected": "static:greeting"}
+{"id": "m138", "text": "namaste", "pending": null, "expected": "static:greeting"}
+{"id": "m139", "text": "gm", "pending": null, "expected": "static:greeting"}
+{"id": "m140", "text": "good morning sir", "pending": null, "expected": "static:greeting"}
+{"id": "m141", "text": "hey there", "pending": null, "expected": "static:greeting"}
+{"id": "m142", "text": "any update?", "pending": null, "expected": "status"}
+{"id": "m143", "text": "hello??", "pending": null, "expected": "status"}
+{"id": "m144", "text": "?", "pending": null, "expected": "status"}
+{"id": "m145", "text": "still there?", "pending": null, "expected": "status"}
+{"id": "m146", "text": "rehne do", "pending": null, "expected": "cancel"}
+{"id": "m147", "text": "never mind", "pending": null, "expected": "cancel"}
+{"id": "m148", "text": "leave it", "pending": null, "expected": "cancel"}
+{"id": "m149", "text": "?", "pending": "What were total sales yesterday?", "expected": "status"}
+{"id": "m150", "text": "??", "pending": "Why did Koramangala store sales drop last week?", "expected": "status"}
+{"id": "m151", "text": "hello??", "pending": "What were total sales yesterday?", "expected": "status"}
+{"id": "m152", "text": "any update", "pending": "Why did Koramangala store sales drop last week?", "expected": "status"}
+{"id": "m153", "text": "kitna time lagega", "pending": "top 10 products this month", "expected": "status"}
+{"id": "m154", "text": "still there?", "pending": "What were total sales yesterday?", "expected": "status"}
+{"id": "m155", "text": "waiting...", "pending": "Why did Koramangala store sales drop last week?", "expected": "status"}
+{"id": "m156", "text": "bhai jaldi", "pending": "What were total sales yesterday?", "expected": "status"}
+{"id": "m157", "text": "hello", "pending": "top 10 products this month", "expected": "status"}
+{"id": "m158", "text": "What were total sales yesterday?", "pending": "What were total sales yesterday?", "expected": "repeat"}
+{"id": "m159", "text": "sales yesterday", "pending": "What were total sales yesterday?", "expected": "repeat"}
+{"id": "m160", "text": "yesterday's total sales pls", "pending": "What were total sales yesterday?", "expected": "repeat"}
+{"id": "m161", "text": "kal ki total sale?", "pending": "What were total sales yesterday?", "expected": "repeat"}
+{"id": "m162", "text": "why did koramangala drop", "pending": "Why did Koramangala store sales drop last week?", "expected": "repeat"}
+{"id": "m163", "text": "koramangala sales kyu gire", "pending": "Why did Koramangala store sales drop last week?", "expected": "repeat"}
+{"id": "m164", "text": "top 10 products this month?", "pending": "top 10 products this month", "expected": "repeat"}
+{"id": "m165", "text": "best 10 products this month", "pending": "top 10 products this month", "expected": "repeat"}
+{"id": "m166", "text": "and last week?", "pending": "What were total sales yesterday?", "expected": "queue"}
+{"id": "m167", "text": "top products this month", "pending": "What were total sales yesterday?", "expected": "queue"}
+{"id": "m168", "text": "what about indiranagar", "pending": "Why did Koramangala store sales drop last week?", "expected": "queue"}
+{"id": "m169", "text": "refund rate this month", "pending": "top 10 products this month", "expected": "queue"}
+{"id": "m170", "text": "compare with august", "pending": "What were total sales yesterday?", "expected": "queue"}
+{"id": "m171", "text": "which store did best yesterday", "pending": "What were total sales yesterday?", "expected": "queue"}
+{"id": "m172", "text": "slow moving items", "pending": "top 10 products this month", "expected": "queue"}
+{"id": "m173", "text": "forecast for october", "pending": "Why did Koramangala store sales drop last week?", "expected": "queue"}
+{"id": "m174", "text": "how many orders today", "pending": "What were total sales yesterday?", "expected": "queue"}
+{"id": "m175", "text": "rehne do", "pending": "What were total sales yesterday?", "expected": "cancel"}
+{"id": "m176", "text": "never mind, leave it", "pending": "Why did Koramangala store sales drop last week?", "expected": "cancel"}
+{"id": "m177", "text": "stop it", "pending": "top 10 products this month", "expected": "cancel"}
+{"id": "m178", "text": "cancel that", "pending": "What were total sales yesterday?", "expected": "cancel"}
+{"id": "m179", "text": "thanks", "pending": "What were total sales yesterday?", "expected": "static:thanks"}
+{"id": "m180", "text": "ok", "pending": "Why did Koramangala store sales drop last week?", "expected": "static:ok_ack"}
+{"id": "m181", "text": "cool", "pending": "top 10 products this month", "expected": "static:ok_ack"}
+{"id": "m182", "text": "who are you", "pending": "What were total sales yesterday?", "expected": "static:who_are_you"}
+{"id": "m183", "text": "bye", "pending": "Why did Koramangala store sales drop last week?", "expected": "static:goodbye"}
+{"id": "m184", "text": "I meant last month", "pending": "How much did we sell last week?", "expected": "correction"}
+{"id": "m185", "text": "only for socks", "pending": "top 10 products this month", "expected": "correction"}
+{"id": "m186", "text": "make it September", "pending": "top 10 products this month", "expected": "correction"}
+{"id": "m187", "text": "nahi, GoKwik wala", "pending": "sales by channel last week", "expected": "correction"}
+{"id": "m188", "text": "by channel please", "pending": "How much did we sell last week?", "expected": "correction"}
+{"id": "m189", "text": "no, do this instead: top customers", "pending": "top 10 products this month", "expected": "correction"}
+{"id": "m190", "text": "sorry, I meant Indiranagar not Koramangala", "pending": "Why did Koramangala store sales drop last week?", "expected": "correction"}
+{"id": "m191", "text": "not yesterday, today", "pending": "What were total sales yesterday?", "expected": "correction"}
+{"id": "m192", "text": "galti se likha, last week ka chahiye", "pending": "What were total sales yesterday?", "expected": "correction"}
+{"id": "m193", "text": "nahi nahi, pichle mahine ka", "pending": "How much did we sell last week?", "expected": "correction"}
+{"id": "m194", "text": "only online orders", "pending": "What were total sales yesterday?", "expected": "correction"}
+{"id": "m195", "text": "make it net sales instead", "pending": "What were total sales yesterday?", "expected": "correction"}
+{"id": "m196", "text": "for jayanagar store only", "pending": "top 10 products this month", "expected": "correction"}
+{"id": "m197", "text": "top 5 is enough", "pending": "top 10 products this month", "expected": "correction"}
+{"id": "m198", "text": "actually do it month wise", "pending": "How much did we sell last week?", "expected": "correction"}
+{"id": "m199", "text": "wait, exclude cancelled orders", "pending": "How much did we sell last week?", "expected": "correction"}
+{"id": "m200", "text": "I meant revenue, not orders", "pending": "how many orders yesterday", "expected": "correction"}
+{"id": "m201", "text": "September ka dikhao", "pending": "top 10 products this month", "expected": "correction"}
+{"id": "m202", "text": "sirf hampers category", "pending": "top 10 products this month", "expected": "correction"}
+{"id": "m203", "text": "no, compare it with august instead", "pending": "How much did we sell last week?", "expected": "correction"}
+{"id": "m204", "text": "change it to last 30 days", "pending": "Why did Koramangala store sales drop last week?", "expected": "correction"}
+{"id": "m205", "text": "by store please", "pending": "What were total sales yesterday?", "expected": "correction"}
+{"id": "m206", "text": "and what about refunds?", "pending": "What were total sales yesterday?", "expected": "queue"}
+{"id": "m207", "text": "also show me top customers", "pending": "top 10 products this month", "expected": "queue"}
+{"id": "m208", "text": "how many orders came today", "pending": "How much did we sell last week?", "expected": "queue"}
+{"id": "m209", "text": "what's my RTO rate this month", "pending": "sales by channel last week", "expected": "queue"}
+{"id": "m210", "text": "and indiranagar?", "pending": "Why did Koramangala store sales drop last week?", "expected": "queue"}
+{"id": "m211", "text": "separately, which products are slow moving", "pending": "What were total sales yesterday?", "expected": "queue"}
+{"id": "m212", "text": "what about last month too", "pending": "How much did we sell last week?", "expected": "queue"}
+{"id": "m213", "text": "aur kal ke orders kitne the", "pending": "top 10 products this month", "expected": "queue"}
+{"id": "m214", "text": "why did AOV drop", "pending": "What were total sales yesterday?", "expected": "queue"}
+{"id": "m215", "text": "compare that with august as well", "pending": "How much did we sell last week?", "expected": "queue"}
+{"id": "m216", "text": "top customers this week", "pending": "Why did Koramangala store sales drop last week?", "expected": "queue"}
+{"id": "m217", "text": "COD vs prepaid split", "pending": "What were total sales yesterday?", "expected": "queue"}
+{"id": "m218", "text": "yesterday sales total?", "pending": "What were total sales yesterday?", "expected": "repeat"}
+{"id": "m219", "text": "why koramangala down last week", "pending": "Why did Koramangala store sales drop last week?", "expected": "repeat"}
+{"id": "m220", "text": "top ten products this month", "pending": "top 10 products this month", "expected": "repeat"}
+{"id": "m221", "text": "pichle hafte kitna becha", "pending": "How much did we sell last week?", "expected": "repeat"}
+{"id": "m222", "text": "sales by channel for last week", "pending": "sales by channel last week", "expected": "repeat"}
+{"id": "m223", "text": "last week ki sales kitni thi", "pending": "How much did we sell last week?", "expected": "repeat"}

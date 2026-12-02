@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "gotchas": [
+    "ACME-GOTCHA: about 90% of Acme's orders check out through GoKwik, so conversion is orders divided by sessions"
+  ],
+  "sample_questions": ["How did the online store do yesterday?"],
+  "metric_overrides": {
+    "v4_trading_day.net_sales": { "description": "ACME-OVERRIDE: net sales of the online store after discounts and refunds" },
+    "v4_trading_day.not_a_metric": { "description": "must be ignored" }
+  },
+  "column_values": { "dim_sku.category": ["Mugs", "Notebooks"] }
+}

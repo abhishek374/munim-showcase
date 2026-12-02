@@ -1,0 +1,834 @@
+/* Fonts (Outfit + Spline Sans Mono) are loaded via <link> in index.html so the
+   request starts in the head rather than waiting on this stylesheet to parse. */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+/* Theme is driven by data-theme on <html>, set by ThemeContext.
+   (Was `.dark` — switched so a single attribute drives both themes and the
+   choice can be restored before first paint without a class flash.) */
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   TOKEN ARCHITECTURE — read this before adding colours.
+
+   Two layers, deliberately:
+
+   1. DESIGN TOKENS (--bg, --surface, --ink, --acc, …) are raw hex, taken
+      verbatim from the v2 handoff. All NEW components use these directly:
+      `style={{ background: 'var(--surface)' }}` or `bg-[var(--surface)]`.
+
+   2. SHADCN BRIDGE (--background, --card, --primary, …) are HSL *triplets*,
+      because the ~60 components in components/ui/ consume them as
+      `hsl(var(--x))` via the @theme inline block. They are set to the same
+      colours as layer 1, converted to HSL. Do not change one without the
+      other or the two halves of the app will drift apart.
+
+   Naming note: the handoff calls the card background `--card`, but shadcn
+   already owns `--card` as a triplet. The design token is therefore
+   `--surface`. It is the only rename; every other handoff name is preserved.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-primary-border: var(--sidebar-primary-border);
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-accent-border: var(--sidebar-accent-border);
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --font-sans: var(--app-font-sans);
+  --font-display: var(--app-font-display);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ── LIGHT (default) ────────────────────────────────────────────────────────── */
+:root,
+:root[data-theme='light'] {
+  /* Layer 1 — design tokens (hex, verbatim from the handoff). --mut2, --rule
+     and --rule2 darkened 20-Nov-2026 (founder: "the whole app feels soft"):
+     helper text was 2.7:1 on a card, now 4.7:1; borders read on a phone. */
+  --bg: #f7f4ef;
+  --panel: #f2eee7;
+  --surface: #fffdf9;          /* handoff calls this "card" */
+  --ink: #22201d;
+  --mut: #6d6862;
+  --mut2: #78726a;
+  --rule: #ddd5c7;
+  --rule2: #c4baa9;
+  --acc: #b3271b;
+  --acc-soft: rgba(179, 39, 27, 0.09);
+  --pos: #1f6b4f;
+  --neg: #b3271b;
+  --warn: #9a6212;
+  --hov: rgba(34, 32, 29, 0.05);            /* 5% ink */
+  /* Flag (follow-up) treatment — the gold ring + wash a flagged board action
+     wears. Tokenised rather than inlined because the handoff's #d9b25a / #fbf6ec
+     are light-theme values and a flagged item must stay legible in dark. */
+  --flag-ring: #d9b25a;
+  --flag-bg: #fbf6ec;
+  /* Chart series hues — slots 1 and 2 of the validated palette, checked by the
+     prototyper against both Munim surfaces (scripts/build_lab_charts.py). */
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  /* Slots 3-6 (15-Sep-2026, ask-chart-types spec): the stacked_bar/stacked_area
+     part palette needs up to 6 distinguishable, colorblind-safe fills. Neither
+     s1/s2 alone nor the shadcn --chart-1..5 tokens cover that (chart-1 is the
+     red accent next to chart-2's green "positive" — the classic red/green
+     colorblind confusion pair) — so these extend the validated series-hue
+     family rather than reusing either. Teal/purple/gold/warm-gray, chosen to
+     sit apart from s1 (blue) and s2 (orange) and from each other. */
+  --s3: #1f8a72;
+  --s4: #8a5cc9;
+  --s5: #c9a227;
+  --s6: #6b6259;
+  --topbar: rgba(247, 244, 239, 0.85);      /* bg @ 85%, sits under backdrop-blur */
+
+  --shadow-sm: 0 1px 2px rgba(34, 32, 29, 0.05);
+  --shadow: 0 1px 2px rgba(34, 32, 29, 0.05), 0 10px 26px -14px rgba(34, 32, 29, 0.2);
+
+  /* Layer 2 — shadcn bridge (HSL triplets of the same colours) */
+  --background: 37.5 33.3% 95.3%;    /* --bg      */
+  --foreground: 36 7.9% 12.4%;       /* --ink     */
+
+  --card: 40 100% 98.8%;             /* --surface */
+  --card-foreground: 36 7.9% 12.4%;
+  --card-border: 38.2 24.4% 82.4%;   /* --rule    */
+
+  --popover: 40 100% 98.8%;
+  --popover-foreground: 36 7.9% 12.4%;
+  --popover-border: 38.8 26.2% 87.3%;
+
+  --primary: 4.7 73.8% 40.4%;        /* --acc     */
+  --primary-foreground: 40 100% 98.8%;
+
+  --secondary: 38.2 29.7% 92.7%;     /* --panel   */
+  --secondary-foreground: 36 7.9% 12.4%;
+
+  --muted: 38.2 29.7% 92.7%;
+  --muted-foreground: 32.7 5.3% 40.6%;   /* --mut  */
+
+  --accent: 4.7 73.8% 40.4%;
+  --accent-foreground: 40 100% 98.8%;
+
+  --destructive: 4.7 73.8% 40.4%;    /* --neg     */
+  --destructive-foreground: 40 100% 98.8%;
+
+  --border: 38.2 24.4% 82.4%;        /* --rule    */
+  --input: 37.8 18.6% 71.6%;           /* --rule2   */
+  --ring: 4.7 73.8% 40.4%;
+
+  --sidebar: 38.2 29.7% 92.7%;       /* --panel   */
+  --sidebar-foreground: 36 7.9% 12.4%;
+  --sidebar-border: 38.2 24.4% 82.4%;
+  --sidebar-primary: 4.7 73.8% 40.4%;
+  --sidebar-primary-foreground: 40 100% 98.8%;
+  --sidebar-accent: 37.5 33.3% 95.3%;
+  --sidebar-accent-foreground: 36 7.9% 12.4%;
+  --sidebar-ring: 4.7 73.8% 40.4%;
+
+  --chart-1: 4.7 73.8% 40.4%;        /* accent    */
+  --chart-2: 157.9 55.1% 27.1%;      /* positive  */
+  --chart-3: 35.3 79.1% 33.7%;       /* warning   */
+  --chart-4: 38.2 20% 78.4%;         /* rule2     */
+  --chart-5: 32.7 5.3% 40.6%;        /* muted     */
+
+  --button-outline: rgba(34, 32, 29, 0.1);
+  --badge-outline: rgba(34, 32, 29, 0.05);
+  --opaque-button-border-intensity: 9;
+  --elevate-1: rgba(34, 32, 29, 0.04);
+  --elevate-2: rgba(34, 32, 29, 0.09);
+
+  --app-font-sans: 'Outfit', sans-serif;
+  /* Was 'Barlow Condensed' — the condensed/editorial direction was explored and
+     rejected in design review ("it needs to look like a webpage"). It was also
+     never imported, so it silently fell back. Outfit is the single UI face. */
+  --app-font-display: 'Outfit', sans-serif;
+  --app-font-serif: Georgia, serif;
+  --app-font-mono: 'Spline Sans Mono', monospace;
+
+  /* 10px base → shadcn's scale lands sm 6 / md 8 / lg 10 / xl 14, and 14px is
+     exactly the handoff's card radius. Chips use rounded-full. */
+  --radius: 0.625rem;
+  --radius-card: 14px;
+}
+
+/* ── DARK ───────────────────────────────────────────────────────────────────── */
+:root[data-theme='dark'] {
+  --bg: #171512;
+  --panel: #1d1a17;
+  --surface: #211e1a;
+  --ink: #ece7df;
+  --mut: #a59e94;
+  --mut2: #8f887e;
+  --rule: #3a352f;
+  --rule2: #4d473f;
+  --acc: #d82818;
+  --acc-soft: rgba(216, 40, 24, 0.13);
+  --pos: #4fae8a;
+  --neg: #d82818;
+  --warn: #d99a3d;
+  --hov: rgba(236, 231, 223, 0.05);
+  --flag-ring: #8a6d2a;
+  --flag-bg: rgba(217, 154, 61, 0.09);
+  --s1: #3987e5;
+  --s2: #d95926;
+  /* Slots 3-6 — dark-theme lift of the same stacked-part palette (see the
+     light block's comment for why these were added). */
+  --s3: #35b394;
+  --s4: #a98ce0;
+  --s5: #d9bb4c;
+  --s6: #948c80;
+  --topbar: rgba(23, 21, 18, 0.85);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 26px -14px rgba(0, 0, 0, 0.6);
+
+  --background: 36 12.2% 8%;
+  --foreground: 36.9 25.5% 90%;
+
+  --card: 34.3 11.9% 11.6%;
+  --card-foreground: 36.9 25.5% 90%;
+  --card-border: 32.7 10.5% 20.6%;
+
+  --popover: 34.3 11.9% 11.6%;
+  --popover-foreground: 36.9 25.5% 90%;
+  --popover-border: 33.3 10.8% 16.3%;
+
+  --primary: 5 80% 47.0588%;
+  --primary-foreground: 36 12.2% 8%;
+
+  --secondary: 30 11.5% 10.2%;
+  --secondary-foreground: 36.9 25.5% 90%;
+
+  --muted: 33.3 10.8% 16.3%;
+  --muted-foreground: 35.3 8.6% 61.4%;
+
+  --accent: 5 80% 47.0588%;
+  --accent-foreground: 36 12.2% 8%;
+
+  --destructive: 5 80% 47.0588%;
+  --destructive-foreground: 36 12.2% 8%;
+
+  --border: 32.7 10.5% 20.6%;
+  --input: 34.3 10.0% 27.5%;
+  --ring: 5 80% 47.0588%;
+
+  --sidebar: 30 11.5% 10.2%;
+  --sidebar-foreground: 36.9 25.5% 90%;
+  --sidebar-border: 32.7 10.5% 20.6%;
+  --sidebar-primary: 5 80% 47.0588%;
+  --sidebar-primary-foreground: 36 12.2% 8%;
+  --sidebar-accent: 33.3 10.8% 16.3%;
+  --sidebar-accent-foreground: 36.9 25.5% 90%;
+  --sidebar-ring: 5 80% 47.0588%;
+
+  --chart-1: 5 80% 47.0588%;
+  --chart-2: 157.3 37.5% 49.6%;
+  --chart-3: 35.8 67.2% 54.5%;
+  --chart-4: 36.9 11.9% 21.4%;
+  --chart-5: 35.3 8.6% 61.4%;
+
+  --button-outline: rgba(236, 231, 223, 0.1);
+  --badge-outline: rgba(236, 231, 223, 0.05);
+  --elevate-1: rgba(236, 231, 223, 0.04);
+  --elevate-2: rgba(236, 231, 223, 0.09);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    text-wrap: pretty;
+  }
+
+  /* Numerals in tables, deltas, counts and phone numbers are mono per the
+     handoff. Apply with `font-mono` or the .num utility below. */
+  input,
+  button {
+    font-family: inherit;
+  }
+
+  input:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--acc-soft);
+  }
+}
+
+/* ── Animations — the handoff allows these three and nothing else ───────────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bounce-dot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Thinking-step rows stream in one by one — a soft rise per new stage so the
+   list reads as continuous progress rather than popping. */
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer utilities {
+  .animate-rise {
+    animation: rise 0.3s ease both;
+  }
+  .animate-bounce-dot {
+    animation: bounce-dot 1s infinite;
+  }
+  .animate-pulse-dot {
+    animation: pulse-dot 1.6s ease-in-out infinite;
+  }
+  .animate-step-in {
+    animation: step-in 0.28s ease-out both;
+  }
+
+  /* Mono numerals — tables, deltas, counts, phone numbers */
+  .num {
+    font-family: var(--app-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 11px/600 accent text on accent-soft, pill */
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--acc);
+    background: var(--acc-soft);
+    border-radius: 999px;
+    padding: 4px 11px;
+  }
+
+  .glass-panel {
+    @apply bg-card/80 backdrop-blur-md border border-card-border;
+  }
+}
+
+/* Scrollbars follow the theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule2);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mut2);
+}
+
+/* Scroll-edge shadows for tables that scroll inside their tile. The scrollbar
+   sits at the BOTTOM of a tall table — below the fold while reading the top —
+   so a clipped column otherwise looks lost, not scrollable (31-Aug, dock
+   squeeze). The `local` covers slide with the content and hide the `scroll`
+   shadows at each end; a shadow shows only when more columns lie that way. */
+.gg-scroll-x {
+  background:
+    linear-gradient(to right, var(--surface) 30%, transparent) 0 0,
+    linear-gradient(to left, var(--surface) 30%, transparent) 100% 0,
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ink) 16%, transparent), transparent) 0 0,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ink) 16%, transparent), transparent) 100% 0;
+  background-repeat: no-repeat;
+  background-size: 40px 100%, 40px 100%, 12px 100%, 12px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+
+/* Narrow tables: the row label is pinned while the numbers scroll - a wide
+   table on a phone is unreadable if the first column scrolls away with it. */
+@media (max-width: 700px) {
+  /* Only the label column is pinned. In a two-row header the second row's
+     first <th> is a NUMBER column ("Yesterday" under "Single day"), not the
+     label — pinning it laid a number header over the product names. */
+  .gg-table thead tr:first-child > th:first-child,
+  .gg-table tbody td:first-child,
+  .gg-table tfoot td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--surface);
+    box-shadow: 1px 0 0 var(--rule2);
+  }
+  /* The pinned column never takes the screen (phone review 20-Nov-2026): a
+     long product title pinned at ~300px left no room for a single number
+     beside it, and scrolled away anyway. Between 36% and 42% of the screen,
+     wrapping between words (2 lines, see SkuCell), and the numbers sit next
+     to the label. Section-header rows span the table (colspan) and keep their
+     full width. */
+  .gg-table thead tr:first-child > th:first-child:not([colspan]),
+  .gg-table tbody td:first-child:not([colspan]),
+  .gg-table tfoot td:first-child:not([colspan]) {
+    min-width: 36vw;
+    max-width: 42vw;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+  /* A section-header row ("Biggest sellers · last 30 days") spans the table;
+     its label stays at the left edge while the numbers under it scroll. */
+  .gg-table td[colspan] > * {
+    position: sticky;
+    left: 10px;
+    max-width: calc(100vw - 64px);
+  }
+}
+
+/* Phone: one line for a long label, the rest on tap (title attr). Used by
+   SkuCell and anything else that has a short and a full form. */
+/* A filter row of chips (Measures / Ranked on / Show). On a phone each row is
+   ONE line: the chips tighten, and a row that still does not fit swipes on
+   its own — it never wraps to a third line or widens the page (founder,
+   20-Nov-2026: "collapse it to two lines"). Desktop is unchanged. */
+@media (max-width: 700px) {
+  .gg-chips {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 4px !important;
+    padding-bottom: 6px !important;
+  }
+  .gg-chips::-webkit-scrollbar { display: none; }
+  .gg-chips > * { flex-shrink: 0; }
+  .gg-chips > button { padding-left: 8px; padding-right: 8px; font-size: 11.5px; min-height: 36px; }  /* a thumb target (P2, 20-Nov-2026) */
+  .gg-chips > span:first-child { font-size: 9.5px; margin-right: 2px; }
+}
+
+/* gg-phone-only only HIDES above phone width — on a phone the element keeps
+   its own display (a line-clamp needs -webkit-box; `revert` broke it). */
+@media (min-width: 701px) {
+  .gg-phone-only { display: none !important; }
+}
+@media (max-width: 700px) {
+  .gg-phone-hide { display: none !important; }
+}
+
+/* Pinch-zoom stays on (20-Nov-2026): the viewport tag no longer carries
+   maximum-scale=1, which stopped Android readers zooming into a chart. That
+   tag was there to stop iOS zooming into a form field on focus, which iOS does
+   for any field under 16px — so on a phone every field is 16px instead. */
+@media (max-width: 700px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select { font-size: 16px !important; }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   PRINT — "Print / Save as PDF" on a board (16-Sep-2026, BoardOwnership's
+   "⋯" menu → window.print()). Applies to every board, built-in or spec-driven,
+   since both render through BoardHeader + TileCard, and to ask cards.
+
+   Two halves: this block is the LAYOUT half (what hides, how tiles fragment,
+   how tables and charts fit the sheet); src/lib/print-prepare.ts is the
+   RUNTIME half (deferred tiles mount, lazy images load, short tiles are
+   measured and marked to keep whole) and runs on beforeprint and before the
+   menu's own print. Read both before changing either.
+
+   The rule for what prints (BOARD-DESIGN-GUIDELINES §17): controls are
+   chrome and never print — sidebar, top bar, docks, the Ask panel and pill,
+   per-tile filter switches, ± outline toggles, sort footers, the "⋯"/rename/
+   Ask/pulse/refresh/remove buttons, disclosure chevrons, "show more"/pager
+   footers — every one carries [data-no-print]. The board title, its
+   data-as-of line, every tile's title, subtitle, legend, action line and its
+   full table or chart are content and stay. [role="tooltip"] and Radix's
+   floating popper wrapper are caught generically.
+
+   Paper: none of this assumes a sheet size. `size: A4` below is a request;
+   Windows' "Microsoft Print to PDF" printed US Letter regardless (both real
+   prints, 16-Sep), so tables and charts fit whatever column the browser lays
+   out — never a hard-coded width.
+   ───────────────────────────────────────────────────────────────────────────── */
+@media print {
+  @page {
+    /* Portrait (16-Sep-2026, after the first real print). Landscape was a
+       guess about wide tables, and it bought nothing: the driver's paper
+       wins over `size`, so the only visible effect was a table laid out
+       sideways against the sheet. What actually makes a wide table fit is
+       the table block further down. */
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  [data-no-print],
+  [role="tooltip"],
+  [data-radix-popper-content-wrapper],
+  [data-tour-offer] {
+    display: none !important;
+  }
+
+  /* AppLayout's content pane is h-screen + overflow-y-auto on screen, so the
+     app can scroll under a fixed top bar — exactly what would clip a tall
+     board to one viewport-height page if left in place for print.
+
+     Height alone was not enough (16-Sep-2026, first real print: 15 blank
+     sheets and one table on the last). The shell is four nested flex boxes —
+     AppLayout's row, this pane, <main>, the page wrapper — and Chromium
+     fragments a flex container badly: it reserved all 11,799 px of board
+     height as pages and painted almost nothing on them. A printed board is a
+     document, so print lays the shell out as plain blocks and every sheet
+     paints the content that sits on it. */
+  [data-print-root],
+  [data-print-scroll-pane],
+  [data-print-scroll-pane] > main,
+  [data-print-scroll-pane] > main > div {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* Force the light palette even under data-theme="dark" — a printed page is
+     read on paper, not a screen, and a near-black background either burns
+     through a cartridge or (Save as PDF) just looks broken. Layer 1 (hex)
+     and layer 2 (the shadcn HSL bridge) both, per the token-architecture
+     note at the top of this file — components read one or the other
+     depending on when they were written, and print has to win over both.
+     Copied verbatim from the :root[data-theme='light'] block above; keep
+     the two in sync if that block's values ever change. */
+  :root,
+  :root[data-theme='dark'] {
+    --bg: #f7f4ef;
+    --panel: #f2eee7;
+    --surface: #fffdf9;
+    --ink: #22201d;
+    --mut: #6d6862;
+    --mut2: #78726a;
+    --rule: #ddd5c7;
+    --rule2: #c4baa9;
+    --acc: #b3271b;
+    --acc-soft: rgba(179, 39, 27, 0.09);
+    --pos: #1f6b4f;
+    --neg: #b3271b;
+    --warn: #9a6212;
+    --hov: rgba(34, 32, 29, 0.05);
+    --flag-ring: #d9b25a;
+    --flag-bg: #fbf6ec;
+    --s1: #2a78d6;
+    --s2: #eb6834;
+    --topbar: rgba(247, 244, 239, 0.85);
+
+    --background: 37.5 33.3% 95.3%;
+    --foreground: 36 7.9% 12.4%;
+    --card: 40 100% 98.8%;
+    --card-foreground: 36 7.9% 12.4%;
+    --card-border: 38.2 24.4% 82.4%;
+    --popover: 40 100% 98.8%;
+    --popover-foreground: 36 7.9% 12.4%;
+    --popover-border: 38.8 26.2% 87.3%;
+    --primary: 4.7 73.8% 40.4%;
+    --primary-foreground: 40 100% 98.8%;
+    --secondary: 38.2 29.7% 92.7%;
+    --secondary-foreground: 36 7.9% 12.4%;
+    --muted: 38.2 29.7% 92.7%;
+    --muted-foreground: 32.7 5.3% 40.6%;
+    --accent: 4.7 73.8% 40.4%;
+    --accent-foreground: 40 100% 98.8%;
+    --destructive: 4.7 73.8% 40.4%;
+    --destructive-foreground: 40 100% 98.8%;
+    --border: 38.2 24.4% 82.4%;
+    --input: 37.8 18.6% 71.6%;
+    --ring: 4.7 73.8% 40.4%;
+    --chart-1: 4.7 73.8% 40.4%;
+    --chart-2: 157.9 55.1% 27.1%;
+    --chart-3: 35.3 79.1% 33.7%;
+    --chart-4: 38.2 20% 78.4%;
+    --chart-5: 32.7 5.3% 40.6%;
+  }
+
+  /* ── Page breaks: the seams a printed board may break at ─────────────────
+
+     [data-print-tile] is every TileCard section AND every ask card (Board.tsx
+     marks its own section, which used to keep overflow-hidden and clipped a
+     long answer table at the card's bottom edge). A tile MAY break across
+     sheets — it must: on screen a tile is `overflow-hidden`, and an element
+     with clipped overflow is MONOLITHIC to the fragmentation engine, so a
+     tile taller than the sheet (the Sales snapshot tile is ~3,000 px) was
+     pushed whole onto a fresh page and then clipped. `break-inside: avoid`
+     on top of that asked for exactly the blank sheets we got.
+
+     So `avoid` is placed only on the units that are genuinely small:
+       · a tile that FITS a sheet — measured per print by print-prepare.ts
+         in print mode (the column already at the printed width) against
+         the @page box read from this stylesheet: data-print-keep on any
+         tile no taller than 85% of the page's content height, so it begins
+         on a fresh sheet rather than splitting (third print: the "Added
+         from Ask Munim" card broke across two sheets it fitted either of);
+       · a stat band / KPI strip (data-print-keep is static on those);
+       · a table row;
+     and the seams are steered with break-before/after on the real structure:
+       · a tile's header never sits alone at the foot of a sheet;
+       · a tile's legend and action line never sit alone at the head of the
+         next (the second real print stranded "→ The tall days are already
+         known…" on its own sheet);
+       · a section band ("STORE BY STORE") is never the last thing on a sheet;
+       · a section-header row inside a grouped table keeps its first rows;
+       · a long table continues onto the next sheet with its column header
+         repeated (table-header-group) — verified on the second print. */
+  [data-print-tile] {
+    overflow: visible !important;
+    break-inside: auto;
+    page-break-inside: auto;
+    box-shadow: none !important;
+  }
+  [data-print-keep] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  [data-print-tile] > div:first-child,
+  [data-print-heading] {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  [data-print-foot] {
+    break-before: avoid;
+    page-break-before: avoid;
+  }
+  [data-print-root] thead {
+    display: table-header-group;
+  }
+  [data-print-root] tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  tr[data-print-section-head] {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* Tables: the fitting rules live in the PRINT MODE block after this one,
+     keyed on html[data-printing] rather than on print media, because the
+     same rules have to hold on screen while print-prepare.ts measures each
+     table. What stays here is print-only cosmetics. */
+  .gg-scroll-x {
+    background: none !important;
+  }
+  .gg-table th:first-child,
+  .gg-table td:first-child {
+    position: static !important;
+    box-shadow: none !important;
+  }
+
+  /* ── Charts: fill the printed column ─────────────────────────────────────
+
+     recharts' ResponsiveContainer measures its chart with a ResizeObserver;
+     the callback and the React re-render it queues both land AFTER the print
+     snapshot, so a chart prints at its screen geometry — part of the column
+     used, the rest blank (second real print). A window `resize` nudge does
+     nothing here: the container has no window listener.
+
+     What is deterministic: recharts' Surface always emits the SVG with a
+     `viewBox` matching its width/height attributes, so CSS `width: 100%;
+     height: auto` scales the whole drawing — text, marks, axes — to the
+     column, aspect preserved, on any sheet. The fixed-height wrappers
+     around it (recharts' own, and each caller's `style={{ height }}` frame
+     marked data-chart-frame) go to auto so the taller result is not clipped
+     or overlapped. Multi-panel chart grids stack to one column
+     (data-print-stack) so each panel gets the whole column instead of half.
+
+     Legibility: scaling DOWN is what shrinks tick labels, and that happens
+     only when the chart was measured wider than the column. The board menu's
+     print avoids it: print mode (below) narrows the board to the printed
+     column on screen first, the observer re-measures every chart there, and
+     the scale is ~1×. A Ctrl+P print gets the scaling alone. */
+  [data-print-root] .recharts-responsive-container,
+  [data-print-root] .recharts-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  /* max-height on the SVG too: with any max-height left in place Chrome
+     keeps the attribute height (660×160 instead of 660×264 in the
+     scratch check of this rule) and the drawing letterboxes. */
+  [data-print-root] svg.recharts-surface {
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: none !important;
+  }
+  [data-print-root] [data-chart-frame] {
+    height: auto !important;
+  }
+  [data-print-root] [data-print-stack] {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+  }
+  svg,
+  canvas {
+    max-width: 100% !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   PRINT MODE — html[data-printing], set by print-prepare.ts on beforeprint
+   (Ctrl+P) and before the board menu's own window.print(), removed on
+   afterprint. Not a media query on purpose: these rules must hold on SCREEN
+   while the tables and tiles are measured, and identically in the print
+   that follows, so what was measured is what prints.
+
+   Two things happen in print mode.
+
+   1. The board takes the printed column's width. --print-content-width is
+      the @page box's content width, read from THIS stylesheet's @page rule
+      through the CSSOM (print-prepare.ts pageBox()), so the screen lays the
+      board out at the width the print will have: recharts' observers see the
+      narrower container and re-render (the menu print waits for them), a
+      tile's height becomes its printed height, a table's overflow is the
+      print's overflow. Screen media only — in print the browser's own page
+      width applies, and if a driver delivers a wider sheet than declared
+      nothing here caps it.
+
+   2. Tables get their print typography and their fit. Every cell is
+      `whitespace-nowrap` on screen, which makes a table's minimum width the
+      sum of its longest cells — wider than any portrait column for a
+      9-column money table. A number carries no space, so `white-space:
+      normal` never breaks one; only headers, product names and "avg price
+      ₹918"-style notes fold. The `.truncate` on a SKU name is the other
+      nowrap in disguise. Then each table is measured against its container
+      by print-prepare.ts fitTables(): a table that fits keeps full size, a
+      table that still overflows gets --print-table-zoom, its container's
+      width over its own, and `zoom` scales the whole table — type, the
+      sub-notes under a figure, thumbnails, padding — by that one factor,
+      keeping the main/sub hierarchy and, unlike `transform`, taking part in
+      layout. A blanket 0.78 (second pass) was wrong both ways: the 14-day
+      store table still spilled its last column past the card edge, and
+      narrow tables shrank for nothing.
+
+      The two wrappers that scroll a table on screen (TileCard's
+      .overflow-x-auto.gg-scroll-x; an ask answer table's 430px
+      overflow-y-auto box) open up, inside tiles only, so every column and
+      row is measured and printed rather than the slice the viewport showed.
+   ───────────────────────────────────────────────────────────────────────── */
+@media screen {
+  html[data-printing] [data-print-page] {
+    max-width: var(--print-content-width, none) !important;
+  }
+}
+html[data-printing] [data-print-root] table {
+  zoom: var(--print-table-zoom, 1);
+  table-layout: auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+html[data-printing] [data-print-root] th,
+html[data-printing] [data-print-root] td {
+  white-space: normal !important;
+  padding-top: 3px !important;
+  padding-bottom: 3px !important;
+}
+html[data-printing] [data-print-root] td .truncate,
+html[data-printing] [data-print-root] th .truncate {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+html[data-printing] [data-print-root] td .line-clamp-2 {
+  display: block !important;
+  overflow: visible !important;
+  -webkit-line-clamp: unset !important;
+}
+html[data-printing] [data-print-tile] .overflow-x-auto,
+html[data-printing] [data-print-tile] .overflow-y-auto {
+  overflow: visible !important;
+  max-height: none !important;
+}

@@ -1,0 +1,25 @@
+# Data files are bytes, not text: no line-ending conversion anywhere, so the
+# manifest (sha256/bytes per file) describes the same bytes on Windows
+# checkouts, in the Linux image and in the bucket later.
+#
+# Since 8-Sep-2026 every file here is Parquet, which git would never have
+# treated as text anyway — this rule earned its keep while thirteen CSVs were
+# LF in the index and CRLF in a Windows working copy, which made a
+# Windows-built manifest call every one of them stale on Fly and made the two
+# platforms compute different dataVersions for the same commit. It stays as
+# the guard for anything that lands here next.
+data/v3/* -text
+
+# The golden catalog bodies are a gzip stream — a CRLF conversion would make
+# the fixture undecodable on the other platform.
+artifacts/data-service/tests/fixtures/*.gz -text -diff
+
+# Partitioned tables (data/v3/<table>/<part>.parquet, sales_line/ first, 9-Sep-2026)
+# are bytes too.
+data/v3/**/* -text
+
+# The Ask eval's attachment fixtures are uploaded as-is (attach-files.mjs sends
+# the bytes and their size), so a Windows run must upload the same bytes as a
+# Linux one. A checkout made before this rule (28-Sep-2026) keeps its CRLF
+# copies until the files are checked out again.
+eval/ask-munim/fixtures/* -text

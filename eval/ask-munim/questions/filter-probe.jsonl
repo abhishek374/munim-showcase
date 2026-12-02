@@ -1,0 +1,4 @@
+{"id": "f-sales-kora", "category": "probe", "question": "What were net sales at Koramangala yesterday?", "ctx": null, "followUpDepth": 0, "notes": "trading metric, single store filter"}
+{"id": "f-sales-yela", "category": "probe", "question": "What were net sales at Yelahanka yesterday?", "ctx": null, "followUpDepth": 0, "notes": "same metric, different store"}
+{"id": "f-frozen-kora", "category": "probe", "question": "How much frozen capital is sitting at Koramangala?", "ctx": null, "followUpDepth": 0, "notes": "inventory metric, single store filter"}
+{"id": "f-frozen-yela", "category": "probe", "question": "How much frozen capital is sitting at Yelahanka?", "ctx": null, "followUpDepth": 0, "notes": "same metric, different store"}

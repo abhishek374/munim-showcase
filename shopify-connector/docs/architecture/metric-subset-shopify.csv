@@ -1,0 +1,263 @@
+metric,munim_source,shopify,data_needed,note
+v4_trading_day.net_sales,S:693 simple,yes,order_lines.net_sales → sales_sku_day (store `web`),d2c 1-Oct definition (above). d2c name today: `net_sales`
+v4_trading_day.gross_sales,S:823,yes,"order_lines original_total, discount, tax","Define gross ex-tax = net_sales + discount ex-tax, so gross − discount = net holds. Decide in the exporter"
+v4_trading_day.forecast_net_sales,S:841,partial,none in Shopify; Munim's forecast_engine.py (build_derived),"One engine for both modes since 3-Oct: Munim builds the forecast from the exported sales"
+v4_trading_day.units_sold,S:857,yes,order_lines.quantity,"Ordered quantity, before refunds"
+v4_trading_day.bills,S:885,yes,orders,bills = orders (store_day.sql already uses distinct online order ids for `web`)
+v4_trading_day.baseline,S:903,yes,derived (agg_trading_day.sql: median of trailing 4 same weekdays),Needs 2 or more weeks of history
+v4_trading_day.gross_profit,S:919,partial,variants.unit_cost,COGS = qty × current unit_cost. Exclude NULL-cost lines from numerator and denominator; show coverage
+v4_trading_day.baseline_profit,S:950,partial,unit_cost,as above
+v4_trading_day.gross_margin_pct,S:966,partial,unit_cost,as above
+v4_trading_day.mtd_sales,S:991,yes,orders,
+v4_trading_day.avg_bill_value,S:1005,yes,orders,Shown as AOV
+v4_trading_day.mtd_pace,S:1029; R: metrics/sales.py:mtd_pace_v4,partial,targets (Business profile upload: targets-template.csv),
+v4_inventory_current.capital_in_stock,R: metrics/inventory.py:capital_in_stock,partial,inventory_level_snapshot.on_hand × unit_cost; stock-reliable flag,"""Physical stores"" = configured stocking locations"
+v4_inventory_current.aged_stock_value,S:1102,partial,snapshot + last sale from order_lines,
+v4_inventory_snapshot.frozen_capital,R: inventory.py:frozen_capital,partial,as above; perishable flag [CFG],Evergreen 60-day floor by default
+v4_inventory_snapshot.transfer_freeable,R: inventory.py:transfer_freeable,partial,2+ stocking locations,
+v4_inventory_snapshot.stockouts_on_sellers,R: inventory.py:stockouts_on_sellers,partial,"snapshot.available, sales velocity",Reliability flag
+v4_inventory_snapshot.stockout_risk_per_day,R: inventory.py:stockout_risk_per_day,partial,+ variants.price,list_price = price ex tax
+v4_inventory_snapshot.stockout_lost_sales,R: inventory.py:stockout_lost_sales,partial,as above,
+v4_inventory_snapshot.days_of_cover,R: inventory.py:days_of_cover,partial,"snapshot × cost, COGS",
+v4_inventory_snapshot.dead_stock_value,R: inventory.py:dead_stock_value,partial,"snapshot, last sale",
+v4_inventory_snapshot.inventory_to_sales_index,R: inventory.py:inventory_to_sales_index,partial,category = product_type,
+v4_inventory_snapshot.gmroi,R: inventory.py:gmroi,partial,"weeks of snapshots, cost",
+v4_inventory_snapshot.turns,R: inventory.py:turns,partial,as above,
+v4_inventory_snapshot.aged_pct,R: inventory.py:aged_pct,partial,snapshot,
+v4_inventory_snapshot.avg_stock_age_days,R: inventory.py:avg_stock_age_days,partial,"snapshot, last sale",
+v4_inventory_snapshot.stockout_rate,R: inventory.py:stockout_rate,partial,"snapshot, velocity",
+v4_input_metrics.footfall,R: metrics/input_metrics.py:footfall,no,[FOOT],
+v4_input_metrics.conversion_rate,R: input_metrics.py:conversion_rate,no,[FOOT],The web equivalent is website_conversion_rate
+v4_input_metrics.avg_bill_value,R: input_metrics.py:avg_bill_value_v4,yes,orders,
+v4_input_metrics.items_per_bill,R: input_metrics.py:items_per_bill,yes,order_lines,units ÷ orders
+v4_input_metrics.in_stock_rate,R: input_metrics.py:in_stock_rate,partial,agg_stockout_day from snapshot,Reliability flag
+v4_input_metrics.new_sku_share,R: input_metrics.py:new_sku_share_v4,yes,variants.created_at / products.published_at,Launch-date proxy
+v4_input_metrics.repeat_customer_share,R: input_metrics.py:repeat_customer_share,partial,"orders.customer_id, customers",Protected level 1
+v4_stock_movement.transfer_volume,R: metrics/stock_movement.py:transfer_volume,no,Shopify transfers not pulled,
+v4_stock_movement.writeoff_value_inr,R: stock_movement.py:writeoff_value_inr,no,inventory adjustments not pulled,
+v4_stock_movement.writeoff_rate,R: stock_movement.py:writeoff_rate,no,as above,
+v4_stock_movement.receipts_vs_expected,R: stock_movement.py:receipts_vs_expected,no,purchase orders not in core Shopify,
+targets.target,S:1605; R: metrics/sales.py:target_v4,partial,Business profile upload (targets-template.csv),
+targets.vs_target,S:1615; R: sales.py:vs_target,partial,targets,
+business_targets.target_value,S:1649,yes,per-tenant config (Munim defaults),
+business_targets.target_value_high,S:1657,yes,config,
+order_lines.category_sales,S:1712,yes,order_lines + variants.product_type,Category = product_type (tag fallback)
+order_lines.attach_rate,R: basket.py:attach_rate,yes,"order_lines + variants.product_type (orders = bills)","Share of orders containing the anchor category (a category filter; no default for a brand). Munim 2-Oct"
+order_lines.category_co_occurrence,R: basket.py:category_co_occurrence,yes,"order_lines + variants.product_type","Other categories in the orders that contain the anchor category. Munim 2-Oct"
+order_lines.aov_with_category,R: basket.py:aov_with_category,yes,"order_lines + variants.product_type","Order value with vs without the anchor category. Munim 2-Oct"
+sales_sku_day.sku_net_sales,S:1770,yes,order_lines,
+sales_sku_day.sku_units,S:1781,yes,order_lines,
+sales_sku_day.sku_gross_sales,S:1792,yes,order_lines,gross ex-tax (as above)
+sales_sku_day.sku_discount,S:1803,yes,order_lines.discount,"Ex-tax, to match net"
+sales_sku_day.sku_cogs,S:1814,partial,unit_cost,
+sales_sku_day.sku_discount_rate_pct,S:1825,yes,order_lines,
+sales_sku_day.sku_avg_selling_price,S:1838,yes,order_lines,
+sales_line.median_bill_value,S:1903,yes,order = bill,
+sales_line.avg_bill_value,S:1914,yes,,
+sales_line.bill_count,S:1925,yes,,
+sales_line.units_per_bill,S:1933,yes,,
+sales_line.lines_per_bill,S:1944,yes,,
+sales_line.line_net_sales,S:1955,yes,,
+stores.sales_per_sqft,S:2038,no,Store size in square feet [POS],
+campaigns.incremental_revenue,S:2109,no,[CRM],Not Meta Ads
+campaigns.roi,S:2149,no,[CRM],
+campaigns.incremental_lift_pp,S:2161,no,[CRM],
+campaigns.campaign_match_rate,S:2169 (not_computable),no,[CRM],
+campaigns.treated_purchase_rate,S:2182,no,[CRM],
+campaigns.holdout_purchase_rate,S:2194,no,[CRM],
+campaigns.treated_avg_basket,S:2206,no,[CRM],
+campaigns.holdout_avg_basket,S:2218,no,[CRM],
+campaigns.delivery_rate,S:2230,no,[CRM],
+campaigns.open_rate,S:2242,no,[CRM],
+campaigns.revenue_per_1000_sent,S:2254,no,[CRM],
+campaigns.cost_per_incremental_rupee,S:2267,no,[CRM],
+hourly_billing.hourly_revenue,S:2317,yes,orders.created_at (shop timezone),Freshness = pull cadence
+hourly_billing.hourly_pacing,registry hourly_pacing,yes,"orders.created_at (shop timezone), forecast_store_day",Reads the Hourly board: sold so far / expected by now for the latest day
+hourly_billing.billing_gap,registry billing_gap,yes,orders.created_at (shop timezone),Usual bills (last 8 same weekdays) minus actual; latest day only
+drops.days_into_cycle,S:2419,no,[CFG],
+drop_sellthrough.sell_through_by_drop,S:2464,no,Stock receipts per drop [CFG],
+v4_customer_day.identified_sales,S:2538,partial,orders.customer_id,"""Visit"" = customer × day with an order"
+v4_customer_day.identified_customers,S:2547,partial,as above,
+v4_customer_day.identified_visits,S:2556,partial,as above,
+v4_customer_day.identified_spend_per_customer,S:2564,partial,as above,
+v4_customer_day.customers_came_back,R: input_metrics.py:customers_came_back,partial,"orders.customer_id, customers","Of one window's customers, how many bought again in the next window. Protected level 1"
+sku_weekly_sales.sku_units_sold,S:2658,yes,order_lines,
+fact_web_event.sessions,S:2761,partial,sessions_daily (level 2),Humans only (ShopifyQL); a window sums days. d2c `sessions`
+fact_web_event.unique_clients,S:2769,partial,sessions.online_store_visitors,Distinct visitors for one day or a trailing 7/14/28/30/90-day window ending the last whole day; other windows are not available (a distinct count does not add up across days)
+fact_web_event.viewing_sessions,S:2777,yes,sessions.session_viewed_product,Human sessions that viewed a product page
+fact_web_event.cart_sessions,S:2788,partial,sessions_with_cart_additions,d2c `cart_sessions`
+fact_web_event.checkout_sessions,S:2799,partial,sessions_that_reached_checkout,Meaningless after GoKwik [GK]
+fact_web_event.purchase_sessions,S:2810,partial,→ orders,"Orders, not completed-checkout sessions"
+fact_web_event.website_conversion_rate,S:2829,partial,orders ÷ sessions,d2c `orders_per_session`; rename
+fact_web_event.cart_to_purchase_rate,S:2861,partial,orders ÷ cart sessions,d2c `cart_to_order_rate`; rename
+fact_web_event.session_to_cart_rate,S: native_session_funnel_daily ratio,partial,sessions_with_cart_additions ÷ sessions,"Shopify sessions only; splits by referrer source, device, landing page"
+fact_web_event.session_to_view_rate,S:2886,yes,sessions.session_viewed_product,Product-view sessions ÷ sessions
+fact_web_event.view_to_cart_rate,S:2901,yes,sessions.session_viewed_product + session_added_product_to_cart,"Of product-view sessions, the share that added to cart"
+fact_web_event.cart_to_checkout_rate,S:2919,partial,ShopifyQL,[GK] caveat
+fact_web_event.checkout_to_purchase_rate,S:2937,partial,orders ÷ checkout sessions,[GK] caveat
+fact_web_event.orders_per_purchasing_session,S:2966,no,,Dropped from the identity (= 1)
+fact_web_event.funnel_revenue_exposure,S:2982; R: metrics/web_flow.py:funnel_revenue_exposure,partial,sessions_channel_daily / sessions_landing_daily,Cart and checkout stages only; daily
+fact_web_event.funnel_stage_table,S:3033; R: web_flow.py:funnel_stage_table,partial,as above,No view stage
+fact_web_event.journey_path_sessions,R: web_flow.py:journey_path_sessions,no,[PIX],
+fact_web_event.journey_stage_transitions,R: web_flow.py,no,[PIX],
+fact_web_event.journey_event_purchase_rate,R: web_flow.py,partial,sessions session_* flags,Only where Shopify's checkout records the sale (blocked on GoKwik stores); same event list as journey_event_reach
+fact_web_event.journey_event_reach,R: web_flow.py,partial,sessions session_* flags,"Events: product_view, collection_view, search_submitted, add_to_cart, checkout_start, purchase; no payment or remove-from-cart events"
+fact_web_event.search_query_sessions,R: web_flow.py,partial,sessions.session_searched,Store total only: no split by search query
+fact_web_event.search_post_search_view_rate,R: web_flow.py,partial,search_conversions.search_click_rate,Proxy: sessions that clicked a search result ÷ search sessions (includes bots); not a later product view
+fact_web_event.search_to_cart_rate,R: web_flow.py,partial,sessions.session_searched + session_added_product_to_cart,Store total only: no split by search query
+fact_web_event.search_to_purchase_rate,R: web_flow.py,partial,sessions.session_searched + session_completed_checkout,Store total only; blocked where the checkout completes off Shopify (GoKwik)
+fact_web_event.search_revenue_exposure,R: web_flow.py,no,[PIX],
+fact_web_event.search_suggestion_ctr,R: web_flow.py,no,[PIX],
+fact_web_event.search_query_diagnosis,R: web_flow.py,no,[PIX],
+fact_web_event.mobile_page_load_percentile,R: web_flow.py,partial,web_performance LCP by device_type,Proxy: Largest Contentful Paint p50/p75/p90 (no p95); a window is the page-load-weighted mean of daily percentiles
+fact_web_event.mobile_interaction_latency_percentile,R: web_flow.py,partial,web_performance INP by device_type,"Proxy: Interaction to Next Paint p50/p75/p90 over all interactions, not only add to cart / checkout"
+fact_web_event.mobile_error_session_rate,R: web_flow.py,no,[PIX],
+fact_web_event.mobile_error_segment_conversion_rate,R: web_flow.py,no,[PIX],
+fact_web_event.mobile_conversion_loss,R: web_flow.py,no,[PIX],
+fact_web_event.mobile_error_session_rate_by_period,R: web_flow.py,no,[PIX],
+fact_web_event.mobile_page_load_p75_by_period,R: web_flow.py,partial,web_performance.lcp_p75_ms,"Proxy: LCP p75, mean of daily values per period"
+fact_web_event.mobile_interaction_latency_median_by_period,R: web_flow.py,partial,web_performance.inp_p50_ms,"Proxy: INP median, mean of daily values per period"
+fact_web_event.mobile_conversion_loss_by_period,R: web_flow.py,no,[PIX],
+fact_web_event.payment_attempt_sessions,S:3251,no,[PIX][PG],
+fact_web_event.payment_failed_sessions,S:3262,no,[PIX][PG],
+fact_web_event.payment_retry_sessions,S:3273,no,[PIX][PG],
+fact_web_event.checkout_to_payment_rate,S:3287,no,[PIX],
+fact_web_event.payment_success_rate,S:3305,no,[PIX][PG],
+fact_web_event.payment_failure_rate,S:3323,no,[PIX][PG],
+fact_web_event.payment_failure_rate_by_segment,R: web_flow.py,no,[PIX][PG],
+fact_web_event.payment_revenue_exposure,R: web_flow.py,no,[PIX][PG],
+fact_web_event.payment_failure_rate_by_period,R: web_flow.py,no,[PIX][PG],
+fact_web_event.payment_attempt_to_purchase_rate_by_period,R: web_flow.py,no,[PIX],
+fact_web_event.checkout_to_purchase_rate_by_period,R: web_flow.py,no,[PIX],
+fact_web_event.payment_funnel_stage_sessions,R: web_flow.py,no,[PIX],
+fact_web_event.payment_funnel_stage_rate,R: web_flow.py,no,[PIX],
+fact_web_event.payment_funnel_stage_baseline_rate,R: web_flow.py,no,[PIX],
+fact_web_event.payment_funnel_stage_gap,R: web_flow.py,no,[PIX],
+fact_web_event_item.sku_views,S:3484,no,[PIX],
+fact_web_event_item.sku_add_to_carts,S:3495,no,[PIX],
+fact_web_event_item.product_journey_role,R: web_flow.py,no,[PIX],
+fact_web_event_item.product_stock_context,R: web_flow.py,no,[PIX],
+fact_web_event_item.sku_entry_sessions,R: web_flow.py,no,[PIX],
+fact_web_event_item.sku_view_to_cart_rate,R: web_flow.py,no,[PIX],
+fact_web_event_item.sku_cart_to_purchase_rate,R: web_flow.py,no,[PIX],
+fact_web_event_item.sku_purchase_rate_vs_category_gap,R: web_flow.py,no,[PIX],
+fact_web_event_item.sku_view_sessions,R: web_flow.py,no,[PIX],
+fact_web_event_item.sku_purchase_sessions,R: web_flow.py,no,[PIX],
+fact_web_event_item.product_opportunity_score,R: web_flow.py,no,[PIX],
+fact_order_line.orders,S:3663,yes,orders,"ORDER_FILTER: not test, not cancelled (sales.py)"
+fact_order_line.online_net_sales,S:3671,yes,order_lines,= net_sales for a web-only brand
+fact_order_line.sku_net_sales,S:3741,yes,order_lines,
+fact_order_line.online_units,S:3749,yes,order_lines,
+fact_order_line.online_aov,S:3757,yes,,
+fact_order_line.web_kpi_baseline,R: web_flow.py:web_kpi_baseline,partial,sessions (level 2),Sales KPIs: yes. Hour-H sessions cannot be summed
+fact_order_line.web_conversion_window,R: web_flow.py:web_conversion_window,partial,orders ÷ sessions,
+fact_order_line.web_kpi_today_cumulative,R: web_flow.py:web_kpi_today_cumulative,partial,latest pull of today,"""As of the pull"", not hour H"
+fact_order_line.net_sales_gap_contribution,R: shopify_sessions.py:net_sales_gap_contribution,partial,,Three drivers from Shopify sessions: sessions; conversion (orders ÷ sessions); average order value
+fact_order_line.net_sales_identity,R: shopify_sessions.py:net_sales_identity,partial,,as above
+fact_returns.return_rate,S:3919,yes,refunds / returns vs orders,Pick: orders with a refund ÷ orders
+fact_returns.return_value_inr,S:3931,yes,refund_lines.net_sales_refunded,"Use ex-tax `net_sales_refunded` for net-sales consistency. d2c `refunds` (incl. tax and shipping, processed date) is a different figure; keep it as `refunds_paid` (proposed)"
+fact_returns.return_count,S:3939,yes,returns / refunds,
+fact_returns.restock_rate,S:3947,yes,refund_lines.restock_type,`return` → restock; `no_restock` → not on shelf
+fact_returns.return_exposure_value,R: inventory.py:return_exposure_value,partial,+ unit_cost,
+fact_site_probe_minute.site_uptime_pct,S:4024,no,[PROBE],
+fact_site_probe_minute.avg_response_time_ms,S:4036,no,[PROBE],
+fact_site_probe_minute.site_probe_percentile,R: web_flow.py,no,[PROBE],
+fact_site_probe_minute.site_probe_uptime,R: web_flow.py,no,[PROBE],
+fact_site_probe_minute.site_health_now,R: web_flow.py,no,[PROBE],
+fact_price_change.markdown_depth,S:4107,partial,variants.compare_at_price vs price,Current only; no history
+fact_price_change.effective_discount_pct,S:4122,partial,order_lines.discount,Better as realised discount
+fact_price_change.price_change_frequency,S:4137,no,price history (products is full_refresh),
+fact_price_change.days_since_last_price_change,R: metrics/pricing.py,no,as above,
+native_search_daily.searches,S:4239,no,not pulled; verify ShopifyQL,
+native_search_daily.zero_result_searches,S:4247,no,,
+native_search_daily.zero_result_search_rate,S:4255,no,,
+customer_facts.customer_count,S: customer_facts COUNT_DISTINCT,partial,"orders.customer_id, orders.discount_codes, orders.utm_*","Customers by their first order (Munim derived customer_facts). Protected level 1"
+customer_facts.repeat_rate_30d,S: customer_facts ratio,partial,"orders.customer_id","Second order within 30 days of the first; right-censored customers excluded. Protected level 1"
+customer_facts.repeat_rate_60d,S: customer_facts ratio,partial,"orders.customer_id","As 30d, 60 days. Protected level 1"
+customer_facts.repeat_rate_90d,S: customer_facts ratio,partial,"orders.customer_id","As 30d, 90 days. Protected level 1"
+customer_facts.repeat_rate_180d,S: customer_facts ratio,partial,"orders.customer_id","As 30d, 180 days. Protected level 1"
+customer_facts.median_days_to_second_order,S: customer_facts MEDIAN,partial,"orders.customer_id",Protected level 1
+order_facts.order_count,S: order_facts COUNT_DISTINCT,yes,"orders, orders.discount_codes, orders.utm_*","Orders with sequence, code and UTM (Munim SQL view)"
+order_facts.avg_order_value,S: order_facts AVG,yes,orders,
+order_facts.discount_code_order_share,S: order_facts ratio,yes,orders.discount_codes,"Share of orders carrying a discount code"
+product_facts.products_launched,S: product_facts COUNT_DISTINCT,yes,"order_lines, products","Launch = first sale (Munim derived product_facts)"
+product_facts.launch_units_30d,S: product_facts SUM,yes,"order_lines, products","NULL while younger than 30 days"
+product_facts.typical_launch_units_30d,S: product_facts MEDIAN,yes,"order_lines, products",
+product_facts.launch_net_sales_30d,S: product_facts SUM,yes,"order_lines, products",
+product_facts.typical_launch_net_sales_30d,S: product_facts MEDIAN,yes,"order_lines, products",
+product_facts.launches_scored,S: product_facts COUNT,yes,"order_lines, products","Launches with a full first 30 days that are not history-start"
+product_facts.launch_hit_rate,S: product_facts ratio,yes,"order_lines, products","Brand-relative: hit = the head launches carrying half of launch units"
+product_facts.launch_dud_rate,S: product_facts ratio,yes,"order_lines, products","Brand-relative: dud = at or below the 25th percentile of first-30-day units"
+product_facts.launch_units_14d,S: product_facts SUM,yes,"order_lines, products","NULL while younger than 14 days"
+product_facts.typical_launch_units_14d,S: product_facts MEDIAN,yes,"order_lines, products",
+product_facts.dormant_products,S: product_facts SUM,yes,"order_lines, products","Listed, 90+ days on sale, 0 units in 90 days; sales only, no stock counts"
+forecast_accuracy.forecast_wape,R: forecast_accuracy.py:forecast_wape,yes,"forecast_*_day backtest rows + sales_sku_day (Munim forecast_engine.py)","WAPE of the backtest forecast vs actual net sales. Munim 3-Oct"
+forecast_accuracy.forecast_mape,R: forecast_accuracy.py:forecast_mape,yes,"forecast_*_day backtest rows + sales_sku_day (Munim forecast_engine.py)","MAPE over days with sales (zero-sale days excluded). Munim 3-Oct"
+forecast_accuracy.forecast_bias,R: forecast_accuracy.py:forecast_bias,yes,"forecast_*_day backtest rows + sales_sku_day (Munim forecast_engine.py)","Signed error: forecast minus actual over actual. Munim 3-Oct"
+forecast_accuracy.forecast_band_coverage,R: forecast_accuracy.py:forecast_band_coverage,yes,"forecast_*_day backtest rows + sales_sku_day (Munim forecast_engine.py)","Days inside the stored 80% band (conformal, calibrated on the engine's own errors). Munim 3-Oct"
+forecast_accuracy.naive_forecast_wape,R: forecast_accuracy.py:naive_forecast_wape,yes,"forecast_*_day backtest rows + sales_sku_day (Munim forecast_engine.py)","Benchmark: WAPE of same weekday last week. Munim 3-Oct"
+forecast_accuracy.forecast_sku_wape_p25,R: forecast_accuracy.py:forecast_sku_wape_p25,yes,"forecast_*_day backtest rows + sales_sku_day (Munim forecast_engine.py)","SKU WAPE 25th percentile by sku_group. Munim 3-Oct"
+forecast_accuracy.forecast_sku_wape_median,R: forecast_accuracy.py:forecast_sku_wape_median,yes,"forecast_*_day backtest rows + sales_sku_day (Munim forecast_engine.py)","SKU WAPE median by sku_group. Munim 3-Oct"
+forecast_accuracy.forecast_sku_wape_p75,R: forecast_accuracy.py:forecast_sku_wape_p75,yes,"forecast_*_day backtest rows + sales_sku_day (Munim forecast_engine.py)","SKU WAPE 75th percentile by sku_group. Munim 3-Oct"
+forecast_accuracy.forecast_sku_wape_p90,R: forecast_accuracy.py:forecast_sku_wape_p90,yes,"forecast_*_day backtest rows + sales_sku_day (Munim forecast_engine.py)","SKU WAPE 90th percentile by sku_group. Munim 3-Oct"
+forecast_lead_accuracy.forecast_horizon_wape,R: forecast_accuracy.py:forecast_horizon_wape,yes,"forecast_network_horizon + sales_sku_day (Munim forecast_engine.py, build_derived)","Network WAPE of the forecast made N days ahead (1-30), replayed. Munim 4-Oct"
+forecast_lead_accuracy.forecast_horizon_bias,R: forecast_accuracy.py:forecast_horizon_bias,yes,"forecast_network_horizon + sales_sku_day (Munim forecast_engine.py, build_derived)","Signed error of the forecast made N days ahead, replayed. Munim 4-Oct"
+forecast_lead_accuracy.forecast_horizon_band_coverage,R: forecast_accuracy.py:forecast_horizon_band_coverage,yes,"forecast_network_horizon + sales_sku_day (Munim forecast_engine.py, build_derived)","Days inside the 80% band, N days ahead, replayed. Munim 4-Oct"
+forecast_lead_accuracy.naive_horizon_wape,R: forecast_accuracy.py:naive_horizon_wape,yes,"forecast_network_horizon + sales_sku_day (Munim forecast_engine.py, build_derived)","Benchmark at each lead: same weekday in the last week known. Munim 4-Oct"
+forecast_lead_accuracy.forecast_live_wape,R: forecast_accuracy.py:forecast_live_wape,yes,"forecast_vintage/ (published forecasts, append-only) + sales_sku_day (Munim build_derived)","WAPE of the forecasts actually published, N days ahead. Munim 4-Oct"
+forecast_lead_accuracy.forecast_live_band_coverage,R: forecast_accuracy.py:forecast_live_band_coverage,yes,"forecast_vintage/ (published forecasts, append-only) + sales_sku_day (Munim build_derived)","Published forecasts: days inside the 80% band. Munim 4-Oct"
+forecast_lead_accuracy.forecast_live_scored_days,R: forecast_accuracy.py:forecast_live_scored_days,yes,"forecast_vintage/ (published forecasts, append-only) + sales_sku_day (Munim build_derived)","Published forecasts: days scored so far (0 = not yet). Munim 4-Oct"
+forecast_outlook.forecast_month_net_sales,R: forecast_month.py:forecast_month_net_sales,yes,"forecast_month (Munim forecast_monthly.py, build_derived)","Expected net sales by month: this year + the next 12 months. Munim 4-Oct"
+forecast_outlook.forecast_month_lower_80,R: forecast_month.py:forecast_month_lower_80,yes,"forecast_month (Munim forecast_monthly.py, build_derived)","Low end of the month's 80% range. Munim 4-Oct"
+forecast_outlook.forecast_month_upper_80,R: forecast_month.py:forecast_month_upper_80,yes,"forecast_month (Munim forecast_monthly.py, build_derived)","High end of the month's 80% range. Munim 4-Oct"
+forecast_outlook.forecast_year_net_sales,R: forecast_month.py:forecast_year_net_sales,yes,"forecast_month (Munim forecast_monthly.py, build_derived)","This calendar year: actual + forecast to December. Munim 4-Oct"
+forecast_outlook.forecast_month_backtest_wape,R: forecast_month.py:forecast_month_backtest_wape,yes,"forecast_month_backtest (Munim forecast_monthly.py, build_derived)","Monthly forecast WAPE in its rolling backtest, by months ahead. Munim 4-Oct"
+forecast_accuracy.forecast_orders_wape,R: forecast_accuracy.py:forecast_orders_wape,yes,forecast_*_day forecast_orders backtest rows + agg_trading_day.bills (Munim forecast_engine.py),"WAPE of the orders forecast vs actual orders, 1 day ahead. Munim 4-Oct"
+forecast_accuracy.forecast_orders_bias,R: forecast_accuracy.py:forecast_orders_bias,yes,forecast_*_day forecast_orders backtest rows + agg_trading_day.bills (Munim forecast_engine.py),Signed error of the orders forecast. Munim 4-Oct
+forecast_accuracy.forecast_orders_band_coverage,R: forecast_accuracy.py:forecast_orders_band_coverage,yes,forecast_*_day forecast_orders backtest rows + agg_trading_day.bills (Munim forecast_engine.py),Days whose orders fell inside the 80% orders band. Munim 4-Oct
+forecast_accuracy.naive_orders_wape,R: forecast_accuracy.py:naive_orders_wape,yes,forecast_*_day forecast_orders backtest rows + agg_trading_day.bills (Munim forecast_engine.py),"Benchmark: same weekday last week, in orders. Munim 4-Oct"
+forecast_lead_accuracy.forecast_orders_horizon_wape,R: forecast_accuracy.py:forecast_orders_horizon_wape,yes,forecast_network_horizon forecast_orders + agg_trading_day.bills (Munim build_derived),"WAPE of the orders forecast made N days ahead (1-30), replayed. Munim 4-Oct"
+forecast_lead_accuracy.forecast_orders_horizon_bias,R: forecast_accuracy.py:forecast_orders_horizon_bias,yes,forecast_network_horizon forecast_orders + agg_trading_day.bills (Munim build_derived),"Signed error of the orders forecast N days ahead, replayed. Munim 4-Oct"
+forecast_lead_accuracy.forecast_orders_horizon_band_coverage,R: forecast_accuracy.py:forecast_orders_horizon_band_coverage,yes,forecast_network_horizon forecast_orders + agg_trading_day.bills (Munim build_derived),"Days inside the 80% orders band, N days ahead, replayed. Munim 4-Oct"
+forecast_lead_accuracy.naive_orders_horizon_wape,R: forecast_accuracy.py:naive_orders_horizon_wape,yes,forecast_network_horizon forecast_orders + agg_trading_day.bills (Munim build_derived),Orders benchmark at each lead: same weekday in the last week known. Munim 4-Oct
+forecast_lead_accuracy.forecast_orders_live_wape,R: forecast_accuracy.py:forecast_orders_live_wape,yes,forecast_vintage/ forecast_orders + agg_trading_day.bills (Munim build_derived),"WAPE of the orders forecasts actually published, N days ahead (none until a vintage with orders). Munim 4-Oct"
+forecast_outlook.forecast_orders,R: forecast_month.py:forecast_orders,yes,forecast_network_day / forecast_store_day forecast_orders (Munim forecast_engine.py),Expected orders over the next 30 days (or a window). Munim 4-Oct
+forecast_outlook.forecast_aov,R: forecast_month.py:forecast_aov,yes,forecast_network_day forecast_aov_inr (Munim forecast_engine.py),"Expected AOV (net sales per order), forecast as its own series. Munim 4-Oct"
+forecast_outlook.forecast_month_orders,R: forecast_month.py:forecast_month_orders,yes,"forecast_month expected_orders (Munim forecast_monthly.py, build_derived)",Expected orders by month: this year + the next 12 months. Munim 4-Oct
+fact_order.gross_sales,R: shopify_sales.py:gross_sales,yes,orders + order_lines,"Shopify Gross sales, ex tax, by order date; cancelled orders dropped. Munim 4-Oct"
+fact_order.discounts,R: shopify_sales.py:discounts,yes,order_lines discount,"Shopify Discounts, ex tax, by order date. Munim 4-Oct"
+fact_order.returns,R: shopify_sales.py:returns,yes,refund_lines.net_sales_refunded,"Shopify Returns, ex tax, by refund date; still settling inside the orders settling window. Munim 4-Oct"
+fact_order.net_sales,R: shopify_sales.py:net_sales,yes,order_lines.net_sales,Munim net sales (before returns); returns sit beside it. Munim 4-Oct
+fact_order.shipping_charges,R: shopify_sales.py:shipping_charges,yes,shipping_lines,"Shopify Shipping charges, after shipping discounts, ex tax. Munim 4-Oct"
+fact_order.taxes,R: shopify_sales.py:taxes,yes,orders.tax + refund_lines.tax,Shopify Taxes: order tax less tax refunded. Munim 4-Oct
+fact_order.total_sales,R: shopify_sales.py:total_sales,yes,"orders, shipping_lines, refund_lines",Shopify Total sales = gross - discounts - returns + shipping + taxes. Munim 4-Oct
+fact_order.sales_breakdown,R: shopify_sales.py:sales_breakdown,yes,"orders, shipping_lines, refund_lines","Shopify Total sales breakdown, one row per component. Munim 4-Oct"
+fact_order.orders,S: fact_order COUNT_DISTINCT,yes,orders,Orders by payment method or sales channel. Munim 4-Oct
+fact_order.order_net_sales,S: fact_order SUM,yes,"orders.payment_method, orders.source_name",Net sales by payment method or sales channel. Munim 4-Oct
+fact_order.aov,S: fact_order ratio,yes,orders,AOV by payment method or sales channel. Munim 4-Oct
+fact_order.order_share,R: shopify_sales.py:order_share,yes,"orders.payment_method, orders.source_name",COD vs prepaid (or channel) share of orders. Munim 4-Oct
+fact_order.order_return_rate,R: shopify_sales.py:order_return_rate,yes,orders + refund_lines,Orders placed in the window with a refund so far; maturing inside the settling window. Munim 4-Oct
+fact_order.free_shipping_order_share,S: fact_order ratio,yes,shipping_lines,Orders that paid no shipping / orders with a shipping line. Munim 4-Oct
+fact_order.returning_customer_rate,R: shopify_sales.py:returning_customer_rate,partial,orders.customer_id,Shopify returning customer rate for a period; identified customers only (protected level 1)
+fact_order.returning_customers,R: shopify_sales.py:returning_customers,partial,orders.customer_id,Identified customers who had ordered before; weekly with week. Protected level 1
+fact_order.first_time_customers,R: shopify_sales.py:first_time_customers,partial,orders.customer_id,Identified customers whose first order falls in the period. Protected level 1
+fact_order_discount.codes_used,S: fact_order_discount COUNT_DISTINCT,yes,order_discounts,Distinct discount codes used per day. Munim 4-Oct
+fact_order_discount.new_codes,R: shopify_sales.py:new_discount_codes,yes,order_discounts,Codes first USED that day; codes CREATED in Shopify admin need the read_discounts scope. Munim 4-Oct
+fact_order_discount.discount_orders,S: fact_order_discount COUNT_DISTINCT,yes,order_discounts,"Orders by discount kind (percentage, fixed, free shipping, manual, automatic). Munim 4-Oct"
+fact_order_discount.discount_value,S: fact_order_discount SUM,yes,order_discounts,Discount value ex tax by kind or code. Munim 4-Oct
+fact_returns.returned_units,S: fact_returns SUM,yes,refund_lines.quantity,Returned quantity by refund date. Munim 4-Oct
+fact_returns.product_unit_return_rate,R: shopify_sales.py:product_unit_return_rate,yes,refund_lines + order_lines (+ return_lines for reasons),Returned units / units sold by product. Munim 4-Oct
+sales_sku_day.abc_net_sales,R: shopify_sales.py:abc_net_sales,yes,order_lines,"Shopify ABC grade (A 80% / B 15% / C 5% of net sales, last 28 days). Munim 4-Oct"
+sales_sku_day.abc_sku_count,R: shopify_sales.py:abc_sku_count,yes,order_lines,Variants per ABC grade. Munim 4-Oct
+fact_order_line.cost_coverage,R: shopify_sales.py:cost_coverage,yes,variants.unit_cost,Share of net sales with a unit cost recorded; margin needs 95%. Munim 4-Oct
+fact_order_line.net_sales_with_cost,R: shopify_sales.py:net_sales_with_cost,yes,variants.unit_cost,Shopify Net sales with cost recorded. Munim 4-Oct
+fact_order_line.net_sales_without_cost,R: shopify_sales.py:net_sales_without_cost,yes,variants.unit_cost,Shopify Net sales without cost recorded. Munim 4-Oct
+customer_facts.repeat_rate,S: customer_facts ratio,partial,orders.customer_id,LIFETIME: customers with 2+ orders / all customers. Protected level 1
+customer_cohorts.active_loyalty_base,S: agg_customer_week MAX,partial,orders.customer_id,Identified customers who bought in the 90 days to each Saturday. Protected level 1
+customer_cohorts.new_customers,S: agg_customer_week MAX,partial,orders.customer_id,Weekly (Saturday week-ending) first-time identified customers. Protected level 1
+customer_cohorts.repeat_customers,S: agg_customer_week MAX,partial,orders.customer_id,Weekly identified customers making a repeat visit. Protected level 1
+customer_cohorts.lapsed_customers,S: agg_customer_week MAX,partial,orders.customer_id,Weekly identified customers whose last order turned 90 days old. Protected level 1
+customer_cohorts.reactivated_customers,S: agg_customer_week MAX,partial,orders.customer_id,Weekly identified customers back after 90+ days. Protected level 1
+customer_cohorts.diwali_only_cohort,S: agg_customer_week MAX,yes,"orders, customers, data/dim_occasion.csv","occasion_breadth_segment from the customer's orders in major occasion windows (d2c dim_customer)"
+customer_cohorts.rakhi_only_cohort,S: agg_customer_week MAX,yes,"orders, customers, data/dim_occasion.csv","occasion_breadth_segment from the customer's orders in major occasion windows (d2c dim_customer)"
+customer_cohorts.multi_occasion_cohort,S: agg_customer_week MAX,yes,"orders, customers, data/dim_occasion.csv","occasion_breadth_segment from the customer's orders in major occasion windows (d2c dim_customer)"

@@ -1,0 +1,3 @@
+{"id": "ds-yela", "category": "probe", "question": "What is the total dead stock value at Yelahanka?", "ctx": null, "followUpDepth": 0, "notes": "store-filtered dead_stock_value"}
+{"id": "ds-kora", "category": "probe", "question": "What is the total dead stock value at Koramangala?", "ctx": null, "followUpDepth": 0, "notes": "different store, same metric"}
+{"id": "ds-net", "category": "probe", "question": "What is the total dead stock value across the whole network?", "ctx": null, "followUpDepth": 0, "notes": "network baseline for comparison"}

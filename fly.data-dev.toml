@@ -1,0 +1,115 @@
+# Deploy: fly deploy -c fly.data-dev.toml
+app = "munim-data-dev"
+primary_region = "iad"  # Virginia — closest Fly region to the self-owned Neon DB in us-east-2 (Ohio)
+
+[build]
+  dockerfile = "artifacts/data-service/Dockerfile"
+
+[env]
+  PORT = "8099"
+  # METRIC_ENGINE was removed on 8-Sep-2026: the pandas engine is retired and
+  # the service runs on DuckDB only. The variable is still READ and ignored,
+  # with one warning at startup, for one release — so a machine that still
+  # has it as a Fly SECRET boots and says so rather than failing. There is
+  # nothing left for it to select, so it does not belong in the config.
+  #
+  # Bound DuckDB explicitly rather than letting it size itself off the host.
+  # DuckDB's default thread count is the HOST's core count, not the cgroup
+  # quota — on a shared-cpu-2x machine that is 8+ threads oversubscribing 2
+  # vCPUs, each with its own hash-join buffers, which inflates the memory
+  # tail for no throughput. Both allocations live inside this process's RSS,
+  # so they are the difference between the measured peak and the worst case.
+  DUCKDB_MEMORY_LIMIT = "768MB"
+  DUCKDB_THREADS = "2"
+  # Attached-file tables (uploads.py, 28-Sep-2026): the ONLY hosts this service
+  # will read a stored sheet from — the bucket the api-server writes to. A
+  # machine that does not hold an attached table loads it from the signed link
+  # the api-server sends (header x-upload-sources). A subdomain of a named
+  # host counts (bucket-style addresses). Unset = nothing is ever fetched.
+  UPLOAD_SOURCE_HOSTS = "fly.storage.tigris.dev,t3.storage.dev"
+  # MULTI-BRAND (release/brand-p5, docs/features/multi-brand.md): this app
+  # serves the demo (data/v3) AND every brand folder under the root —
+  # /brand-data/<brand_id>/ whose brand.json says brand_id: <brand_id>
+  # (today t_pilot). The brand of each call is the X-Munim-Brand header the
+  # API server sends; no header = the demo. MUNIM_INTERNAL_TOKEN (Fly SECRET,
+  # the same value on munim-dev) is REQUIRED in this mode: the service refuses
+  # to start without it. Unset this line (and drop [mounts]) to return to legacy.
+  MUNIM_BRANDS_ROOT = "/brand-data"
+
+# The brand folders (<brand_id>/brand.json, capabilities.json, v3/ ...). Refresh
+# with `flyctl ssh sftp put` + tar on EVERY machine (flyctl machine list).
+[mounts]
+  source = "brand_data"
+  destination = "/brand-data"
+
+
+# api-server fires a burst of requests at this on its own startup (cache
+# warming); scale-to-zero meant a cold-start race the first request always
+# lost. Always-on avoids it — the machine is cheap enough that this isn't a
+# meaningful cost tradeoff.
+[http_service]
+  internal_port = 8099
+  # false since 28-Sep-2026: the api-server reaches this app on its private
+  # address (http://munim-data-dev.flycast), and with force_https every such
+  # request was answered 301 to an https address that has no certificate.
+  # The public https address works as before.
+  force_https = false
+  # 7-Sep-2026: dev sleeps when idle. Fly's proxy suspends the machine after a
+  # few idle minutes and resumes it on the next request to this app (a board
+  # open on the dev app fetches /data/version through read-through, an Ask
+  # question posts /data/metric - both wake it); "suspend" keeps the process
+  # memory, so the warmed frame caches survive and a resume answers in ~1-3s;
+  # a cold "stop" would instead reboot (~3s to first answer, ~25s until the
+  # heavy Web Flow routes are warm). Boards are served from Neon snapshots
+  # regardless, so the sleep is invisible there. For a demo, set this back to
+  # "off" / 1 (or `flyctl scale count 1 --app munim-data-dev`) and redeploy.
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 0
+  # Explicit per-machine limits (5-Sep-2026 concurrency readout). Fly's
+  # default is 20 soft / 25 hard CONNECTIONS, which five open browser tabs
+  # (each holding several keep-alive sockets plus polling) exhaust — the
+  # proxy then queues everyone behind the slowest request. Counting
+  # requests instead. The ceiling used to be justified by "pandas under the
+  # GIL serialises work anyway"; DuckDB releases the GIL, so concurrency now
+  # buys real parallelism and the reason to queue is CPU (2 shared vCPUs),
+  # not the interpreter. Dev's 24/48 already sat above prod's and held, so it
+  # is unchanged — the number to revisit is prod's.
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 24
+    hard_limit = 48
+
+[[vm]]
+  cpu_kind = "shared"
+  # 512MB OOM-killed under a burst of concurrent v3 requests during cache
+  # warm-up — this service caches many pandas DataFrames in memory at once.
+  # 2048MB (matching prod) held until the Web Flow board (3-Sep) added
+  # several new event-grain tables — fact_web_event alone (3.3M rows,
+  # mostly string columns) loads at ~2.6GB as plain pandas object dtype
+  # despite being 55MB on disk. category dtype at generation time (see
+  # gen_web_flow.py's _categorize) cut that to ~700MB, but the v3 dataset
+  # as a whole (plus several OTHER new tables merged the same week —
+  # fact_price_change, fact_returns, stock-movement ledger) still pushed
+  # steady-state usage to ~1.86GB, OOM-killing 2048MB machines again.
+  # 2 CPUs is required to go above 2048MB on a shared VM (Fly's own
+  # constraint), not because this service is CPU-bound.
+  cpus = 2
+  # 8-Sep-2026, after the pandas engine was retired. Re-measured with
+  # scripts/mem_probe.py --catalog on the final tree (48 endpoints):
+  #
+  #     boot                    200 MB   (ready in 1.5s, first answer +0.05s)
+  #     warm-up settled         490 MB   (27s)
+  #     one sequential pass     792 MB settled / 980 MB peak
+  #     4 concurrent passes     892 MB settled / 908 MB peak
+  #     8 concurrent passes     920 MB settled / 1033 MB peak
+  #
+  # 8 concurrent passes over all 48 endpoints is ~384 requests in flight —
+  # far past anything a client generates, and it peaks at 1.0 GB. Worst case
+  # is that steady 920 MB plus a single query allowed to take the whole
+  # DUCKDB_MEMORY_LIMIT above: 920 + 768 = ~1.7 GB. 3072 leaves ~1.4 GB over
+  # that, which is the same margin 4096 gave the pre-retirement 2.7 GB peak.
+  #
+  # 2048 is still wrong, for a NEW reason: it is under the theoretical worst
+  # case, not merely under the observed one.
+  memory_mb = 3072

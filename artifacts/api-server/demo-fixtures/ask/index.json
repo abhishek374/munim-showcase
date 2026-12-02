@@ -1,0 +1,34 @@
+[
+  {
+    "id": "adsets-breakeven",
+    "question": "Which Meta adsets are below breakeven in the last 30 days, and how much did we spend on them?"
+  },
+  {
+    "id": "meta-last-week",
+    "question": "How did Meta ad spend and return on ad spend do last week compared with the week before?"
+  },
+  {
+    "id": "meta-vs-matched",
+    "question": "How many purchases does Meta report for the last 30 days, against the orders we can match to its ads?"
+  },
+  {
+    "id": "sales-last-week",
+    "question": "How did net sales last week compare with the week before, for retail and the website?"
+  },
+  {
+    "id": "store-behind",
+    "question": "Which store is furthest behind its sales target this month?"
+  },
+  {
+    "id": "refunds-products",
+    "question": "Which products had the most refunds in the last 30 days?"
+  },
+  {
+    "id": "frozen-stock",
+    "question": "How much cash is tied up in stock that has not sold in 60 days, and in which stores?"
+  },
+  {
+    "id": "web-share",
+    "question": "What share of yesterday's sales came from the website?"
+  }
+]

@@ -1,0 +1,11 @@
+fastapi==0.115.5
+uvicorn[standard]==0.32.0
+pandas==3.0.5
+pyarrow==25.0.1
+# METRIC_ENGINE=duckdb (engine.py) — imported lazily, so the service still
+# boots and serves on pandas if the wheel is ever missing. python:3.13-slim
+# has a manylinux wheel, no build step needed.
+duckdb==1.5.5
+python-multipart==0.0.12
+# Test-only: fastapi.testclient (tests/test_goldens.py catalog pass) needs httpx.
+httpx==0.28.1

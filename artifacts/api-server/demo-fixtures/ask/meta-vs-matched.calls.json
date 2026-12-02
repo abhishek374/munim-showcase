@@ -1,0 +1,14 @@
+[
+  {
+    "call": "{\"dateRange\":{\"lastNDays\":30},\"metric\":\"meta_reported_purchases\",\"table\":\"meta_ads\"}",
+    "label": "meta_ads.meta_reported_purchases (last 30d)",
+    "status": "ok",
+    "value": 7647
+  },
+  {
+    "call": "{\"dateRange\":{\"lastNDays\":30},\"metric\":\"meta_attributed_orders\",\"table\":\"meta_ads\"}",
+    "label": "meta_ads.meta_attributed_orders (last 30d)",
+    "status": "ok",
+    "value": 5483
+  }
+]

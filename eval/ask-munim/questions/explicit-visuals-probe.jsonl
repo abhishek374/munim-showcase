@@ -1,0 +1,2 @@
+{"id": "ex-report", "category": "explicit-visual", "question": "Give me a full report on yesterday's performance — sales trend chart, store comparison chart, and a table of the numbers.", "ctx": null, "followUpDepth": 0, "notes": "explicit multi-chart + table ask — must open the gate regardless of signal count"}
+{"id": "ex-chart-table", "category": "explicit-visual", "question": "Show me dead stock by store as a chart and the detailed numbers in a table.", "ctx": null, "followUpDepth": 0, "notes": "single breakdown (1 data signal) + explicit chart-and-table ask"}

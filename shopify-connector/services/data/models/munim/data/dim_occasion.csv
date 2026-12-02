@@ -1,0 +1,49 @@
+occasion_sk,occasion_code,year,occasion_name,occasion_date,window_start,window_end,pre_days,post_days,is_major,source
+1,valentines,2025,Valentine's Day,2025-02-14,2025-02-04,2025-02-15,10,1,false,fixed
+2,ugadi,2025,Ugadi,2025-03-30,2025-03-18,2025-04-01,12,2,true,cleartax-ka-2025
+3,mothers_day,2025,Mother's Day,2025-05-11,2025-04-27,2025-05-12,14,1,true,2nd-sun-may
+4,fathers_day,2025,Father's Day,2025-06-15,2025-06-03,2025-06-16,12,1,false,3rd-sun-jun
+5,friendship_day,2025,Friendship Day,2025-08-03,2025-07-24,2025-08-04,10,1,true,1st-sun-aug
+6,raksha_bandhan,2025,Raksha Bandhan,2025-08-09,2025-07-26,2025-08-11,14,2,true,wikipedia
+7,independence,2025,Independence Day,2025-08-15,2025-08-08,2025-08-16,7,1,false,fixed
+8,ganesh,2025,Ganesh Chaturthi,2025-08-27,2025-08-17,2025-08-29,10,2,true,cleartax-ka-2025
+9,navami,2025,Maha Navami / Ayudha Puja,2025-10-01,2025-09-24,2025-10-02,7,1,false,cleartax-ka-2025
+10,dussehra,2025,Vijayadashami,2025-10-02,2025-09-22,2025-10-04,10,2,true,cleartax-ka-2025
+11,diwali,2025,Deepavali,2025-10-20,2025-10-02,2025-10-23,18,3,true,cleartax-ka-2025
+12,rajyotsava,2025,Kannada Rajyotsava,2025-11-01,2025-10-27,2025-11-02,5,1,false,cleartax-ka-2025
+13,christmas,2025,Christmas,2025-12-25,2025-12-09,2025-12-27,16,2,true,fixed
+14,new_year,2026,New Year,2026-01-01,2025-12-25,2026-01-03,7,2,false,fixed
+15,sankranti,2026,Makar Sankranti,2026-01-14,2026-01-04,2026-01-16,10,2,true,factohr-ka-2026
+16,valentines,2026,Valentine's Day,2026-02-14,2026-02-04,2026-02-15,10,1,false,fixed
+17,ugadi,2026,Ugadi,2026-03-19,2026-03-07,2026-03-21,12,2,true,factohr-ka-2026
+18,mothers_day,2026,Mother's Day,2026-05-10,2026-04-26,2026-05-11,14,1,true,2nd-sun-may
+19,fathers_day,2026,Father's Day,2026-06-21,2026-06-09,2026-06-22,12,1,false,3rd-sun-jun
+20,friendship_day,2026,Friendship Day,2026-08-02,2026-07-23,2026-08-03,10,1,true,1st-sun-aug
+21,independence,2026,Independence Day,2026-08-15,2026-08-08,2026-08-16,7,1,false,fixed
+22,raksha_bandhan,2026,Raksha Bandhan,2026-08-28,2026-08-14,2026-08-30,14,2,true,wikipedia+factohr
+23,ganesh,2026,Ganesh Chaturthi,2026-09-14,2026-09-04,2026-09-16,10,2,true,factohr-ka-2026
+24,navami,2026,Maha Navami / Ayudha Puja,2026-10-20,2026-10-13,2026-10-21,7,1,false,factohr-ka-2026
+25,dussehra,2026,Vijayadashami,2026-10-21,2026-10-11,2026-10-23,10,2,true,factohr-ka-2026
+26,rajyotsava,2026,Kannada Rajyotsava,2026-11-01,2026-10-27,2026-11-02,5,1,false,factohr-ka-2026
+27,diwali,2026,Deepavali,2026-11-08,2026-10-21,2026-11-11,18,3,true,lakshmi-puja:drik+ka-2026-naraka-chaturdashi
+28,christmas,2026,Christmas,2026-12-25,2026-12-09,2026-12-27,16,2,true,fixed
+29,secret_santa,2025,Secret Santa / Christmas gifting,2025-12-20,2025-12-08,2025-12-31,12,11,true,pilotstore-dec-2025-sales
+30,secret_santa,2026,Secret Santa / Christmas gifting,2026-12-20,2026-12-08,2026-12-31,12,11,true,pilotstore-dec-2025-sales
+31,new_year,2027,New Year,2027-01-01,2026-12-25,2027-01-03,7,2,false,fixed
+32,sankranti,2027,Makar Sankranti,2027-01-15,2027-01-05,2027-01-17,10,2,true,officeholidays-ka-2027+drik
+33,valentines,2027,Valentine's Day,2027-02-14,2027-02-04,2027-02-15,10,1,false,fixed
+34,ugadi,2027,Ugadi,2027-04-07,2027-03-26,2027-04-09,12,2,true,officeholidays-ka-2027+drik
+35,mothers_day,2027,Mother's Day,2027-05-09,2027-04-25,2027-05-10,14,1,true,2nd-sun-may
+36,fathers_day,2027,Father's Day,2027-06-20,2027-06-08,2027-06-21,12,1,false,3rd-sun-jun
+37,friendship_day,2027,Friendship Day,2027-08-01,2027-07-22,2027-08-02,10,1,true,1st-sun-aug
+38,independence,2027,Independence Day,2027-08-15,2027-08-08,2027-08-16,7,1,false,fixed
+39,raksha_bandhan,2027,Raksha Bandhan,2027-08-17,2027-08-03,2027-08-19,14,2,true,drik+publicholidays
+40,ganesh,2027,Ganesh Chaturthi,2027-09-04,2027-08-25,2027-09-06,10,2,true,officeholidays-ka-2027+drik
+41,navami,2027,Maha Navami / Ayudha Puja,2027-10-08,2027-10-01,2027-10-09,7,1,false,drik
+42,dussehra,2027,Vijayadashami,2027-10-09,2027-09-29,2027-10-11,10,2,true,officeholidays-ka-2027+drik
+43,diwali,2027,Deepavali,2027-10-29,2027-10-11,2027-11-01,18,3,true,lakshmi-puja:drik+officeholidays-ka-2027
+44,rajyotsava,2027,Kannada Rajyotsava,2027-11-01,2027-10-27,2027-11-02,5,1,false,fixed
+45,secret_santa,2027,Secret Santa / Christmas gifting,2027-12-20,2027-12-08,2027-12-31,12,11,true,pilotstore-dec-2025-sales
+46,christmas,2027,Christmas,2027-12-25,2027-12-09,2027-12-27,16,2,true,fixed
+47,new_year,2028,New Year,2028-01-01,2027-12-25,2028-01-03,7,2,false,fixed
+48,sankranti,2028,Makar Sankranti,2028-01-15,2028-01-05,2028-01-17,10,2,true,publicholidays.in+drik

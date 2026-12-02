@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  body { margin:0; font-family:'Outfit',sans-serif; background:#f7f4ef; color:#22201d; -webkit-font-smoothing:antialiased; text-wrap:pretty; }
+  a { color:#b3271b; text-decoration:none; }
+  a:hover { color:#8f1f15; }
+  input, button { font-family:inherit; }
+  input:focus-visible, button:focus-visible { outline:2px solid #b3271b; outline-offset:2px; }
+  @keyframes rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+</style>
+</helmet>
+<div style="min-height:100vh; padding:40px 24px; display:flex; justify-content:center; align-items:flex-start; background:#f7f4ef">
+  <div style="width:920px; max-width:100%; background:#fffdf9; border:1px solid #e7e1d6; border-radius:14px; box-shadow:0 1px 2px rgba(34,32,29,.05), 0 10px 26px -14px rgba(34,32,29,.2); overflow:hidden">
+
+    <div style="display:flex; align-items:center; gap:12px; padding:14px 20px; border-bottom:1px solid #e7e1d6; flex-wrap:wrap">
+      <span style="display:inline-flex; align-items:center; font-size:11px; font-weight:600; color:#b3271b; background:rgba(179,39,27,.09); border-radius:999px; padding:4px 11px">Pulse</span>
+      <span style="min-width:0">
+        <span style="display:block; font-size:14px; font-weight:600">Snapshot · Network Pulse</span>
+        <span style="display:block; font-size:11px; color:#a29c93">{{ sourceLine }}</span>
+      </span>
+      <div style="margin-left:auto; display:flex; align-items:center; gap:10px">
+        <button onClick="{{ backToAsk }}" style="display:flex; align-items:center; gap:8px; border:1px solid #d3cbbd; background:transparent; color:#22201d; border-radius:9px; padding:7px 12px; font-size:12px; white-space:nowrap; cursor:pointer">
+          <svg viewBox="0 0 64 64" width="13" height="13" style="display:block" aria-hidden="true"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg>
+          Ask Munim to adjust
+        </button>
+        <button style="border:0; background:transparent; color:#a29c93; font-size:18px; line-height:1; padding:4px; cursor:pointer" aria-label="Close">×</button>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; align-items:start">
+
+      <div style="padding:20px; border-right:1px solid #e7e1d6">
+
+        <div style="display:flex; align-items:baseline; gap:8px">
+          <div style="font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:#a29c93">Cards · delivered together</div>
+          <span style="font-family:'Spline Sans Mono',monospace; font-size:10.5px; color:#a29c93">{{ cardCountLabel }}</span>
+        </div>
+        <div style="margin-top:10px; display:flex; flex-direction:column; gap:6px">
+          <sc-for list="{{ cards }}" as="c" hint-placeholder-count="1">
+            <div style="display:flex; align-items:center; gap:10px; border:1px solid #e7e1d6; background:#f7f4ef; border-radius:10px; padding:8px 12px">
+              <span style="font-family:'Spline Sans Mono',monospace; font-size:11px; color:#a29c93">{{ c.num }}</span>
+              <span style="flex:1; min-width:0">
+                <span style="display:block; font-size:13px">{{ c.title }}</span>
+                <span style="display:block; font-size:10.5px; color:#a29c93">{{ c.kind }}</span>
+              </span>
+              <button style="border:0; background:transparent; color:#a29c93; font-size:13px; cursor:pointer" aria-label="Remove card">✕</button>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:6px">
+          <button style="display:flex; align-items:center; gap:4px; border:1px solid #d3cbbd; background:transparent; color:#6d6862; border-radius:999px; padding:4px 10px; font-size:11.5px; white-space:nowrap; cursor:pointer">+ Trading Alert</button>
+          <button style="display:flex; align-items:center; gap:4px; border:1px solid #d3cbbd; background:transparent; color:#6d6862; border-radius:999px; padding:4px 10px; font-size:11.5px; white-space:nowrap; cursor:pointer">+ Close of Day</button>
+          <button style="display:flex; align-items:center; gap:4px; border:1px solid #d3cbbd; background:transparent; color:#6d6862; border-radius:999px; padding:4px 10px; font-size:11.5px; white-space:nowrap; cursor:pointer">+ Stock &amp; Cash</button>
+          <button onClick="{{ backToAsk }}" style="display:flex; align-items:center; gap:5px; border:1px solid #b3271b; background:transparent; color:#b3271b; border-radius:999px; padding:4px 10px; font-size:11.5px; white-space:nowrap; cursor:pointer">
+            <svg viewBox="0 0 64 64" width="12" height="12" style="display:block" aria-hidden="true"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg>
+            Ask Munim to create an additional card
+          </button>
+        </div>
+
+        <div style="font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:#a29c93; margin-top:22px">Refresh</div>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center">
+          <button onClick="{{ pickDaily }}" style="border-radius:999px; padding:5px 13px; font-size:11.5px; font-weight:500; cursor:pointer; border:1px solid {{ dailyEdge }}; background:{{ dailyFill }}; color:{{ dailyInk }}">Daily</button>
+          <button onClick="{{ pickLive }}" style="display:flex; align-items:center; gap:5px; border-radius:999px; padding:5px 13px; font-size:11.5px; font-weight:500; cursor:pointer; border:1px solid {{ liveEdge }}; background:{{ liveFill }}; color:{{ liveInk }}">
+            <sc-if value="{{ liveLocked }}" hint-placeholder-val="{{ true }}">
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" style="display:block" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path></svg>
+            </sc-if>
+            Live
+          </button>
+          <sc-if value="{{ showRequestLive }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ requestLive }}" style="border:0; background:transparent; color:#b3271b; font-size:11px; padding:0; cursor:pointer">→ Ask the workspace owner to make it live</button>
+          </sc-if>
+          <sc-if value="{{ liveRequested }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size:11px; color:#9a6212">Live requested · pending. Stays daily meanwhile.</span>
+          </sc-if>
+          <span style="font-size:11px; color:#a29c93">{{ refreshNote }}</span>
+        </div>
+
+        <div style="font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:#a29c93; margin-top:22px">Where it goes</div>
+        <div style="margin-top:8px; border:1px solid #e7e1d6; background:#f7f4ef; border-radius:10px; padding:10px 12px">
+          <div style="font-size:12.5px; font-weight:500">Your Pulse Digest</div>
+          <div style="font-size:11px; color:#a29c93; margin-top:2px; line-height:1.5">Every pulse lands in the digest. You own this one.</div>
+        </div>
+
+        <sc-if value="{{ isConfirm }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top:20px; display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+            <button onClick="{{ create }}" style="border:0; background:#b3271b; color:#fff; border-radius:10px; padding:9px 16px; font-size:12.5px; font-weight:500; white-space:nowrap; cursor:pointer">Create pulse</button>
+            <span style="font-size:11px; color:#a29c93">Nothing sends on WhatsApp until you add it.</span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isCreated }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:20px; border:1px solid #e7e1d6; border-radius:12px; overflow:hidden; animation:rise .3s ease both">
+            <div style="display:flex; align-items:center; gap:8px; padding:10px 12px; background:#f7f4ef; border-bottom:1px solid #e7e1d6">
+              <span style="width:16px; height:16px; border-radius:999px; background:#1f6b4f; color:#fff; font-size:10px; display:flex; align-items:center; justify-content:center">✓</span>
+              <span style="font-size:12.5px; font-weight:500">Pulse created · in your digest, refreshing {{ freqWord }}</span>
+            </div>
+
+            <button onClick="{{ toggleWa }}" style="width:100%; display:flex; align-items:center; gap:10px; padding:12px; border:0; border-bottom:1px solid #e7e1d6; background:#fffdf9; cursor:pointer; text-align:left">
+              <span style="width:22px; height:22px; border-radius:6px; background:#005c4b; color:#e9edef; font-size:10px; font-weight:600; display:flex; align-items:center; justify-content:center; flex-shrink:0">WA</span>
+              <span style="flex:1; min-width:0">
+                <span style="display:block; font-size:12.5px; font-weight:500">Also send to WhatsApp</span>
+                <span style="display:block; font-size:10.5px; color:#a29c93">Optional · a group, a time, and a card that reads on a phone</span>
+              </span>
+              <sc-if value="{{ needsAdapting }}" hint-placeholder-val="{{ false }}">
+                <span style="font-size:10px; font-weight:600; color:#9a6212; background:rgba(154,98,18,.1); border-radius:999px; padding:3px 8px; white-space:nowrap">Needs a WhatsApp version</span>
+              </sc-if>
+              <span style="color:#a29c93; font-size:11px">{{ waChevron }}</span>
+            </button>
+
+            <sc-if value="{{ waOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:14px 12px; display:flex; flex-direction:column; gap:14px; animation:rise .3s ease both">
+
+                <sc-if value="{{ waReady }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex; align-items:center; gap:8px; border:1px solid #e7e1d6; background:#f7f4ef; border-radius:10px; padding:9px 12px">
+                    <span style="font-size:11px; color:#1f6b4f">✓</span>
+                    <span style="flex:1; font-size:11.5px; color:#6d6862">Built for WhatsApp already — no second pass needed.</span>
+                    <button onClick="{{ showWaCard }}" style="border:0; background:transparent; color:#b3271b; font-size:11.5px; cursor:pointer">Show the card</button>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ showLayoutPicker }}" hint-placeholder-val="{{ false }}">
+                  <div>
+                    <div style="display:flex; align-items:baseline; gap:8px">
+                      <div style="font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:#a29c93">Layout</div>
+                      <sc-if value="{{ canUndo }}" hint-placeholder-val="{{ false }}">
+                        <button onClick="{{ undo }}" style="margin-left:auto; border:0; background:transparent; color:#b3271b; font-size:11px; cursor:pointer">↩ Undo {{ undoLabel }}</button>
+                      </sc-if>
+                    </div>
+                    <div style="margin-top:8px; border:1px solid #e7e1d6; border-radius:10px; overflow:hidden">
+                      <button onClick="{{ pickDigestLayout }}" style="width:100%; display:flex; align-items:center; gap:10px; text-align:left; border:0; border-bottom:1px solid #e7e1d6; cursor:pointer; padding:10px 12px; background:{{ digestRowFill }}">
+                        <span style="width:13px; height:13px; border-radius:999px; flex-shrink:0; border:1.5px solid {{ digestDotEdge }}; background:{{ digestDotFill }}"></span>
+                        <span style="flex:1; min-width:0">
+                          <span style="display:block; font-size:12.5px; font-weight:500; color:#22201d">Pulse Digest View</span>
+                          <span style="display:block; font-size:10.5px; color:#a29c93">As built — wide cards, full labels</span>
+                        </span>
+                        <sc-if value="{{ digestIsCurrent }}" hint-placeholder-val="{{ true }}">
+                          <span style="font-size:10px; font-weight:600; color:#b3271b; background:rgba(179,39,27,.09); border-radius:999px; padding:3px 8px; white-space:nowrap">Current</span>
+                        </sc-if>
+                      </button>
+                      <button onClick="{{ pickWaLayout }}" style="width:100%; display:flex; align-items:center; gap:10px; text-align:left; border:0; cursor:pointer; padding:10px 12px; background:{{ waRowFill }}">
+                        <span style="width:13px; height:13px; border-radius:999px; flex-shrink:0; border:1.5px solid {{ waDotEdge }}; background:{{ waDotFill }}"></span>
+                        <span style="flex:1; min-width:0">
+                          <span style="display:block; font-size:12.5px; font-weight:500; color:#22201d">Update Pulse Digest to fit WhatsApp</span>
+                          <span style="display:block; font-size:10.5px; color:#a29c93">{{ waRowNote }}</span>
+                        </span>
+                        <sc-if value="{{ waIsCurrent }}" hint-placeholder-val="{{ false }}">
+                          <span style="font-size:10px; font-weight:600; color:#b3271b; background:rgba(179,39,27,.09); border-radius:999px; padding:3px 8px; white-space:nowrap">Current</span>
+                        </sc-if>
+                      </button>
+                    </div>
+                    <div style="margin-top:7px; font-size:11px; color:#a29c93; line-height:1.5">{{ layoutNote }}</div>
+                  </div>
+                </sc-if>
+
+                <div>
+                  <div style="font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:#a29c93">Group</div>
+                  <div style="margin-top:8px; border:1px solid #e7e1d6; border-radius:10px; overflow:hidden">
+                    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+                      <label style="display:flex; align-items:center; gap:10px; padding:8px 12px; border-bottom:1px solid #e7e1d6; cursor:pointer">
+                        <input type="checkbox" checked="{{ g.on }}" onChange="{{ g.toggle }}" style="accent-color:#b3271b; flex-shrink:0" />
+                        <span style="min-width:0; flex:1">
+                          <span style="display:block; font-size:12.5px">{{ g.name }}</span>
+                          <span style="display:block; font-size:10.5px; color:#a29c93">{{ g.meta }}</span>
+                        </span>
+                      </label>
+                    </sc-for>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:#a29c93">Send at</div>
+                  <div style="margin-top:8px; display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+                    <input type="time" value="{{ sendTime }}" onChange="{{ setTime }}" style="font-family:'Spline Sans Mono',monospace; border:1px solid #d3cbbd; background:#f7f4ef; color:#22201d; border-radius:9px; padding:6px 10px; font-size:12.5px; outline:none" />
+                    <span style="font-size:11px; color:#a29c93">Asia/Kolkata · the digest itself refreshes before 06:00</span>
+                  </div>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-top:2px">
+                  <button onClick="{{ sendTest }}" style="border:1px solid {{ testEdge }}; background:{{ testFill }}; color:{{ testInk }}; border-radius:10px; padding:9px 14px; font-size:12.5px; font-weight:500; white-space:nowrap; cursor:pointer">{{ testLabel }}</button>
+                  <button onClick="{{ save }}" style="border:1px solid {{ onEdge }}; background:{{ onFill }}; color:{{ onInk }}; border-radius:10px; padding:9px 14px; font-size:12.5px; font-weight:500; white-space:nowrap; cursor:pointer">{{ onLabel }}</button>
+                </div>
+                <sc-if value="{{ testSent }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size:11.5px; color:#6d6862">Test sent to {{ testTarget }}. Tell Munim what looked off and it will redraw the card.</div>
+                </sc-if>
+
+                <div style="border-top:1px solid #e7e1d6; padding-top:11px; font-size:11px; color:#a29c93; line-height:1.5">Tip: say “for WhatsApp” when you ask Munim, and it designs the pulse for a phone from the start — no second pass.</div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="padding:20px">
+        <sc-if value="{{ adaptOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="animation:rise .3s ease both">
+            <div style="font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:#a29c93">Munim's WhatsApp version</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px">
+              <div>
+                <div style="font-size:10.5px; color:#a29c93; margin-bottom:6px">Pulse Digest View</div>
+                <div style="background:#0b141a; border-radius:10px; padding:8px">
+                  <div style="background:#005c4b; border-radius:8px; overflow:hidden">
+                    <div style="background:#0f8a6d; padding:7px 8px; font-size:10px; font-weight:600; color:#fff">Morning Brief · 11 stores</div>
+                    <div style="padding:7px; display:flex; flex-direction:column; gap:4px">
+                      <div style="background:#f7f4ef; border-radius:5px; padding:5px 6px"><div style="font-size:7px; color:#6d6862; letter-spacing:.05em">NETWORK SALES</div><div style="font-family:'Spline Sans Mono',monospace; font-size:13px; font-weight:600; color:#22201d">₹17.3L</div></div>
+                      <div style="background:#f7f4ef; border-radius:5px; padding:5px 6px"><div style="font-size:7px; color:#6d6862">Network Bills</div><div style="font-family:'Spline Sans Mono',monospace; font-size:10px; color:#22201d">3,740</div></div>
+                      <div style="background:#f7f4ef; border-radius:5px; padding:5px 6px"><div style="font-size:7px; color:#6d6862">Average Bill Value</div><div style="font-family:'Spline Sans Mono',monospace; font-size:10px; color:#22201d">₹462</div></div>
+                      <div style="background:#f7f4ef; border-radius:5px; padding:5px 6px"><div style="font-size:7px; color:#6d6862">MTD vs Target</div><div style="font-family:'Spline Sans Mono',monospace; font-size:10px; color:#22201d">₹116.2L</div></div>
+                    </div>
+                  </div>
+                  <div style="background:#005c4b; border-radius:8px; overflow:hidden; margin-top:6px">
+                    <div style="background:#0f8a6d; padding:7px 8px; font-size:10px; font-weight:600; color:#fff">Stock &amp; Cash</div>
+                    <div style="padding:7px; display:flex; flex-direction:column; gap:4px">
+                      <div style="background:#f7f4ef; border-radius:5px; padding:5px 6px"><div style="font-size:7px; color:#6d6862; letter-spacing:.05em">CASH IN STOCK</div><div style="font-family:'Spline Sans Mono',monospace; font-size:13px; font-weight:600; color:#22201d">₹94.6L</div></div>
+                      <div style="background:#f7f4ef; border-radius:5px; padding:5px 6px"><div style="font-size:7px; color:#6d6862">Cover (days)</div><div style="font-family:'Spline Sans Mono',monospace; font-size:10px; color:#22201d">61</div></div>
+                      <div style="background:#f7f4ef; border-radius:5px; padding:5px 6px"><div style="font-size:7px; color:#6d6862">Slow movers</div><div style="font-family:'Spline Sans Mono',monospace; font-size:10px; color:#22201d">312</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:10.5px; color:#b3271b; margin-bottom:6px; font-weight:500">For WhatsApp</div>
+                <div style="background:#0b141a; border-radius:10px; padding:8px; outline:1.5px solid #b3271b; outline-offset:1px">
+                  <div style="background:#005c4b; border-radius:8px; overflow:hidden">
+                    <div style="background:#0f8a6d; padding:7px 8px; display:flex; justify-content:space-between; align-items:baseline"><span style="font-size:10px; font-weight:600; color:#fff">Morning Brief</span><span style="font-size:7.5px; color:rgba(255,255,255,.75)">Sat, 8 Aug</span></div>
+                    <div style="padding:8px">
+                      <div style="background:#fffdf9; border-radius:6px; padding:8px">
+                        <div style="font-size:7px; color:#6d6862; letter-spacing:.05em">NETWORK SALES</div>
+                        <div style="display:flex; align-items:baseline; gap:5px"><span style="font-family:'Spline Sans Mono',monospace; font-size:16px; font-weight:600; color:#22201d">₹17.3L</span><span style="font-size:7.5px; color:#b3271b">▼1.3%</span></div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; margin-top:6px; border-top:1px solid #e7e1d6; padding-top:6px">
+                          <div><div style="font-size:6.5px; color:#a29c93">BILLS</div><div style="font-family:'Spline Sans Mono',monospace; font-size:9px">3,740</div></div>
+                          <div><div style="font-size:6.5px; color:#a29c93">ABV</div><div style="font-family:'Spline Sans Mono',monospace; font-size:9px">₹462</div></div>
+                          <div><div style="font-size:6.5px; color:#a29c93">MTD</div><div style="font-family:'Spline Sans Mono',monospace; font-size:9px">₹116L</div></div>
+                        </div>
+                      </div>
+                      <div style="background:rgba(31,107,79,.15); border-radius:5px; padding:4px 6px; margin-top:5px; font-size:7.5px; color:#e9edef">✓ All metrics on track</div>
+                    </div>
+                  </div>
+                  <div style="background:#005c4b; border-radius:8px; overflow:hidden; margin-top:6px">
+                    <div style="background:#0f8a6d; padding:7px 8px; display:flex; justify-content:space-between; align-items:baseline"><span style="font-size:10px; font-weight:600; color:#fff">Stock &amp; Cash</span><span style="font-size:7.5px; color:rgba(255,255,255,.75)">Sat, 8 Aug</span></div>
+                    <div style="padding:8px">
+                      <div style="background:#fffdf9; border-radius:6px; padding:8px">
+                        <div style="font-size:7px; color:#6d6862; letter-spacing:.05em">CASH IN STOCK</div>
+                        <div style="display:flex; align-items:baseline; gap:5px"><span style="font-family:'Spline Sans Mono',monospace; font-size:16px; font-weight:600; color:#22201d">₹94.6L</span><span style="font-size:7.5px; color:#9a6212">3 over</span></div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; margin-top:6px; border-top:1px solid #e7e1d6; padding-top:6px">
+                          <div><div style="font-size:6.5px; color:#a29c93">COVER</div><div style="font-family:'Spline Sans Mono',monospace; font-size:9px">61d</div></div>
+                          <div><div style="font-size:6.5px; color:#a29c93">SLOW</div><div style="font-family:'Spline Sans Mono',monospace; font-size:9px">312</div></div>
+                          <div><div style="font-size:6.5px; color:#a29c93">OOS</div><div style="font-family:'Spline Sans Mono',monospace; font-size:9px">27</div></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px; border:1px solid #e7e1d6; background:#f7f4ef; border-radius:10px; padding:11px 12px">
+              <div style="font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:#a29c93">What Munim changed</div>
+              <ul style="margin:7px 0 0; padding-left:16px; font-size:11.5px; color:#6d6862; line-height:1.65">
+                <sc-for list="{{ changeList }}" as="ch" hint-placeholder-count="3">
+                  <li>{{ ch.text }}</li>
+                </sc-for>
+              </ul>
+            </div>
+
+            <div style="margin-top:12px; display:flex; gap:8px; align-items:center">
+              <input type="text" placeholder="Change one thing — e.g. keep the target value" value="{{ tweakText }}" onChange="{{ setTweak }}" onKeyDown="{{ tweakKey }}" style="flex:1; min-width:0; box-sizing:border-box; border:1px solid #d3cbbd; background:#fffdf9; border-radius:9px; padding:9px 11px; font-size:12px; outline:none" />
+              <button onClick="{{ redraw }}" style="display:flex; align-items:center; gap:6px; flex-shrink:0; border:0; background:#b3271b; color:#fff; border-radius:9px; padding:9px 13px; font-size:12px; font-weight:500; white-space:nowrap; cursor:pointer">
+                <svg viewBox="0 0 64 64" width="12" height="12" style="display:block" aria-hidden="true"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg>
+                Redraw
+              </button>
+            </div>
+            <div style="margin-top:7px; font-size:11px; color:#a29c93; line-height:1.5">This version is already in use — Redraw replaces it, and Undo on the left puts the last one back.</div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showWaPreview }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:#a29c93">Preview · on WhatsApp</div>
+            <div style="margin-top:10px; background:#0b141a; border-radius:12px; padding:14px; min-height:320px">
+              <div style="display:flex; align-items:center; gap:10px; padding-bottom:12px">
+                <span style="width:28px; height:28px; border-radius:999px; background:#005c4b; color:#e9edef; display:flex; align-items:center; justify-content:center">
+                  <svg viewBox="0 0 64 64" width="14" height="14" style="display:block" aria-hidden="true"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg>
+                </span>
+                <span>
+                  <span style="display:block; font-size:12.5px; font-weight:500; color:#e9edef">Munim Reports</span>
+                  <span style="display:block; font-size:10.5px; color:#8696a0">{{ recipientLine }}</span>
+                </span>
+              </div>
+              <div style="max-width:92%; background:#005c4b; border-radius:10px; overflow:hidden">
+                <div style="background:#0f8a6d; padding:9px 11px; display:flex; justify-content:space-between; align-items:baseline">
+                  <span style="font-size:12.5px; font-weight:600; color:#fff">Morning Brief</span>
+                  <span style="font-size:9px; color:rgba(255,255,255,.8)">11 stores</span>
+                </div>
+                <div style="padding:10px">
+                  <div style="background:#fffdf9; border-radius:7px; padding:10px">
+                    <div style="font-size:8px; color:#6d6862; letter-spacing:.06em">NETWORK SALES</div>
+                    <div style="display:flex; align-items:baseline; justify-content:space-between">
+                      <span style="font-family:'Spline Sans Mono',monospace; font-size:22px; font-weight:600; color:#22201d">₹17.3L</span>
+                      <span style="font-size:8.5px; color:#b3271b; background:rgba(179,39,27,.09); border-radius:999px; padding:2px 6px">▼ 1.3% vs usual Saturday</span>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:9px; border-top:1px solid #e7e1d6; padding-top:8px">
+                      <div><div style="font-size:7.5px; color:#a29c93">BILLS</div><div style="font-family:'Spline Sans Mono',monospace; font-size:11px">3,740</div></div>
+                      <div><div style="font-size:7.5px; color:#a29c93">ABV</div><div style="font-family:'Spline Sans Mono',monospace; font-size:11px">₹462</div></div>
+                      <div><div style="font-size:7.5px; color:#a29c93">MTD</div><div style="font-family:'Spline Sans Mono',monospace; font-size:11px">₹116L</div></div>
+                    </div>
+                  </div>
+                  <div style="background:rgba(31,107,79,.18); border-radius:6px; padding:6px 8px; margin-top:6px; font-size:9.5px; color:#e9edef">✓ All metrics on track</div>
+                </div>
+              </div>
+              <div style="font-size:9.5px; color:#8696a0; text-align:right; max-width:92%; margin-top:4px">{{ sendTime }}</div>
+              <div style="max-width:92%; background:#005c4b; border-radius:10px; overflow:hidden; margin-top:8px">
+                <div style="background:#0f8a6d; padding:9px 11px; display:flex; justify-content:space-between; align-items:baseline">
+                  <span style="font-size:12.5px; font-weight:600; color:#fff">Stock &amp; Cash</span>
+                  <span style="font-size:9px; color:rgba(255,255,255,.8)">11 stores</span>
+                </div>
+                <div style="padding:10px">
+                  <div style="background:#fffdf9; border-radius:7px; padding:10px">
+                    <div style="font-size:8px; color:#6d6862; letter-spacing:.06em">CASH IN STOCK</div>
+                    <div style="display:flex; align-items:baseline; justify-content:space-between">
+                      <span style="font-family:'Spline Sans Mono',monospace; font-size:22px; font-weight:600; color:#22201d">₹94.6L</span>
+                      <span style="font-size:8.5px; color:#9a6212; background:rgba(154,98,18,.1); border-radius:999px; padding:2px 6px">3 overstocked</span>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:9px; border-top:1px solid #e7e1d6; padding-top:8px">
+                      <div><div style="font-size:7.5px; color:#a29c93">COVER</div><div style="font-family:'Spline Sans Mono',monospace; font-size:11px">61d</div></div>
+                      <div><div style="font-size:7.5px; color:#a29c93">SLOW</div><div style="font-family:'Spline Sans Mono',monospace; font-size:11px">312</div></div>
+                      <div><div style="font-size:7.5px; color:#a29c93">OOS</div><div style="font-family:'Spline Sans Mono',monospace; font-size:11px">27</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style="font-size:9.5px; color:#8696a0; text-align:right; max-width:92%; margin-top:4px">{{ sendTime }}</div>
+            </div>
+            <p style="margin:8px 0 0; font-size:11px; color:#a29c93; line-height:1.5">{{ waPreviewNote }}</p>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showDigestPreview }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div style="font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:#a29c93">Pulse Digest View</div>
+            <div style="margin-top:10px; background:#f2eee7; border:1px solid #e7e1d6; border-radius:12px; padding:14px; min-height:320px">
+              <div style="display:flex; align-items:baseline; justify-content:space-between; padding-bottom:10px">
+                <span style="font-size:12.5px; font-weight:600">My digest</span>
+                <span style="font-family:'Spline Sans Mono',monospace; font-size:10px; color:#a29c93">{{ digestStamp }}</span>
+              </div>
+              <div style="background:#fffdf9; border:1px solid #e7e1d6; border-radius:10px; overflow:hidden">
+                <div style="padding:11px 13px; border-bottom:1px solid #e7e1d6; display:flex; align-items:baseline; justify-content:space-between">
+                  <span style="font-size:13px; font-weight:600">Morning Brief</span>
+                  <span style="font-size:10px; color:#a29c93">11 stores · Sat, 8 Aug</span>
+                </div>
+                <div style="padding:13px">
+                  <div style="font-size:9px; color:#6d6862; letter-spacing:.06em">NETWORK SALES</div>
+                  <div style="display:flex; align-items:baseline; justify-content:space-between; margin-top:2px">
+                    <span style="font-family:'Spline Sans Mono',monospace; font-size:26px; font-weight:600">₹17.3L</span>
+                    <span style="font-size:10px; color:#b3271b; background:rgba(179,39,27,.09); border-radius:999px; padding:3px 8px">▼ 1.3% vs usual Saturday</span>
+                  </div>
+                  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px; margin-top:12px">
+                    <div style="border:1px solid #e7e1d6; border-radius:7px; padding:8px"><div style="font-size:8.5px; color:#a29c93">Network Bills</div><div style="font-family:'Spline Sans Mono',monospace; font-size:13px; margin-top:1px">3,740</div></div>
+                    <div style="border:1px solid #e7e1d6; border-radius:7px; padding:8px"><div style="font-size:8.5px; color:#a29c93">Average Bill Value</div><div style="font-family:'Spline Sans Mono',monospace; font-size:13px; margin-top:1px">₹462</div></div>
+                    <div style="border:1px solid #e7e1d6; border-radius:7px; padding:8px"><div style="font-size:8.5px; color:#a29c93">MTD vs Target</div><div style="font-family:'Spline Sans Mono',monospace; font-size:13px; margin-top:1px">₹116.2L</div></div>
+                  </div>
+                  <div style="margin-top:10px; background:rgba(31,107,79,.09); border-radius:7px; padding:7px 9px; font-size:11px; color:#1f6b4f">✓ All metrics on track</div>
+                </div>
+              </div>
+              <div style="background:#fffdf9; border:1px solid #e7e1d6; border-radius:10px; overflow:hidden; margin-top:10px">
+                <div style="padding:11px 13px; border-bottom:1px solid #e7e1d6; display:flex; align-items:baseline; justify-content:space-between">
+                  <span style="font-size:13px; font-weight:600">Stock &amp; Cash</span>
+                  <span style="font-size:10px; color:#a29c93">11 stores · Sat, 8 Aug</span>
+                </div>
+                <div style="padding:13px">
+                  <div style="font-size:9px; color:#6d6862; letter-spacing:.06em">CASH IN STOCK</div>
+                  <div style="display:flex; align-items:baseline; justify-content:space-between; margin-top:2px">
+                    <span style="font-family:'Spline Sans Mono',monospace; font-size:26px; font-weight:600">₹94.6L</span>
+                    <span style="font-size:10px; color:#9a6212; background:rgba(154,98,18,.1); border-radius:999px; padding:3px 8px">3 stores overstocked</span>
+                  </div>
+                  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px; margin-top:12px">
+                    <div style="border:1px solid #e7e1d6; border-radius:7px; padding:8px"><div style="font-size:8.5px; color:#a29c93">Cover (days)</div><div style="font-family:'Spline Sans Mono',monospace; font-size:13px; margin-top:1px">61</div></div>
+                    <div style="border:1px solid #e7e1d6; border-radius:7px; padding:8px"><div style="font-size:8.5px; color:#a29c93">Slow movers</div><div style="font-family:'Spline Sans Mono',monospace; font-size:13px; margin-top:1px">312</div></div>
+                    <div style="border:1px solid #e7e1d6; border-radius:7px; padding:8px"><div style="font-size:8.5px; color:#a29c93">Out of stock</div><div style="font-family:'Spline Sans Mono',monospace; font-size:13px; margin-top:1px">27</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p style="margin:8px 0 0; font-size:11px; color:#a29c93; line-height:1.5">{{ digestNote }}</p>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1000,&quot;height&quot;:900},&quot;origin&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;board&quot;,&quot;ask&quot;],&quot;default&quot;:&quot;board&quot;,&quot;tsType&quot;:&quot;\&quot;board\&quot; | \&quot;ask\&quot;&quot;,&quot;section&quot;:&quot;Entry point&quot;},&quot;liveAvailable&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Entry point&quot;}}">
+class Component extends DCLogic {
+  tweakRef = React.createRef();
+  state = {
+    step: "confirm",
+    freq: "daily",
+    liveRequested: false,
+    waOpen: false,
+    adaptOpen: false,
+    adaptAccepted: false,
+    waSeen: false,
+    edits: [],
+    history: [],
+    testSent: false,
+    waOn: false,
+    sendTime: "07:30",
+    tweakText: "",
+    groups: [
+      { name: "Founders · test", meta: "•••• 4608", on: true },
+      { name: "Store managers", meta: "group · 11 members", on: false },
+      { name: "Self", meta: "group", on: false },
+    ],
+  };
+
+  renderVals() {
+    const origin = this.props.origin ?? "board";
+    const liveAvailable = this.props.liveAvailable ?? false;
+    const s = this.state;
+    const fromAsk = origin === "ask";
+    const liveLocked = !liveAvailable;
+    const liveOn = s.freq === "live";
+    const chip = (on) =>
+      on
+        ? { edge: "#b3271b", fill: "rgba(179,39,27,.09)", ink: "#b3271b" }
+        : { edge: "#d3cbbd", fill: "transparent", ink: "#6d6862" };
+    const d = chip(!liveOn);
+    const l = liveLocked
+      ? { edge: "#e7e1d6", fill: "transparent", ink: "#a29c93" }
+      : chip(liveOn);
+    const needsAdapting = !fromAsk && !s.adaptAccepted;
+    const on = s.groups.filter((g) => g.on).map((g) => g.name);
+
+    return {
+      sourceLine: fromAsk
+        ? "From Ask Munim · by founder@example.com"
+        : "From Sales Deep Dive · by founder@example.com",
+      cards: [
+        { num: "01", title: "Morning Brief", kind: fromAsk ? "chat answer · network" : "report" },
+        { num: "02", title: "Stock & Cash", kind: "report" },
+      ],
+      cardCountLabel: "2 cards",
+
+      dailyEdge: d.edge, dailyFill: d.fill, dailyInk: d.ink,
+      liveEdge: l.edge, liveFill: l.fill, liveInk: l.ink,
+      liveLocked,
+      refreshNote: liveOn ? "Latest number on every open." : "One refresh before 06:00.",
+      showRequestLive: liveLocked && !s.liveRequested,
+      liveRequested: s.liveRequested,
+      requestLive: () => this.setState({ liveRequested: true }),
+      pickDaily: () => this.setState({ freq: "daily" }),
+      pickLive: () =>
+        liveLocked ? this.setState({ liveRequested: true }) : this.setState({ freq: "live" }),
+
+      isConfirm: s.step === "confirm",
+      isCreated: s.step === "created",
+      create: () => this.setState({ step: "created" }),
+      freqWord: liveOn ? "live" : "daily",
+
+      waOpen: s.waOpen,
+      waChevron: s.waOpen ? "▲" : "▼",
+      toggleWa: () => this.setState({ waOpen: !s.waOpen, adaptOpen: false }),
+      needsAdapting,
+      adaptOpen: s.adaptOpen,
+      adaptAccepted: s.adaptAccepted,
+      startAdapt: () => this.setState({ adaptOpen: true, waSeen: true }),
+      showWaCard: () => this.setState({ waSeen: true }),
+      waReady: fromAsk && !s.waSeen,
+      showLayoutPicker: !fromAsk,
+
+      digestIsCurrent: !s.adaptAccepted,
+      waIsCurrent: s.adaptAccepted,
+      digestRowFill: !s.adaptAccepted ? "rgba(179,39,27,.05)" : "#fffdf9",
+      waRowFill: s.adaptAccepted ? "rgba(179,39,27,.05)" : "#fffdf9",
+      digestDotEdge: !s.adaptAccepted ? "#b3271b" : "#d3cbbd",
+      digestDotFill: !s.adaptAccepted ? "#b3271b" : "transparent",
+      waDotEdge: s.adaptAccepted ? "#b3271b" : "#d3cbbd",
+      waDotFill: s.adaptAccepted ? "#b3271b" : "transparent",
+      waRowNote: s.edits.length
+        ? "Regrouped for a phone · " + s.edits.length + (s.edits.length === 1 ? " edit" : " edits")
+        : "Munim regroups the cards for a phone",
+      layoutNote: s.adaptAccepted
+        ? "WhatsApp sends the phone layout. The digest itself keeps its own view."
+        : "Pick the second option and Munim redraws it for a phone — you can undo.",
+      pickDigestLayout: () =>
+        this.setState((st) => ({
+          adaptAccepted: false,
+          adaptOpen: false,
+          history: [...st.history, { adaptAccepted: st.adaptAccepted, edits: st.edits, label: "layout" }],
+        })),
+      pickWaLayout: () =>
+        this.setState((st) => ({
+          adaptAccepted: true,
+          adaptOpen: true,
+          waSeen: true,
+          history: [...st.history, { adaptAccepted: st.adaptAccepted, edits: st.edits, label: "layout" }],
+        })),
+      redraw: () => {
+        const node = document.querySelector('input[placeholder^="Change one thing"]');
+        const typed = ((node && node.value) || this.state.tweakText || "").trim();
+        if (node) node.value = "";
+        this.setState((st) => ({
+          history: [...st.history, { adaptAccepted: st.adaptAccepted, edits: st.edits, label: "redraw" }],
+          edits: typed ? [...st.edits, typed] : st.edits,
+          tweakText: "",
+          adaptAccepted: true,
+        }));
+      },
+      tweakKey: (e) => { if (e.key === "Enter") { e.preventDefault(); this.renderVals().redraw(); } },
+      tweakText: s.tweakText,
+      setTweak: (e) => this.setState({ tweakText: e.target.value }),
+      canUndo: s.history.length > 0,
+      undoLabel: s.history.length ? s.history[s.history.length - 1].label === "redraw" ? "redraw" : "layout change" : "",
+      undo: () =>
+        this.setState((st) => {
+          const prev = st.history[st.history.length - 1];
+          if (!prev) return null;
+          return {
+            history: st.history.slice(0, -1),
+            adaptAccepted: prev.adaptAccepted,
+            edits: prev.edits,
+            adaptOpen: prev.adaptAccepted ? st.adaptOpen : false,
+          };
+        }),
+      changeList: [
+        { text: "Both cards regrouped — one headline plus three figures each" },
+        { text: "Labels shortened to Bills / ABV / MTD and Cover / Slow / OOS" },
+        { text: "Kept the deltas, dropped the target rupee value" },
+        ...s.edits.map((t) => ({ text: "Your edit: " + t })),
+      ],
+
+      testLabel: s.testSent ? "Test sent" : "Send test now",
+      testEdge: s.testSent ? "#b3271b" : "#d3cbbd",
+      testFill: s.testSent ? "rgba(179,39,27,.09)" : "transparent",
+      testInk: s.testSent ? "#b3271b" : "#22201d",
+      onLabel: s.waOn ? "WhatsApp is on" : "Turn WhatsApp on",
+      onEdge: s.waOn ? "#b3271b" : "#d3cbbd",
+      onFill: s.waOn ? "#b3271b" : "transparent",
+      onInk: s.waOn ? "#fff" : "#22201d",
+
+      groups: s.groups.map((g, i) => ({
+        ...g,
+        toggle: () =>
+          this.setState((st) => ({
+            groups: st.groups.map((x, j) => (j === i ? { ...x, on: !x.on } : x)),
+          })),
+      })),
+      sendTime: s.sendTime,
+      setTime: (e) => this.setState({ sendTime: e.target.value || "07:30" }),
+      save: () => this.setState((st) => ({ waOn: !st.waOn })),
+      sendTest: () => this.setState({ testSent: true }),
+      testSent: s.testSent,
+      testTarget: on[0] ?? "you",
+
+      showWaPreview: !s.adaptOpen && s.waOpen && (fromAsk ? s.waSeen : s.adaptAccepted),
+      showDigestPreview: !s.adaptOpen && !(s.waOpen && (fromAsk ? s.waSeen : s.adaptAccepted)),
+      recipientLine: on.length ? on.join(", ") : "No group picked yet",
+      waPreviewNote:
+        needsAdapting && !s.adaptAccepted
+          ? "This is the card as built for the digest. On a phone it will read narrow — ask Munim for the WhatsApp version, or send a test and judge for yourself."
+          : "This is the same card WhatsApp will deliver — rendered live from current data.",
+      digestStamp: liveOn ? "live" : "refreshed 05:40",
+      digestNote: liveOn
+        ? "Live: the digest shows the latest number each time you open it."
+        : "The digest refreshes once before 06:00. This is the card as it will appear there.",
+    };
+  }
+}
+
+</script>
+</body>
+</html>

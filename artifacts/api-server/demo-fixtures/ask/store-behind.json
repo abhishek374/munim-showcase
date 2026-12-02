@@ -1,0 +1,591 @@
+{
+  "answer": "Through the first 8 days of August 2026, Banashankari is furthest behind its sales target by achievement rate at 27.1% (₹38.1L net sales against a ₹1.40Cr monthly target). Koramangala follows closely at 27.9% (₹1.07Cr vs ₹3.84Cr target), carrying the chain's largest rupee deficit with ₹2.77Cr left to book. Malleshwaram leads target attainment across all stores at 29.9% (₹50.2L vs ₹1.68Cr).",
+  "confidence": "high",
+  "sourceFunction": "targets.vs_target(grain=store), targets.target, v4_trading_day.net_sales",
+  "grain": "store-month",
+  "supportingData": "Malleshwaram leads attainment at 29.9%, while Banashankari trails the network at 27.1%.",
+  "followUps": [
+    "Why is Banashankari trailing on target achievement?",
+    "How did Banashankari perform yesterday vs baseline?"
+  ],
+  "intent": "question",
+  "matchedRegistryId": null,
+  "matchedReportType": null,
+  "matchedReportName": null,
+  "multiEntity": true,
+  "entityDimension": "store_id",
+  "entityCount": 12,
+  "subQuestions": [],
+  "answerType": "table",
+  "chartType": null,
+  "tableData": [
+    {
+      "Store": "Banashankari",
+      "MTD Sales": "₹38.1L",
+      "Monthly Target": "₹1.40Cr",
+      "Achievement": "27.1%",
+      "Rupee Gap": "₹1.02Cr"
+    },
+    {
+      "Store": "Koramangala",
+      "MTD Sales": "₹1.07Cr",
+      "Monthly Target": "₹3.84Cr",
+      "Achievement": "27.9%",
+      "Rupee Gap": "₹2.77Cr"
+    },
+    {
+      "Store": "Electronic City",
+      "MTD Sales": "₹50.1L",
+      "Monthly Target": "₹1.79Cr",
+      "Achievement": "28.0%",
+      "Rupee Gap": "₹1.29Cr"
+    },
+    {
+      "Store": "Yelahanka",
+      "MTD Sales": "₹28.3L",
+      "Monthly Target": "₹1.00Cr",
+      "Achievement": "28.2%",
+      "Rupee Gap": "₹71.9L"
+    },
+    {
+      "Store": "Sadashivanagar",
+      "MTD Sales": "₹63.2L",
+      "Monthly Target": "₹2.23Cr",
+      "Achievement": "28.4%",
+      "Rupee Gap": "₹1.59Cr"
+    },
+    {
+      "Store": "HSR Layout",
+      "MTD Sales": "₹44.7L",
+      "Monthly Target": "₹1.56Cr",
+      "Achievement": "28.6%",
+      "Rupee Gap": "₹1.11Cr"
+    },
+    {
+      "Store": "Whitefield",
+      "MTD Sales": "₹65.3L",
+      "Monthly Target": "₹2.25Cr",
+      "Achievement": "29.0%",
+      "Rupee Gap": "₹1.60Cr"
+    },
+    {
+      "Store": "JP Nagar",
+      "MTD Sales": "₹58.7L",
+      "Monthly Target": "₹2.01Cr",
+      "Achievement": "29.2%",
+      "Rupee Gap": "₹1.42Cr"
+    },
+    {
+      "Store": "Indiranagar",
+      "MTD Sales": "₹90.9L",
+      "Monthly Target": "₹3.10Cr",
+      "Achievement": "29.3%",
+      "Rupee Gap": "₹2.19Cr"
+    },
+    {
+      "Store": "Online (Web)",
+      "MTD Sales": "₹1.00Cr",
+      "Monthly Target": "₹3.40Cr",
+      "Achievement": "29.5%",
+      "Rupee Gap": "₹2.40Cr"
+    },
+    {
+      "Store": "Jayanagar",
+      "MTD Sales": "₹59.4L",
+      "Monthly Target": "₹2.00Cr",
+      "Achievement": "29.6%",
+      "Rupee Gap": "₹1.41Cr"
+    },
+    {
+      "Store": "Malleshwaram",
+      "MTD Sales": "₹50.2L",
+      "Monthly Target": "₹1.68Cr",
+      "Achievement": "29.9%",
+      "Rupee Gap": "₹1.18Cr"
+    }
+  ],
+  "chartData": null,
+  "blocks": [
+    {
+      "kind": "stats",
+      "stats": [
+        {
+          "label": "Furthest Behind",
+          "value": "Banashankari",
+          "change": "27.1% of target",
+          "changeTone": "warn"
+        },
+        {
+          "label": "Banashankari MTD",
+          "value": "₹38.1L",
+          "change": "₹1.02Cr to target",
+          "changeTone": "mut"
+        },
+        {
+          "label": "Largest Rupee Gap",
+          "value": "Koramangala",
+          "change": "₹2.77Cr remaining",
+          "changeTone": "warn"
+        },
+        {
+          "label": "Attainment Leader",
+          "value": "Malleshwaram",
+          "change": "29.9% achieved",
+          "changeTone": "pos"
+        }
+      ]
+    },
+    {
+      "kind": "note",
+      "text": "August MTD numbers cover 1–8 August 2026 (8 of 31 days elapsed). Full-month target comparison reflects current un-prorated progress."
+    },
+    {
+      "kind": "table",
+      "title": "Store Sales Target Attainment (August 2026 MTD)",
+      "rows": [
+        {
+          "Store": "Banashankari",
+          "MTD Sales": "₹38.1L",
+          "Monthly Target": "₹1.40Cr",
+          "Achievement": "27.1%",
+          "Rupee Gap": "₹1.02Cr"
+        },
+        {
+          "Store": "Koramangala",
+          "MTD Sales": "₹1.07Cr",
+          "Monthly Target": "₹3.84Cr",
+          "Achievement": "27.9%",
+          "Rupee Gap": "₹2.77Cr"
+        },
+        {
+          "Store": "Electronic City",
+          "MTD Sales": "₹50.1L",
+          "Monthly Target": "₹1.79Cr",
+          "Achievement": "28.0%",
+          "Rupee Gap": "₹1.29Cr"
+        },
+        {
+          "Store": "Yelahanka",
+          "MTD Sales": "₹28.3L",
+          "Monthly Target": "₹1.00Cr",
+          "Achievement": "28.2%",
+          "Rupee Gap": "₹71.9L"
+        },
+        {
+          "Store": "Sadashivanagar",
+          "MTD Sales": "₹63.2L",
+          "Monthly Target": "₹2.23Cr",
+          "Achievement": "28.4%",
+          "Rupee Gap": "₹1.59Cr"
+        },
+        {
+          "Store": "HSR Layout",
+          "MTD Sales": "₹44.7L",
+          "Monthly Target": "₹1.56Cr",
+          "Achievement": "28.6%",
+          "Rupee Gap": "₹1.11Cr"
+        },
+        {
+          "Store": "Whitefield",
+          "MTD Sales": "₹65.3L",
+          "Monthly Target": "₹2.25Cr",
+          "Achievement": "29.0%",
+          "Rupee Gap": "₹1.60Cr"
+        },
+        {
+          "Store": "JP Nagar",
+          "MTD Sales": "₹58.7L",
+          "Monthly Target": "₹2.01Cr",
+          "Achievement": "29.2%",
+          "Rupee Gap": "₹1.42Cr"
+        },
+        {
+          "Store": "Indiranagar",
+          "MTD Sales": "₹90.9L",
+          "Monthly Target": "₹3.10Cr",
+          "Achievement": "29.3%",
+          "Rupee Gap": "₹2.19Cr"
+        },
+        {
+          "Store": "Online (Web)",
+          "MTD Sales": "₹1.00Cr",
+          "Monthly Target": "₹3.40Cr",
+          "Achievement": "29.5%",
+          "Rupee Gap": "₹2.40Cr"
+        },
+        {
+          "Store": "Jayanagar",
+          "MTD Sales": "₹59.4L",
+          "Monthly Target": "₹2.00Cr",
+          "Achievement": "29.6%",
+          "Rupee Gap": "₹1.41Cr"
+        },
+        {
+          "Store": "Malleshwaram",
+          "MTD Sales": "₹50.2L",
+          "Monthly Target": "₹1.68Cr",
+          "Achievement": "29.9%",
+          "Rupee Gap": "₹1.18Cr"
+        }
+      ]
+    }
+  ],
+  "contract": {
+    "items": [
+      "store furthest behind sales target identified",
+      "month-to-date sales target per store",
+      "actual MTD net sales per store",
+      "percentage or rupee gap vs target per store",
+      "time window specified (August 2026 / MTD)"
+    ],
+    "coverage": [
+      {
+        "item": "store furthest behind sales target identified",
+        "status": "covered",
+        "evidence": "Banashankari (s9) at 27.11% achievement"
+      },
+      {
+        "item": "month-to-date sales target per store",
+        "status": "covered",
+        "evidence": "[d1]"
+      },
+      {
+        "item": "actual MTD net sales per store",
+        "status": "covered",
+        "evidence": "[d2]"
+      },
+      {
+        "item": "percentage or rupee gap vs target per store",
+        "status": "covered",
+        "evidence": "[d0] and [d1] minus [d2]"
+      },
+      {
+        "item": "time window specified (August 2026 / MTD)",
+        "status": "covered",
+        "evidence": "2026-08-01 to 2026-08-08"
+      }
+    ],
+    "source": "answer"
+  },
+  "working": {
+    "metricName": "Sales vs Target (%), Sales Target (₹), Net Sales (₹)",
+    "dateRange": "Latest available data · Month to date",
+    "filters": "month = 2026-08 · grouped by store_id",
+    "joinPath": "n/a"
+  },
+  "spec": {
+    "name": "Store Target Attainment",
+    "shortDescription": "Store-level monthly sales target attainment and remaining gap.",
+    "grain": "store-month",
+    "scheduleDescription": "Daily at 8:00 am",
+    "triggerRule": "Daily morning schedule",
+    "fireCondition": "Always",
+    "cadence": "daily",
+    "vizType": "table",
+    "metrics": [
+      {
+        "table": "targets",
+        "metricName": "target",
+        "displayLabel": "Monthly Target"
+      },
+      {
+        "table": "v4_trading_day",
+        "metricName": "net_sales",
+        "displayLabel": "MTD Sales"
+      },
+      {
+        "table": "targets",
+        "metricName": "vs_target",
+        "displayLabel": "Achievement %"
+      }
+    ]
+  },
+  "review": {
+    "planAttempts": 1,
+    "passes": 1,
+    "validatorFindings": [],
+    "residualFindings": [],
+    "designFindings": []
+  },
+  "lastMetricCalls": [
+    {
+      "table": "targets",
+      "metric": "vs_target",
+      "dimension": [
+        "store_id"
+      ],
+      "filters": [
+        {
+          "column": "month",
+          "op": "eq",
+          "value": "2026-08"
+        }
+      ]
+    },
+    {
+      "table": "targets",
+      "metric": "target",
+      "dimension": [
+        "store_id"
+      ],
+      "filters": [
+        {
+          "column": "month",
+          "op": "eq",
+          "value": "2026-08"
+        }
+      ]
+    },
+    {
+      "table": "v4_trading_day",
+      "metric": "net_sales",
+      "dimension": [
+        "store_id"
+      ],
+      "dateRange": {
+        "mtd": true
+      }
+    }
+  ],
+  "workingDetail": [
+    {
+      "metric": "Sales vs Target (%)",
+      "definition": "Month-to-date net sales (v4_trading_day) ÷ that store's full-month target × 100. v1: NOT day-of-month prorated (compares MTD-so-far actual against the whole month's target, so it under-reads early in the month by design) — a prorated version would reuse mtd_pace_v4's proration math. Filter store_id to scope to one store; omit for network total (sums targets across all stores for the month).",
+      "table": "targets",
+      "conditions": "month = 2026-08 · grouped by store_id",
+      "window": "Latest available data",
+      "result": "12 rows across 1 query"
+    },
+    {
+      "metric": "Sales Target (₹)",
+      "definition": "SUM(target_inr) for one month. Filter store_id (eq) to scope to a store; filter month (eq, 'YYYY-MM') for a specific month — omitting month defaults to the latest trading month (never sums across all months; a bare column SUM here previously did exactly that and produced an 18-month total sitting next to a correctly one-month-scoped vs_target).",
+      "table": "targets",
+      "conditions": "month = 2026-08 · grouped by store_id",
+      "window": "Latest available data",
+      "result": "12 rows across 1 query"
+    },
+    {
+      "metric": "Net Sales (₹)",
+      "definition": "SUM(net_sales_inr) over store-grain rows. Group by store_id for per-store; omit for the network total. Filter date for a window.",
+      "table": "v4_trading_day",
+      "conditions": "grouped by store_id · no filter — every row was returned",
+      "window": "Month to date",
+      "result": "12 rows across 1 query"
+    }
+  ],
+  "card": {
+    "title": "Store Target Attainment",
+    "headline": "Through the first 8 days of August 2026, Banashankari is furthest behind its sales target by achievement rate at 27.1% (₹38.1L net sales against a ₹1.40Cr monthly target).",
+    "baseline": null,
+    "suggestions": [
+      {
+        "kind": "question",
+        "text": "Why is Banashankari trailing on target achievement?"
+      },
+      {
+        "kind": "question",
+        "text": "How did Banashankari perform yesterday vs baseline?"
+      }
+    ]
+  },
+  "boardCard": {
+    "attachable": true,
+    "errors": [],
+    "spec": {
+      "contractVersion": 2,
+      "title": "Store Target Attainment",
+      "answerType": "table",
+      "chartType": null,
+      "tableData": [
+        {
+          "Store": "Banashankari",
+          "MTD Sales": "₹38.1L",
+          "Monthly Target": "₹1.40Cr",
+          "Achievement": "27.1%",
+          "Rupee Gap": "₹1.02Cr"
+        },
+        {
+          "Store": "Koramangala",
+          "MTD Sales": "₹1.07Cr",
+          "Monthly Target": "₹3.84Cr",
+          "Achievement": "27.9%",
+          "Rupee Gap": "₹2.77Cr"
+        },
+        {
+          "Store": "Electronic City",
+          "MTD Sales": "₹50.1L",
+          "Monthly Target": "₹1.79Cr",
+          "Achievement": "28.0%",
+          "Rupee Gap": "₹1.29Cr"
+        },
+        {
+          "Store": "Yelahanka",
+          "MTD Sales": "₹28.3L",
+          "Monthly Target": "₹1.00Cr",
+          "Achievement": "28.2%",
+          "Rupee Gap": "₹71.9L"
+        },
+        {
+          "Store": "Sadashivanagar",
+          "MTD Sales": "₹63.2L",
+          "Monthly Target": "₹2.23Cr",
+          "Achievement": "28.4%",
+          "Rupee Gap": "₹1.59Cr"
+        },
+        {
+          "Store": "HSR Layout",
+          "MTD Sales": "₹44.7L",
+          "Monthly Target": "₹1.56Cr",
+          "Achievement": "28.6%",
+          "Rupee Gap": "₹1.11Cr"
+        },
+        {
+          "Store": "Whitefield",
+          "MTD Sales": "₹65.3L",
+          "Monthly Target": "₹2.25Cr",
+          "Achievement": "29.0%",
+          "Rupee Gap": "₹1.60Cr"
+        },
+        {
+          "Store": "JP Nagar",
+          "MTD Sales": "₹58.7L",
+          "Monthly Target": "₹2.01Cr",
+          "Achievement": "29.2%",
+          "Rupee Gap": "₹1.42Cr"
+        },
+        {
+          "Store": "Indiranagar",
+          "MTD Sales": "₹90.9L",
+          "Monthly Target": "₹3.10Cr",
+          "Achievement": "29.3%",
+          "Rupee Gap": "₹2.19Cr"
+        },
+        {
+          "Store": "Online (Web)",
+          "MTD Sales": "₹1.00Cr",
+          "Monthly Target": "₹3.40Cr",
+          "Achievement": "29.5%",
+          "Rupee Gap": "₹2.40Cr"
+        },
+        {
+          "Store": "Jayanagar",
+          "MTD Sales": "₹59.4L",
+          "Monthly Target": "₹2.00Cr",
+          "Achievement": "29.6%",
+          "Rupee Gap": "₹1.41Cr"
+        },
+        {
+          "Store": "Malleshwaram",
+          "MTD Sales": "₹50.2L",
+          "Monthly Target": "₹1.68Cr",
+          "Achievement": "29.9%",
+          "Rupee Gap": "₹1.18Cr"
+        }
+      ],
+      "chartData": null,
+      "metrics": [
+        {
+          "table": "targets",
+          "metricName": "target",
+          "displayLabel": "Monthly Target"
+        },
+        {
+          "table": "v4_trading_day",
+          "metricName": "net_sales",
+          "displayLabel": "MTD Sales"
+        },
+        {
+          "table": "targets",
+          "metricName": "vs_target",
+          "displayLabel": "Achievement %"
+        }
+      ],
+      "sourceQuestion": "Which store is furthest behind its sales target this month?",
+      "metricCalls": [
+        {
+          "table": "targets",
+          "metric": "vs_target",
+          "dimension": [
+            "store_id"
+          ],
+          "filters": [
+            {
+              "column": "month",
+              "op": "eq",
+              "value": "2026-08"
+            }
+          ]
+        },
+        {
+          "table": "targets",
+          "metric": "target",
+          "dimension": [
+            "store_id"
+          ],
+          "filters": [
+            {
+              "column": "month",
+              "op": "eq",
+              "value": "2026-08"
+            }
+          ]
+        },
+        {
+          "table": "v4_trading_day",
+          "metric": "net_sales",
+          "dimension": [
+            "store_id"
+          ],
+          "dateRange": {
+            "mtd": true
+          }
+        }
+      ]
+    }
+  },
+  "trace": [
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "targets.vs_target by store_id where month eq \"2026-08\"",
+      "ms": 8,
+      "ok": true,
+      "evidence": "d0",
+      "engine": "graph"
+    },
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "targets.target by store_id where month eq \"2026-08\"",
+      "ms": 8,
+      "ok": true,
+      "evidence": "d1",
+      "engine": "graph"
+    },
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "v4_trading_day.net_sales by store_id (MTD)",
+      "ms": 8,
+      "ok": true,
+      "evidence": "d2",
+      "engine": "graph"
+    }
+  ],
+  "standingContext": {
+    "dataSnapshot": "DATA AS OF: 2026-08-08 (the most recent complete trading day; \"yesterday\" means this date).\n\nNETWORK — MOST RECENT DAY (v4 — the same numbers the Sales board shows; includes online)\n- Total sales: ₹91.1L (+18.2% vs the weekday-matched baseline)\n- Total bills: 6,144 | Avg bill: ₹1.5K\n- Top store: Koramangala | Bottom store: Yelahanka\n- Physical stores above their weekday-matched baseline: 11 | below: 0 | reporting: 11 of 11\n\nNETWORK DAILY SALES (most recent last)\n- 2026-07-26: ₹1.07Cr\n- 2026-07-27: ₹81.2L\n- 2026-07-28: ₹85.9L\n- 2026-07-29: ₹94.2L\n- 2026-07-30: ₹1.18Cr\n- 2026-07-31: ₹1.53Cr\n- 2026-08-01: ₹2.21Cr\n- 2026-08-02: ₹2.76Cr\n- 2026-08-03: ₹19.9L\n- 2026-08-04: ₹33.3L\n- 2026-08-05: ₹34.3L\n- 2026-08-06: ₹35.8L\n- 2026-08-07: ₹44.7L\n- 2026-08-08: ₹91.1L\nSTORE COMPARISON (category: Candles & Fragrance)\n- Jayanagar: ₹2.2K/sqft | sell-through 98.7% | avg bill ₹1.4K | attach null%\n- Koramangala: ₹4.0K/sqft | sell-through 99.5% | avg bill ₹1.4K | attach null%\n- Indiranagar: ₹3.6K/sqft | sell-through 98.8% | avg bill ₹1.5K | attach null%\n- HSR Layout: ₹2.2K/sqft | sell-through 97.1% | avg bill ₹1.4K | attach null%\n- Whitefield: ₹1.7K/sqft | sell-through 97.9% | avg bill ₹1.4K | attach null%\n- Malleshwaram: ₹2.4K/sqft | sell-through 97.7% | avg bill ₹1.4K | attach null%\n- JP Nagar: ₹2.6K/sqft | sell-through 97.8% | avg bill ₹1.5K | attach null%\n- Sadashivanagar: ₹2.4K/sqft | sell-through 98.2% | avg bill ₹1.5K | attach null%\n- Banashankari: ₹2.4K/sqft | sell-through 97.7% | avg bill ₹1.4K | attach null%\n- Yelahanka: ₹1.5K/sqft | sell-through 94.9% | avg bill ₹1.4K | attach null%\n- Electronic City: ₹2.0K/sqft | sell-through 96.7% | avg bill ₹1.5K | attach null%\n- Read: Koramangala leads Candles & Fragrance at ₹4042.8/sqft — 2.7× Yelahanka's ₹1501.9/sqft.\n\nINVENTORY (v4 — the same numbers the Inventory board shows; latest snapshot)\n- Frozen capital (stock past its ageing floor): ₹1.02Cr\n- Capital in stock: ₹20.52Cr\n- Freeable by stock transfer (no new spend): ₹6.8L\n- Selling SKUs out of stock: 2\n- Most frozen capital by store: Yelahanka ₹22.0L | HSR Layout ₹14.8L | Banashankari ₹12.8L | JP Nagar ₹12.6L | Sadashivanagar ₹8.9L\n\nPRODUCT DROPS\n- Rakhi Gifting Range 2026 (active): day 6, 26 SKUs\n- Monsoon Gifting Range (closed): day 49, 32 SKUs\n- Ugadi Festive Edit 2026 (closed): day 166, 33 SKUs\n- Sankranti & New Year 2026 (closed): day 228, 33 SKUs\n- Winter Warmth 2025 (closed): day 254, 35 SKUs\n- Diwali Luxe 2025 (closed): day 322, 40 SKUs\n- Ganesh Utsav Collection (closed): day 368, 37 SKUs\n- Rakhi Gifting Range 2025 (closed): day 390, 37 SKUs\n- Summer Refresh 2025 (closed): day 464, 37 SKUs\n- Ugadi Festive Edit 2025 (closed): day 520, 33 SKUs",
+    "storeList": "  (Each store's figure below is its FLAT planning baseline — an all-days planning number. For any above/below-baseline performance claim, use the weekday-matched v4_trading_day.baseline metric instead, and label which baseline any shown figure is. store_id is the EXACT value to use in any store_id filter — never guess one from the store name (a fresh question about \"Malleshwaram\" with no store_id in prior context has no other way to know it's \"s6\", not \"malleshwaram\").)\n  Jayanagar (store_id: s1; South, 1200 sqft, 6 staff) — flat planning baseline ₹145K/day\n  Koramangala (store_id: s2; South, 1400 sqft, 7 staff) — flat planning baseline ₹178K/day\n  Indiranagar (store_id: s3; East, 1100 sqft, 6 staff) — flat planning baseline ₹162K/day\n  HSR Layout (store_id: s4; South, 900 sqft, 5 staff) — flat planning baseline ₹112K/day\n  Whitefield (store_id: s5; East, 1750 sqft, 8 staff) — flat planning baseline ₹134K/day\n  Malleshwaram (store_id: s6; North, 1050 sqft, 5 staff) — flat planning baseline ₹98K/day\n  JP Nagar (store_id: s7; South, 980 sqft, 5 staff) — flat planning baseline ₹105K/day\n  Sadashivanagar (store_id: s8; North, 1150 sqft, 6 staff) — flat planning baseline ₹125K/day\n  Banashankari (store_id: s9; South, 870 sqft, 4 staff) — flat planning baseline ₹88K/day\n  Yelahanka (store_id: s10; North, 820 sqft, 4 staff) — flat planning baseline ₹79K/day\n  Electronic City (store_id: s11; South, 1000 sqft, 5 staff) — flat planning baseline ₹96K/day"
+  },
+  "timing": {
+    "engine": "graph",
+    "totalMs": 64287,
+    "stages": {
+      "loadContext": 3,
+      "planQuestion": 44646,
+      "executeMetrics": 25,
+      "answer": 19610,
+      "validate": 2,
+      "finalize": 1
+    }
+  }
+}

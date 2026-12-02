@@ -1,0 +1,120 @@
+# See https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# compiled output
+dist
+tmp
+out-tsc
+*.tsbuildinfo
+.expo
+.expo-shared
+
+# dependencies
+node_modules
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# IDE - VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# misc
+/.sass-cache
+/connect.lock
+/coverage
+/libpeerconnection.log
+npm-debug.log
+yarn-error.log
+testem.log
+/typings
+
+# System Files
+.DS_Store
+Thumbs.db
+
+.cursor/rules/nx-rules.mdc
+.github/instructions/nx.instructions.md
+
+# Local runtime state
+.cache/
+.local/
+whatsapp-auth/
+/scripts/whatsapp-test-auth/
+
+# Python (data-service)
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local env — never commit; .env.example is the tracked template
+.env
+.env.local
+.env.*.local
+
+# Raw database dumps — contain real user data, never commit
+dump.sql
+dump.txt
+
+# Local dev server logs (written by the munim-dev-loop start scripts).
+# Globbed rather than listed: the port-suffixed and frontend variants
+# (api-server-8095.log, frontend2.log, web-dev.log) were cluttering
+# every `git status` because only the exact names above were ignored.
+*.log
+api-server.log
+api-server.err.log
+data-service.log
+data-service.err.log
+vite.log
+vite.err.log
+
+# Local dev scratch: run screenshots, one-off run scripts, and the pulse
+# state backups the seeder writes before a destructive reseed.
+screenshots/
+run-vite-*.cmd
+pulse-backup-*.json
+.scratch/
+# Added by code-review-graph
+.code-review-graph/
+api-supervisor.cmd
+.node-reports/
+api-server.supervisor.log
+run-vite-8089.cmd
+
+# Local preview/scratch output for pulse card rendering
+.scratch/
+
+# Local live-verification scripts (run against a dev server) stay LOCAL —
+# committed test code is the vitest suites; one-off E2E probes are not
+# product history (Abhishek, 31-Aug).
+eval/ask-munim/local/
+
+# Eval run output stays LOCAL (Abhishek, 28-Sep-2026): transcripts, verdicts,
+# generation.json, summary.json, results.csv. A run commits its readout and
+# nothing else — the Markdown files (README.md / report.md). On 28-Sep the
+# run folders were 1,402 of the repo's 2,960 tracked files, and three PRs in a
+# row carried 59, 65 and 116 files of it. `git add -f` on these paths is
+# refused by .claude/hooks/guard-shell.mjs. See eval/ask-munim/README.md.
+eval/*/runs/**
+!eval/*/runs/**/
+!eval/*/runs/**/*.md
+!eval/*/runs/.gitkeep
+
+# Generator hand-offs, not data-plane tables: gen_facts.py -> fix_inventory.py's
+# planted outages, forecast_model.py's accuracy/taxonomy diagnostics. They sat
+# directly in data/v3 until 8-Sep-2026, where the manifest published them as
+# tables nothing ever read. See scripts/_tables.py intermediates().
+data/v3/_intermediate/
+
+# Knowledge graph (Ask v2 retrieval): built by gen:knowledge-graph, carries embeddings — not committed
+artifacts/data-service/semantic/graph.db
+*.db.tmp-*
+eval/ask-munim/retrieval/cache/

@@ -1,0 +1,25 @@
+{
+  "name": "workspace",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {
+    "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
+    "build": "pnpm run typecheck && pnpm -r --if-present run build",
+    "typecheck:libs": "tsc --build",
+    "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck",
+    "test": "pnpm -r --if-present run test",
+    "check:whatsapp": "pnpm --filter @workspace/web run typecheck && pnpm --filter @workspace/api-server run typecheck && pnpm --filter @workspace/api-server exec vitest run src/features/whatsapp src/routes",
+    "check:pulse": "pnpm --filter @workspace/web run typecheck && pnpm --filter @workspace/api-server run typecheck && pnpm --filter @workspace/api-server exec vitest run src/features/pulse src/routes",
+    "check:ask": "pnpm --filter @workspace/web run typecheck && pnpm --filter @workspace/api-server run typecheck && pnpm --filter @workspace/web run test:ask && pnpm --filter @workspace/api-server exec vitest run src/features/ask src/routes",
+    "check:boards": "pnpm --filter @workspace/web run typecheck && pnpm --filter @workspace/api-server run typecheck && pnpm --filter @workspace/api-server exec vitest run src/features/boards src/routes",
+    "check:analytics": "pnpm --filter @workspace/web run typecheck && pnpm --filter @workspace/api-server run typecheck && pnpm --filter @workspace/api-server exec vitest run src/features/analytics src/routes",
+    "check:auth": "pnpm --filter @workspace/web run typecheck && pnpm --filter @workspace/api-server run typecheck && pnpm --filter @workspace/api-server exec vitest run src/features/auth src/routes",
+    "check:materializations": "pnpm --filter @workspace/api-server run typecheck && pnpm --filter @workspace/api-server exec vitest run src/features/materializations"
+  },
+  "private": true,
+  "devDependencies": {
+    "prettier": "^3.9.6",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.10"
+  }
+}

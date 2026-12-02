@@ -1,0 +1,29 @@
+# Secrets — never bake these into an image layer. Injected at runtime via
+# the host's secrets manager (fly secrets set) instead.
+.env
+.env.local
+.env.*.local
+
+# Local-only tooling and caches — not needed in the image, huge context cost.
+.claude/
+.code-review-graph/
+.git/
+.node-reports/
+node_modules/
+**/node_modules/
+.venv/
+**/.venv/
+
+# Build/eval artifacts, migration scratch files — not part of the app.
+eval/
+dist/
+**/dist/
+*.log
+dump.sql
+dump.txt
+restore.log
+creds-export/
+materializations-export/
+materializations-export.zip
+ask-attachments-export/
+storage-export/

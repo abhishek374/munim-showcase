@@ -1,0 +1,5 @@
+{"id": "ins-01", "category": "open-insight", "question": "Can you look at this data and present any insights you have?", "ctx": null, "followUpDepth": 2, "notes": "bare open-ended 'surprise me' — no anchor"}
+{"id": "ins-02", "category": "open-insight", "question": "Can you look at this data and present any insights you have?", "ctx": {"kind": "tile", "label": "Inventory Aging"}, "followUpDepth": 2, "notes": "same question anchored to a tile — 'this data' is resolvable"}
+{"id": "ins-03", "category": "open-insight", "question": "Can you look at this data and present any insights you have?", "ctx": {"kind": "board", "label": "Store Performance"}, "followUpDepth": 2, "notes": "anchored to a board"}
+{"id": "rca-01", "category": "open-rca", "question": "What could be the reason for my sales looking down yesterday?", "ctx": null, "followUpDepth": 2, "notes": "loose RCA, user phrasing, unverified premise — must check the premise first"}
+{"id": "rca-02", "category": "open-rca", "question": "What could be the reason for my sales looking down yesterday?", "ctx": {"kind": "board", "label": "Store Performance"}, "followUpDepth": 2, "notes": "same RCA anchored to a board"}

@@ -1,0 +1,108 @@
+{
+  "version": "2026-10-05.1",
+  "about": "Per-issue answer check (ASK_ISSUE_CHECK, issue-check.ts). Definitions and examples from the d2c issue catalogue (Claude outputs/ask-issue-checker/catalogue.md, issues.py, 5-Oct-2026); the examples carry the AUC for internal_jargon (0.96 -> 0.78 without them), mislabel and generic_next_step. Thresholds are conservative starting points (readout section 3's F1 threshold, raised to at least 0.6 and to 0.8 where held-out answers bunched); tune them from shadow data, per issue, on at least two new judged batches. action: drop = remove the pointed sentence when safe, else revise; revise = one revision pass; log = recorded only (shadow-only issues).",
+  "pointerMin": 0.6,
+  "reviseEstimateCents": 1.5,
+  "deadlineMarginMs": { "check": 5000, "revise": 30000 },
+  "issues": {
+    "internal_jargon": {
+      "name": "internal jargon or leaked engine notes",
+      "action": "drop",
+      "threshold": 0.8,
+      "q": "Does the owner-facing text contain internal system vocabulary or notes about how the engine worked rather than about the business?",
+      "yes": "e.g. 'custom formula', 'filed as a proposed metric', 'verified metric', 'two-stage rollup', 'SKU dictionary', 'raw sum from order line records', 'in this pass', 'Added to the table', snake_case column names or abbreviations like curr qty, 'Drivers/Reading:', 'Reading: Window = ...; Grain = customer', 'matched 8 products by match score', anomaly-gate text like 'Net Sales from bill lines (₹) overall over 2026-09-01 → 2026-09-30 was WITHIN its normal range'.",
+      "no": "Plain business language only; code-added Window / Convention / Counted as / Returns lines in plain words are fine.",
+      "fix": "Say the same thing in the owner's business words, or leave the engine note out; keep every figure."
+    },
+    "advice_missing_data": {
+      "name": "advice that needs data the brand lacks",
+      "action": "drop",
+      "threshold": 0.8,
+      "q": "Does a recommendation or next step depend on data the brand does NOT have (see brand_context.data_the_brand_does_NOT_have: e.g. stock / inventory, sessions / conversion / traffic, product costs / margin, ad spend / ROAS, physical stores, targets)?",
+      "yes": "e.g. 'lock in reorders before inventory runs out', 'prep inventory', 'keep it stocked', 'feature your top-converting products', 'scale up ad spend based on ROAS', 'replenish stock'. The advice cannot be acted on or checked with the brand's data.",
+      "no": "All advice can be acted on with the data the brand has. Merely mentioning a word like 'margin' as a motive ('to protect margins') without needing cost data is no.",
+      "fix": "Give advice the brand's own data supports, naming an item or figure from this answer, or no advice."
+    },
+    "invented_specifics": {
+      "name": "invented timings or amounts in advice",
+      "action": "drop",
+      "threshold": 0.8,
+      "q": "Does a recommendation promise an amount or use a timing / threshold that the figures do not support?",
+      "yes": "e.g. 'recover up to ₹91.9K', 'saving up to ₹6.7K', 'trigger an incentive 14 to 21 days after first purchase', 'a 14-day re-engagement sequence' when no figure shows 14 days, 'within 30 days' chosen arbitrarily.",
+      "no": "Advice has no promised amount and no timing, or its timing / amount is one of the answer's own figures used as such (e.g. 'around day 10' where the median is 10 days).",
+      "fix": "Remove the promised amount or the invented timing; a timing may only be one of the answer's own figures."
+    },
+    "generic_next_step": {
+      "name": "next step not tied to the figures",
+      "action": "drop",
+      "threshold": 0.85,
+      "q": "Is the closing recommendation / next step generic boilerplate or not tied to any figure in this answer (or not something the owner can do)?",
+      "yes": "e.g. 'Next, compare these figures with the same period last month to see whether the pattern holds' (boilerplate, or after already comparing), 'review category performance', 'run weekend promotions' with no weekend figure, 'review GoKwik sync logs'.",
+      "no": "The next step names an item, figure or segment from this answer (e.g. 'push Super Hero, Marine Life and Anime, the top three here'), or a specific follow-up question about this answer.",
+      "fix": "Name an item, segment or figure from this answer in the next step, or ask a specific follow-up question about it."
+    },
+    "unsupported_cause": {
+      "name": "causal claim without evidence",
+      "action": "drop",
+      "threshold": 0.95,
+      "q": "Does the answer state a reason or cause ('because', 'due to', 'driven by' a behaviour) that the executed results do not show?",
+      "yes": "e.g. 'because single-item gift shoppers receive no post-purchase cross-sell', 'reasons like defects, sizing or buyer's remorse', a cause for a fall that no figure supports.",
+      "no": "No cause is stated, or the stated driver is a figure in the results (e.g. 'led by Super Hero +18.2K').",
+      "fix": "State only what the figures show; name a driver only when it is a figure in the results, and give no other cause."
+    },
+    "unsupported_settling": {
+      "name": "unsupported 'still settling' claim",
+      "action": "drop",
+      "threshold": 0.6,
+      "q": "Does the answer claim figures are still settling / not final / within a settling window without the executed results showing that?",
+      "yes": "e.g. 'dates from 17 September onward remain within the settling window' when refunds are recorded through 30 Sep.",
+      "no": "No settling claim, or the claim matches a settling flag in the results.",
+      "fix": "Remove the settling claim unless the results flag those days as settling."
+    },
+    "rca_source_change": {
+      "name": "RCA cause given for what is a data-source change",
+      "action": "revise",
+      "threshold": 0.6,
+      "q": "Does the answer explain a change as a business cause when the change comes from a change in how the data is recorded (e.g. returns moving from Shopify refunds to GoKwik-tagged orders)?",
+      "yes": "e.g. 'the drop was driven by reduced refunds via GoKwik checkout' for an August-to-September fall in refunds, when Shopify-refund rows stop after August.",
+      "no": "No cause is given, or the answer says the change is partly the change of source.",
+      "fix": "Say the change is partly the change of data source (see the Returns line); give no business cause for it."
+    },
+    "non_answer": {
+      "name": "non-answer or missing breakdown",
+      "action": "revise",
+      "threshold": 0.8,
+      "q": "Does the answer fail to give the figure or breakdown the question asks for, even though the data could answer it?",
+      "yes": "e.g. a 'which products are gaining or losing' question answered with only a store total and 'product-level sales were not gathered'.",
+      "no": "The asked-for figure or breakdown is given (a correct refusal for data the brand truly lacks, such as margin with no costs, is no).",
+      "fix": "Lead with the asked-for figure or breakdown from the executed results (the table rows); never say the data was not gathered."
+    },
+    "window_shift_unstated": {
+      "name": "window shift not stated up front",
+      "action": "revise",
+      "threshold": 0.8,
+      "q": "Did the answer use a different period from the one the question names (e.g. September for 'this month') WITHOUT saying so, and why, in its first sentence?",
+      "yes": "The question asks about 'this month' / 'this week' / a named period, the figures are for a different period, and the first sentence does not say the period was shifted and why (a note only in the 'Window:' line or nowhere counts as yes).",
+      "no": "The figures are for the period the question names, or the first sentence says plainly which period is used instead and why (e.g. 'October has 1 day of data, so this compares September with August').",
+      "fix": "Open with which period the figures cover and why it differs from the one asked (the Window line says it)."
+    },
+    "mislabel": {
+      "name": "period or measure label that does not match the figure",
+      "action": "log",
+      "threshold": 0.8,
+      "q": "Does the answer label a figure with a period, measure or category that does not match what the figure actually is?",
+      "yes": "e.g. 'this month' or 'This Month' column for September figures; 'last 30 days (1 Sep - 30 Sep)'; 'week of 12 Sep' for the week ending 12 Sep; 'Total Acquisition Discount' for a first-order discount; a Window line that contradicts the period in the text; 'direct' called a tagged source.",
+      "no": "Every period, measure and group label matches the figure it is attached to.",
+      "fix": "Label each figure with the period and measure it actually is."
+    },
+    "mangled_text": {
+      "name": "mangled or cut-off text, duplicate rows",
+      "action": "log",
+      "threshold": 0.8,
+      "q": "Is any sentence cut off, garbled or ungrammatical, or does the table repeat a row or hold junk?",
+      "yes": "e.g. 'The overall monthly drop was primarily.', 'mugs is the largest (60 days; ...); DIY kit is at 10 days', 'Counted as: order count by hour per hour of day - Aggregated and days in the window', a duplicate ig / Instagram row, a sentence fragment with no verb, two sentences saying the same thing back to back.",
+      "no": "Every sentence is complete and readable; the table has one row per item and readable cells.",
+      "fix": "Write each sentence complete and readable."
+    }
+  }
+}

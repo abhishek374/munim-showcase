@@ -1,0 +1,47 @@
+{
+  "t_pilot": [
+    {
+      "question": "Which of our top products drove the most net sales last month?",
+      "surfaces": ["landing", "board", "whatsapp"],
+      "eval": {"run": "2026-10-06-round6", "id": "p1", "verdict": "exact", "score": 4, "note": "the rewording re-tested (original 'Which of our top products drove the most net sales in September?', batch4 s3 EXACT 5)"},
+      "reviewed_by": "Claude (agent) for the founder, from the Sonnet judge files",
+      "reviewed_at": "2026-10-06"
+    },
+    {
+      "question": "Break down net sales by category for the last 30 days.",
+      "surfaces": ["landing", "board", "tour", "whatsapp"],
+      "eval": {"run": "2026-10-05-batch2", "id": "a08", "verdict": "exact", "score": 5},
+      "reviewed_by": "Claude (agent) for the founder, from the Sonnet judge files",
+      "reviewed_at": "2026-10-05"
+    },
+    {
+      "question": "How did last month's net sales compare with the month before?",
+      "surfaces": ["landing", "board", "whatsapp"],
+      "eval": {"run": "2026-10-05-batch3", "id": "a06", "verdict": "exact", "score": 4},
+      "reviewed_by": "Claude (agent) for the founder, from the Sonnet judge files",
+      "reviewed_at": "2026-10-05"
+    },
+    {
+      "question": "Do customers who came from Instagram come back more than the ones from Google?",
+      "surfaces": ["landing", "board"],
+      "eval": {"run": "2026-10-05-batch4", "id": "j6", "verdict": "exact", "score": 4},
+      "reviewed_by": "Claude (agent) for the founder, from the Sonnet judge files",
+      "reviewed_at": "2026-10-05"
+    },
+    {
+      "question": "What percentage of our orders used our top discount code in the last 30 days?",
+      "surfaces": ["landing"],
+      "original": "What percentage of our orders used the DIY100 discount code this month?",
+      "eval": {"run": "2026-10-05-batch4", "id": "s6", "verdict": "exact-as-original; rewording pending re-test", "score": 4, "note": "round 6 p2 WRONG 1: the validator's share repair swapped the base (fixed on Munim fix/round6); re-test before it counts as tested"},
+      "reviewed_by": "Claude (agent) for the founder, from the Sonnet judge files",
+      "reviewed_at": "2026-10-05"
+    },
+    {
+      "question": "How many returns did we have in the last 30 days, and how much was refunded?",
+      "surfaces": ["landing", "whatsapp"],
+      "eval": {"run": "2026-10-05-batch2", "id": "a13", "verdict": "exact", "score": 4},
+      "reviewed_by": "Claude (agent) for the founder, from the Sonnet judge files",
+      "reviewed_at": "2026-10-05"
+    }
+  ]
+}

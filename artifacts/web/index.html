@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Munim</title>
+    <meta name="description" content="Munim — retail intelligence for your stores. Morning briefings, sell-through tracking, inventory aging, and campaign attribution." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Munim" />
+    <meta property="og:description" content="Munim — retail intelligence for your stores." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Munim" />
+    <meta name="twitter:description" content="Munim — retail intelligence for your stores." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- The one installed app (founder, 20-Nov): phone home screen or desktop, the boards full
+         screen. The d2c site is not installable; its install buttons send people here. -->
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
+    <meta name="theme-color" content="#f7f4ef" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Munim" />
+    <!-- Keep the browser's install prompt (Chrome, Edge) for the sidebar's "Install the app".
+         It can fire before the bundle loads, so it is caught here (src/lib/install.ts). -->
+    <script>window.addEventListener("beforeinstallprompt", function (e) { window.__munimInstall = e; });</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      // Apply the saved theme before first paint. Without this the document
+      // renders light, then ThemeContext mounts and flips it — a visible flash
+      // on every load. Kept inline and dependency-free so it runs ahead of the
+      // module bundle. Mirrors the logic in src/context/ThemeContext.tsx.
+      (function () {
+        // Defaults to LIGHT. A saved choice always wins, so anyone who picked
+        // dark keeps it; only first-time visitors are affected. To follow the OS
+        // instead, swap the fallback for:
+        //   window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        try {
+          var t = localStorage.getItem('munim-theme');
+          document.documentElement.setAttribute(
+            'data-theme',
+            t === 'light' || t === 'dark' ? t : 'light'
+          );
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

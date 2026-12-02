@@ -1,0 +1,547 @@
+{
+  "answer": "A total of ₹91.0L is tied up in stock aged 60+ days across the network (₹88.9L across 11 physical stores, plus ₹2.2L in web inventory), against ₹20.52Cr total physical capital in stock. Yelahanka holds the highest aged inventory at ₹20.0L (15.8% of its stock), followed by HSR Layout at ₹14.6L (10.3%) and Banashankari at ₹12.6L (10.0%). Initiate stock transfers or 20–30% markdown clearances on 60+ day SKUs in Yelahanka and HSR Layout immediately to release over ₹34L in trapped liquidity.",
+  "confidence": "high",
+  "sourceFunction": "v4_inventory_current.aged_stock_value, v4_inventory_current.capital_in_stock",
+  "grain": "store",
+  "supportingData": "Yelahanka, HSR Layout, and Banashankari alone account for ₹47.2L—over half of all aged physical inventory.",
+  "followUps": [
+    "Which SKUs make up Yelahanka's ₹20.0L aged stock?",
+    "How much aged stock in HSR Layout can be transferred?"
+  ],
+  "intent": "question",
+  "matchedRegistryId": null,
+  "matchedReportType": null,
+  "matchedReportName": null,
+  "multiEntity": true,
+  "entityDimension": "store_id",
+  "entityCount": 12,
+  "subQuestions": [],
+  "answerType": "table",
+  "chartType": null,
+  "tableData": [
+    {
+      "Store": "Yelahanka",
+      "Aged Stock (60+ days)": "₹20.0L",
+      "Total Capital in Stock": "₹1.26Cr",
+      "Aged Share %": "15.8%"
+    },
+    {
+      "Store": "HSR Layout",
+      "Aged Stock (60+ days)": "₹14.6L",
+      "Total Capital in Stock": "₹1.42Cr",
+      "Aged Share %": "10.3%"
+    },
+    {
+      "Store": "Banashankari",
+      "Aged Stock (60+ days)": "₹12.6L",
+      "Total Capital in Stock": "₹1.26Cr",
+      "Aged Share %": "10.0%"
+    },
+    {
+      "Store": "JP Nagar",
+      "Aged Stock (60+ days)": "₹11.3L",
+      "Total Capital in Stock": "₹1.72Cr",
+      "Aged Share %": "6.6%"
+    },
+    {
+      "Store": "Malleshwaram",
+      "Aged Stock (60+ days)": "₹7.4L",
+      "Total Capital in Stock": "₹1.37Cr",
+      "Aged Share %": "5.4%"
+    },
+    {
+      "Store": "Koramangala",
+      "Aged Stock (60+ days)": "₹6.6L",
+      "Total Capital in Stock": "₹3.46Cr",
+      "Aged Share %": "1.9%"
+    },
+    {
+      "Store": "Whitefield",
+      "Aged Stock (60+ days)": "₹4.8L",
+      "Total Capital in Stock": "₹2.11Cr",
+      "Aged Share %": "2.3%"
+    },
+    {
+      "Store": "Sadashivanagar",
+      "Aged Stock (60+ days)": "₹4.0L",
+      "Total Capital in Stock": "₹2.01Cr",
+      "Aged Share %": "2.0%"
+    },
+    {
+      "Store": "Electronic City",
+      "Aged Stock (60+ days)": "₹3.6L",
+      "Total Capital in Stock": "₹1.35Cr",
+      "Aged Share %": "2.7%"
+    },
+    {
+      "Store": "Jayanagar",
+      "Aged Stock (60+ days)": "₹2.9L",
+      "Total Capital in Stock": "₹1.66Cr",
+      "Aged Share %": "1.7%"
+    },
+    {
+      "Store": "Web Store",
+      "Aged Stock (60+ days)": "₹2.2L",
+      "Total Capital in Stock": "Not gathered",
+      "Aged Share %": "N/A"
+    },
+    {
+      "Store": "Indiranagar",
+      "Aged Stock (60+ days)": "₹1.0L",
+      "Total Capital in Stock": "₹2.89Cr",
+      "Aged Share %": "0.4%"
+    }
+  ],
+  "chartData": null,
+  "blocks": [
+    {
+      "kind": "stats",
+      "stats": [
+        {
+          "label": "Total Aged Stock (60+ days)",
+          "value": "₹91.0L",
+          "change": "4.4% of total stock",
+          "changeTone": "warn"
+        },
+        {
+          "label": "Top Aged Store (Yelahanka)",
+          "value": "₹20.0L",
+          "change": "15.8% of store stock",
+          "changeTone": "neg"
+        },
+        {
+          "label": "Total Physical Inventory",
+          "value": "₹20.52Cr",
+          "change": "11 stores",
+          "changeTone": "mut"
+        }
+      ]
+    },
+    {
+      "kind": "chart",
+      "title": "Aged Stock Value by Store (₹)",
+      "chartType": "hbar",
+      "data": [
+        {
+          "label": "Yelahanka",
+          "value": 1999964
+        },
+        {
+          "label": "HSR Layout",
+          "value": 1456448
+        },
+        {
+          "label": "Banashankari",
+          "value": 1264615
+        },
+        {
+          "label": "JP Nagar",
+          "value": 1132282
+        },
+        {
+          "label": "Malleshwaram",
+          "value": 741799
+        },
+        {
+          "label": "Koramangala",
+          "value": 657987
+        },
+        {
+          "label": "Whitefield",
+          "value": 482386
+        },
+        {
+          "label": "Sadashivanagar",
+          "value": 398985
+        },
+        {
+          "label": "Electronic City",
+          "value": 362501
+        },
+        {
+          "label": "Jayanagar",
+          "value": 287145
+        },
+        {
+          "label": "Web Store",
+          "value": 219007
+        },
+        {
+          "label": "Indiranagar",
+          "value": 101596
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "title": "Aged Stock and Total Capital by Store",
+      "rows": [
+        {
+          "Store": "Yelahanka",
+          "Aged Stock (60+ days)": "₹20.0L",
+          "Total Capital": "₹1.26Cr",
+          "Aged Share %": "15.8%"
+        },
+        {
+          "Store": "HSR Layout",
+          "Aged Stock (60+ days)": "₹14.6L",
+          "Total Capital": "₹1.42Cr",
+          "Aged Share %": "10.3%"
+        },
+        {
+          "Store": "Banashankari",
+          "Aged Stock (60+ days)": "₹12.6L",
+          "Total Capital": "₹1.26Cr",
+          "Aged Share %": "10.0%"
+        },
+        {
+          "Store": "JP Nagar",
+          "Aged Stock (60+ days)": "₹11.3L",
+          "Total Capital": "₹1.72Cr",
+          "Aged Share %": "6.6%"
+        },
+        {
+          "Store": "Malleshwaram",
+          "Aged Stock (60+ days)": "₹7.4L",
+          "Total Capital": "₹1.37Cr",
+          "Aged Share %": "5.4%"
+        },
+        {
+          "Store": "Koramangala",
+          "Aged Stock (60+ days)": "₹6.6L",
+          "Total Capital": "₹3.46Cr",
+          "Aged Share %": "1.9%"
+        },
+        {
+          "Store": "Whitefield",
+          "Aged Stock (60+ days)": "₹4.8L",
+          "Total Capital": "₹2.11Cr",
+          "Aged Share %": "2.3%"
+        },
+        {
+          "Store": "Sadashivanagar",
+          "Aged Stock (60+ days)": "₹4.0L",
+          "Total Capital": "₹2.01Cr",
+          "Aged Share %": "2.0%"
+        },
+        {
+          "Store": "Electronic City",
+          "Aged Stock (60+ days)": "₹3.6L",
+          "Total Capital": "₹1.35Cr",
+          "Aged Share %": "2.7%"
+        },
+        {
+          "Store": "Jayanagar",
+          "Aged Stock (60+ days)": "₹2.9L",
+          "Total Capital": "₹1.66Cr",
+          "Aged Share %": "1.7%"
+        },
+        {
+          "Store": "Web Store",
+          "Aged Stock (60+ days)": "₹2.2L",
+          "Total Capital": "Not gathered",
+          "Aged Share %": "N/A"
+        },
+        {
+          "Store": "Indiranagar",
+          "Aged Stock (60+ days)": "₹1.0L",
+          "Total Capital": "₹2.89Cr",
+          "Aged Share %": "0.4%"
+        }
+      ]
+    }
+  ],
+  "contract": {
+    "items": [
+      "Total cash tied up in stock aged 60+ days",
+      "Breakdown of aged stock value by store",
+      "Total capital in stock by store (for share calculation)"
+    ],
+    "coverage": [
+      {
+        "item": "Total cash tied up in stock aged 60+ days",
+        "status": "covered",
+        "evidence": "[d1] ₹91.0L"
+      },
+      {
+        "item": "Breakdown of aged stock value by store",
+        "status": "covered",
+        "evidence": "[d0] 12 stores incl. web"
+      },
+      {
+        "item": "Total capital in stock by store (for share calculation)",
+        "status": "covered",
+        "evidence": "[d2] 11 physical stores, d3 total ₹20.52Cr"
+      }
+    ],
+    "source": "answer"
+  },
+  "working": {
+    "metricName": "Aged Stock Value (₹), Capital in Stock (₹)",
+    "dateRange": "Latest available data",
+    "filters": "grouped by store_id · no filter — every row was returned",
+    "joinPath": "n/a"
+  },
+  "spec": {
+    "name": "Aged Stock by Store",
+    "shortDescription": "Tracks inventory value aged 60+ days by store against total capital in stock.",
+    "grain": "store",
+    "scheduleDescription": "Weekly on Monday at 8:00 am",
+    "triggerRule": "Aged stock share exceeds 10% in any store",
+    "fireCondition": "aged_stock_share > 0.10",
+    "cadence": "weekly",
+    "vizType": "table",
+    "metrics": [
+      {
+        "table": "v4_inventory_current",
+        "metricName": "aged_stock_value",
+        "displayLabel": "Aged Stock Value"
+      },
+      {
+        "table": "v4_inventory_current",
+        "metricName": "capital_in_stock",
+        "displayLabel": "Capital in Stock"
+      }
+    ]
+  },
+  "review": {
+    "planAttempts": 1,
+    "passes": 1,
+    "validatorFindings": [],
+    "residualFindings": [],
+    "designFindings": []
+  },
+  "lastMetricCalls": [
+    {
+      "table": "v4_inventory_current",
+      "metric": "aged_stock_value",
+      "dimension": [
+        "store_id"
+      ]
+    },
+    {
+      "table": "v4_inventory_current",
+      "metric": "aged_stock_value"
+    },
+    {
+      "table": "v4_inventory_current",
+      "metric": "capital_in_stock",
+      "dimension": [
+        "store_id"
+      ]
+    },
+    {
+      "table": "v4_inventory_current",
+      "metric": "capital_in_stock"
+    }
+  ],
+  "workingDetail": [
+    {
+      "metric": "Aged Stock Value (₹)",
+      "definition": "SUM(stock_value_inr) in the 60+ day age bucket — capital sitting longest.",
+      "table": "v4_inventory_current",
+      "conditions": "grouped by store_id · no filter — every row was returned",
+      "window": "Latest available data",
+      "result": "13 rows across 2 queries"
+    },
+    {
+      "metric": "Capital in Stock (₹)",
+      "definition": "SUM(stock_value_inr) at the latest snapshot, physical stores (board-exact via the registry). Group by store_id / category / is_perishable to slice.",
+      "table": "v4_inventory_current",
+      "conditions": "grouped by store_id · no filter — every row was returned",
+      "window": "Latest available data",
+      "result": "12 rows across 2 queries"
+    }
+  ],
+  "card": {
+    "title": "Aged Stock by Store",
+    "headline": "A total of ₹91.0L is tied up in stock aged 60+ days across the network (₹88.9L across 11 physical stores, plus ₹2.2L in web inventory), against ₹20.52Cr total physical capital in stock.",
+    "baseline": null,
+    "suggestions": [
+      {
+        "kind": "question",
+        "text": "Which SKUs make up Yelahanka's ₹20.0L aged stock?"
+      },
+      {
+        "kind": "question",
+        "text": "How much aged stock in HSR Layout can be transferred?"
+      }
+    ]
+  },
+  "boardCard": {
+    "attachable": true,
+    "errors": [],
+    "spec": {
+      "contractVersion": 2,
+      "title": "Aged Stock by Store",
+      "answerType": "table",
+      "chartType": null,
+      "tableData": [
+        {
+          "Store": "Yelahanka",
+          "Aged Stock (60+ days)": "₹20.0L",
+          "Total Capital in Stock": "₹1.26Cr",
+          "Aged Share %": "15.8%"
+        },
+        {
+          "Store": "HSR Layout",
+          "Aged Stock (60+ days)": "₹14.6L",
+          "Total Capital in Stock": "₹1.42Cr",
+          "Aged Share %": "10.3%"
+        },
+        {
+          "Store": "Banashankari",
+          "Aged Stock (60+ days)": "₹12.6L",
+          "Total Capital in Stock": "₹1.26Cr",
+          "Aged Share %": "10.0%"
+        },
+        {
+          "Store": "JP Nagar",
+          "Aged Stock (60+ days)": "₹11.3L",
+          "Total Capital in Stock": "₹1.72Cr",
+          "Aged Share %": "6.6%"
+        },
+        {
+          "Store": "Malleshwaram",
+          "Aged Stock (60+ days)": "₹7.4L",
+          "Total Capital in Stock": "₹1.37Cr",
+          "Aged Share %": "5.4%"
+        },
+        {
+          "Store": "Koramangala",
+          "Aged Stock (60+ days)": "₹6.6L",
+          "Total Capital in Stock": "₹3.46Cr",
+          "Aged Share %": "1.9%"
+        },
+        {
+          "Store": "Whitefield",
+          "Aged Stock (60+ days)": "₹4.8L",
+          "Total Capital in Stock": "₹2.11Cr",
+          "Aged Share %": "2.3%"
+        },
+        {
+          "Store": "Sadashivanagar",
+          "Aged Stock (60+ days)": "₹4.0L",
+          "Total Capital in Stock": "₹2.01Cr",
+          "Aged Share %": "2.0%"
+        },
+        {
+          "Store": "Electronic City",
+          "Aged Stock (60+ days)": "₹3.6L",
+          "Total Capital in Stock": "₹1.35Cr",
+          "Aged Share %": "2.7%"
+        },
+        {
+          "Store": "Jayanagar",
+          "Aged Stock (60+ days)": "₹2.9L",
+          "Total Capital in Stock": "₹1.66Cr",
+          "Aged Share %": "1.7%"
+        },
+        {
+          "Store": "Web Store",
+          "Aged Stock (60+ days)": "₹2.2L",
+          "Total Capital in Stock": "Not gathered",
+          "Aged Share %": "N/A"
+        },
+        {
+          "Store": "Indiranagar",
+          "Aged Stock (60+ days)": "₹1.0L",
+          "Total Capital in Stock": "₹2.89Cr",
+          "Aged Share %": "0.4%"
+        }
+      ],
+      "chartData": null,
+      "metrics": [
+        {
+          "table": "v4_inventory_current",
+          "metricName": "aged_stock_value",
+          "displayLabel": "Aged Stock Value"
+        },
+        {
+          "table": "v4_inventory_current",
+          "metricName": "capital_in_stock",
+          "displayLabel": "Capital in Stock"
+        }
+      ],
+      "sourceQuestion": "How much cash is tied up in stock that has not sold in 60 days, and in which stores?",
+      "metricCalls": [
+        {
+          "table": "v4_inventory_current",
+          "metric": "aged_stock_value",
+          "dimension": [
+            "store_id"
+          ]
+        },
+        {
+          "table": "v4_inventory_current",
+          "metric": "aged_stock_value"
+        },
+        {
+          "table": "v4_inventory_current",
+          "metric": "capital_in_stock",
+          "dimension": [
+            "store_id"
+          ]
+        },
+        {
+          "table": "v4_inventory_current",
+          "metric": "capital_in_stock"
+        }
+      ]
+    }
+  },
+  "trace": [
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "v4_inventory_current.aged_stock_value by store_id",
+      "ms": 6,
+      "ok": true,
+      "evidence": "d0",
+      "engine": "graph"
+    },
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "v4_inventory_current.aged_stock_value",
+      "ms": 6,
+      "ok": true,
+      "evidence": "d1",
+      "engine": "graph"
+    },
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "v4_inventory_current.capital_in_stock by store_id",
+      "ms": 6,
+      "ok": true,
+      "evidence": "d2",
+      "engine": "graph"
+    },
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "v4_inventory_current.capital_in_stock",
+      "ms": 6,
+      "ok": true,
+      "evidence": "d3",
+      "engine": "graph"
+    }
+  ],
+  "standingContext": {
+    "dataSnapshot": "DATA AS OF: 2026-08-08 (the most recent complete trading day; \"yesterday\" means this date).\n\nNETWORK — MOST RECENT DAY (v4 — the same numbers the Sales board shows; includes online)\n- Total sales: ₹91.1L (+18.2% vs the weekday-matched baseline)\n- Total bills: 6,144 | Avg bill: ₹1.5K\n- Top store: Koramangala | Bottom store: Yelahanka\n- Physical stores above their weekday-matched baseline: 11 | below: 0 | reporting: 11 of 11\n\nNETWORK DAILY SALES (most recent last)\n- 2026-07-26: ₹1.07Cr\n- 2026-07-27: ₹81.2L\n- 2026-07-28: ₹85.9L\n- 2026-07-29: ₹94.2L\n- 2026-07-30: ₹1.18Cr\n- 2026-07-31: ₹1.53Cr\n- 2026-08-01: ₹2.21Cr\n- 2026-08-02: ₹2.76Cr\n- 2026-08-03: ₹19.9L\n- 2026-08-04: ₹33.3L\n- 2026-08-05: ₹34.3L\n- 2026-08-06: ₹35.8L\n- 2026-08-07: ₹44.7L\n- 2026-08-08: ₹91.1L\nSTORE COMPARISON (category: Candles & Fragrance)\n- Jayanagar: ₹2.2K/sqft | sell-through 98.7% | avg bill ₹1.4K | attach null%\n- Koramangala: ₹4.0K/sqft | sell-through 99.5% | avg bill ₹1.4K | attach null%\n- Indiranagar: ₹3.6K/sqft | sell-through 98.8% | avg bill ₹1.5K | attach null%\n- HSR Layout: ₹2.2K/sqft | sell-through 97.1% | avg bill ₹1.4K | attach null%\n- Whitefield: ₹1.7K/sqft | sell-through 97.9% | avg bill ₹1.4K | attach null%\n- Malleshwaram: ₹2.4K/sqft | sell-through 97.7% | avg bill ₹1.4K | attach null%\n- JP Nagar: ₹2.6K/sqft | sell-through 97.8% | avg bill ₹1.5K | attach null%\n- Sadashivanagar: ₹2.4K/sqft | sell-through 98.2% | avg bill ₹1.5K | attach null%\n- Banashankari: ₹2.4K/sqft | sell-through 97.7% | avg bill ₹1.4K | attach null%\n- Yelahanka: ₹1.5K/sqft | sell-through 94.9% | avg bill ₹1.4K | attach null%\n- Electronic City: ₹2.0K/sqft | sell-through 96.7% | avg bill ₹1.5K | attach null%\n- Read: Koramangala leads Candles & Fragrance at ₹4042.8/sqft — 2.7× Yelahanka's ₹1501.9/sqft.\n\nINVENTORY (v4 — the same numbers the Inventory board shows; latest snapshot)\n- Frozen capital (stock past its ageing floor): ₹1.02Cr\n- Capital in stock: ₹20.52Cr\n- Freeable by stock transfer (no new spend): ₹6.8L\n- Selling SKUs out of stock: 2\n- Most frozen capital by store: Yelahanka ₹22.0L | HSR Layout ₹14.8L | Banashankari ₹12.8L | JP Nagar ₹12.6L | Sadashivanagar ₹8.9L\n\nPRODUCT DROPS\n- Rakhi Gifting Range 2026 (active): day 6, 26 SKUs\n- Monsoon Gifting Range (closed): day 49, 32 SKUs\n- Ugadi Festive Edit 2026 (closed): day 166, 33 SKUs\n- Sankranti & New Year 2026 (closed): day 228, 33 SKUs\n- Winter Warmth 2025 (closed): day 254, 35 SKUs\n- Diwali Luxe 2025 (closed): day 322, 40 SKUs\n- Ganesh Utsav Collection (closed): day 368, 37 SKUs\n- Rakhi Gifting Range 2025 (closed): day 390, 37 SKUs\n- Summer Refresh 2025 (closed): day 464, 37 SKUs\n- Ugadi Festive Edit 2025 (closed): day 520, 33 SKUs",
+    "storeList": "  (Each store's figure below is its FLAT planning baseline — an all-days planning number. For any above/below-baseline performance claim, use the weekday-matched v4_trading_day.baseline metric instead, and label which baseline any shown figure is. store_id is the EXACT value to use in any store_id filter — never guess one from the store name (a fresh question about \"Malleshwaram\" with no store_id in prior context has no other way to know it's \"s6\", not \"malleshwaram\").)\n  Jayanagar (store_id: s1; South, 1200 sqft, 6 staff) — flat planning baseline ₹145K/day\n  Koramangala (store_id: s2; South, 1400 sqft, 7 staff) — flat planning baseline ₹178K/day\n  Indiranagar (store_id: s3; East, 1100 sqft, 6 staff) — flat planning baseline ₹162K/day\n  HSR Layout (store_id: s4; South, 900 sqft, 5 staff) — flat planning baseline ₹112K/day\n  Whitefield (store_id: s5; East, 1750 sqft, 8 staff) — flat planning baseline ₹134K/day\n  Malleshwaram (store_id: s6; North, 1050 sqft, 5 staff) — flat planning baseline ₹98K/day\n  JP Nagar (store_id: s7; South, 980 sqft, 5 staff) — flat planning baseline ₹105K/day\n  Sadashivanagar (store_id: s8; North, 1150 sqft, 6 staff) — flat planning baseline ₹125K/day\n  Banashankari (store_id: s9; South, 870 sqft, 4 staff) — flat planning baseline ₹88K/day\n  Yelahanka (store_id: s10; North, 820 sqft, 4 staff) — flat planning baseline ₹79K/day\n  Electronic City (store_id: s11; South, 1000 sqft, 5 staff) — flat planning baseline ₹96K/day"
+  },
+  "timing": {
+    "engine": "graph",
+    "totalMs": 45792,
+    "stages": {
+      "loadContext": 170,
+      "planQuestion": 26990,
+      "executeMetrics": 26,
+      "answer": 18591,
+      "validate": 10,
+      "finalize": 1
+    }
+  }
+}

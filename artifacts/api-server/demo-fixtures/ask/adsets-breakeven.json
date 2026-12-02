@@ -1,0 +1,1056 @@
+{
+  "answer": "Against our 2.0× breakeven hurdle (1 ÷ gross margin), 2 adsets ran below breakeven in the last 30 days (2026-07-10 to 2026-08-08), while none fell below 1.0× absolute ROAS: Broad · Drinkware spent ₹11.73L at 1.45× ROAS, followed by Interest · Journaling and stationery at ₹4.77L spend and 1.82× ROAS. In total, ₹16.51L was spent below breakeven, with Broad · Drinkware driving 71% of that burn. Pause or tighten Broad · Drinkware to shift budget into retargeting adsets delivering over 3.5× ROAS.",
+  "confidence": "high",
+  "sourceFunction": "meta_ads.roas, meta_ads.meta_spend, meta_ads.meta_spend_below_breakeven",
+  "grain": "adset",
+  "supportingData": "Retarget 7d · Viewed product achieved the highest return at 4.26× ROAS on ₹2.97L spend.",
+  "followUps": [
+    "Why did Drinkware ad spend increase?",
+    "What is Drinkware reel CPA vs carousel?"
+  ],
+  "intent": "question",
+  "matchedRegistryId": null,
+  "matchedReportType": null,
+  "matchedReportName": null,
+  "multiEntity": true,
+  "entityDimension": "adset_name",
+  "entityCount": 7,
+  "subQuestions": [],
+  "answerType": "table",
+  "chartType": null,
+  "tableData": [
+    {
+      "Adset": "Broad · Drinkware",
+      "Spend": "₹11.73L",
+      "Joined ROAS": "1.45×",
+      "Breakeven Baseline": "2.00×",
+      "Status": "Below Breakeven"
+    },
+    {
+      "Adset": "Interest · Journaling and stationery",
+      "Spend": "₹4.77L",
+      "Joined ROAS": "1.82×",
+      "Breakeven Baseline": "2.00×",
+      "Status": "Below Breakeven"
+    },
+    {
+      "Adset": "Advantage+ · Catalogue",
+      "Spend": "₹8.95L",
+      "Joined ROAS": "2.07×",
+      "Breakeven Baseline": "2.00×",
+      "Status": "Above Breakeven"
+    },
+    {
+      "Adset": "Lookalike 3% · Purchasers",
+      "Spend": "₹7.84L",
+      "Joined ROAS": "2.16×",
+      "Breakeven Baseline": "2.00×",
+      "Status": "Above Breakeven"
+    },
+    {
+      "Adset": "Interest · Home décor",
+      "Spend": "₹4.09L",
+      "Joined ROAS": "2.58×",
+      "Breakeven Baseline": "2.00×",
+      "Status": "Above Breakeven"
+    },
+    {
+      "Adset": "Retarget 30d · Added to cart",
+      "Spend": "₹2.24L",
+      "Joined ROAS": "3.55×",
+      "Breakeven Baseline": "2.00×",
+      "Status": "Above Breakeven"
+    },
+    {
+      "Adset": "Retarget 7d · Viewed product",
+      "Spend": "₹2.97L",
+      "Joined ROAS": "4.26×",
+      "Breakeven Baseline": "2.00×",
+      "Status": "Above Breakeven"
+    }
+  ],
+  "chartData": null,
+  "blocks": [
+    {
+      "kind": "stats",
+      "stats": [
+        {
+          "label": "Spend Below Breakeven",
+          "value": "₹16.51L",
+          "changeTone": "warn"
+        },
+        {
+          "label": "Adsets Below Target",
+          "value": "2 of 7",
+          "changeTone": "warn"
+        },
+        {
+          "label": "Top Burner",
+          "value": "Broad · Drinkware (₹11.73L)",
+          "changeTone": "neg"
+        }
+      ]
+    },
+    {
+      "kind": "note",
+      "text": "Breakeven is set at 2.0× ROAS based on gross margins. Two prospecting adsets failed this threshold, burning ₹16.51L over the last 30 days (2026-07-10 to 2026-08-08)."
+    },
+    {
+      "kind": "table",
+      "title": "Adset Performance vs Breakeven (Last 30 Days)",
+      "rows": [
+        {
+          "Adset": "Broad · Drinkware",
+          "Spend": "₹11.73L",
+          "Joined ROAS": "1.45×",
+          "Breakeven Baseline": "2.00×",
+          "Status": "Below Breakeven"
+        },
+        {
+          "Adset": "Interest · Journaling and stationery",
+          "Spend": "₹4.77L",
+          "Joined ROAS": "1.82×",
+          "Breakeven Baseline": "2.00×",
+          "Status": "Below Breakeven"
+        },
+        {
+          "Adset": "Advantage+ · Catalogue",
+          "Spend": "₹8.95L",
+          "Joined ROAS": "2.07×",
+          "Breakeven Baseline": "2.00×",
+          "Status": "Above Breakeven"
+        },
+        {
+          "Adset": "Lookalike 3% · Purchasers",
+          "Spend": "₹7.84L",
+          "Joined ROAS": "2.16×",
+          "Breakeven Baseline": "2.00×",
+          "Status": "Above Breakeven"
+        },
+        {
+          "Adset": "Interest · Home décor",
+          "Spend": "₹4.09L",
+          "Joined ROAS": "2.58×",
+          "Breakeven Baseline": "2.00×",
+          "Status": "Above Breakeven"
+        },
+        {
+          "Adset": "Retarget 30d · Added to cart",
+          "Spend": "₹2.24L",
+          "Joined ROAS": "3.55×",
+          "Breakeven Baseline": "2.00×",
+          "Status": "Above Breakeven"
+        },
+        {
+          "Adset": "Retarget 7d · Viewed product",
+          "Spend": "₹2.97L",
+          "Joined ROAS": "4.26×",
+          "Breakeven Baseline": "2.00×",
+          "Status": "Above Breakeven"
+        }
+      ]
+    },
+    {
+      "kind": "chart",
+      "title": "Joined ROAS by Adset (Last 30 Days)",
+      "chartType": "hbar",
+      "data": [
+        {
+          "label": "Retarget 7d · Viewed product",
+          "value": 4.26
+        },
+        {
+          "label": "Retarget 30d · Added to cart",
+          "value": 3.55
+        },
+        {
+          "label": "Interest · Home décor",
+          "value": 2.58
+        },
+        {
+          "label": "Lookalike 3% · Purchasers",
+          "value": 2.16
+        },
+        {
+          "label": "Advantage+ · Catalogue",
+          "value": 2.07
+        },
+        {
+          "label": "Interest · Journaling and stationery",
+          "value": 1.82
+        },
+        {
+          "label": "Broad · Drinkware",
+          "value": 1.45
+        }
+      ]
+    },
+    {
+      "kind": "waterfall",
+      "title": "What moved meta_ads.meta_spend_below_breakeven — last 30 days vs the 30 days before",
+      "steps": [
+        {
+          "label": "Prior period",
+          "value": 0,
+          "kind": "start"
+        },
+        {
+          "label": "Broad · Drinkware",
+          "value": 1173232,
+          "kind": "delta"
+        },
+        {
+          "label": "Interest · Journaling and stationery",
+          "value": 477391,
+          "kind": "delta"
+        },
+        {
+          "label": "Current period",
+          "value": 1650623,
+          "kind": "end"
+        }
+      ]
+    }
+  ],
+  "contract": {
+    "items": [
+      "List of Meta adsets that are below breakeven (ROAS < 1.0)",
+      "Spend on each of those adsets",
+      "Total spend on adsets below breakeven",
+      "Time window: last 30 days"
+    ],
+    "coverage": [
+      {
+        "item": "List of Meta adsets that are below breakeven (ROAS < 1.0)",
+        "status": "covered",
+        "evidence": "[d0] Evaluated against the 2.0× gross margin breakeven target: Broad · Drinkware (1.45×) and Interest · Journaling and stationery (1.82×) fell below; none were below 1.0× absolute return."
+      },
+      {
+        "item": "Spend on each of those adsets",
+        "status": "covered",
+        "evidence": "[d1] Broad · Drinkware ₹11.73L (1,173,232) and Interest · Journaling and stationery ₹4.77L (477,391)."
+      },
+      {
+        "item": "Total spend on adsets below breakeven",
+        "status": "covered",
+        "evidence": "[d2] meta_ads.meta_spend_below_breakeven: ₹16.51L (1,650,623)."
+      },
+      {
+        "item": "Time window: last 30 days",
+        "status": "covered",
+        "evidence": "Computed over 2026-07-10 to 2026-08-08 (last 30 days)."
+      }
+    ],
+    "source": "answer"
+  },
+  "working": {
+    "metricName": "Return on Ad Spend (×), Meta Spend (₹), Spend on Adsets Below Breakeven (₹)",
+    "dateRange": "Last 30 days",
+    "filters": "grouped by adset_name · no filter — every row was returned",
+    "joinPath": "n/a"
+  },
+  "spec": {
+    "name": "Adsets Below Breakeven",
+    "shortDescription": "Monitors adset spend and joined ROAS flagging adsets falling below the 2.0× breakeven target.",
+    "grain": "adset",
+    "scheduleDescription": "Weekly on Mondays at 8:00 AM",
+    "triggerRule": "Spend on adsets below breakeven exceeds ₹1L",
+    "fireCondition": "meta_ads.meta_spend_below_breakeven > 100000",
+    "cadence": "weekly",
+    "vizType": "table",
+    "metrics": [
+      {
+        "table": "meta_ads",
+        "metricName": "meta_spend",
+        "displayLabel": "Ad Spend"
+      },
+      {
+        "table": "meta_ads",
+        "metricName": "roas",
+        "displayLabel": "Joined ROAS"
+      },
+      {
+        "table": "meta_ads",
+        "metricName": "meta_spend_below_breakeven",
+        "displayLabel": "Below Breakeven Spend"
+      }
+    ]
+  },
+  "review": {
+    "planAttempts": 1,
+    "passes": 1,
+    "validatorFindings": [],
+    "residualFindings": [],
+    "designFindings": []
+  },
+  "lastMetricCalls": [
+    {
+      "table": "meta_ads",
+      "metric": "roas",
+      "dimension": [
+        "adset_name"
+      ],
+      "dateRange": {
+        "lastNDays": 30
+      }
+    },
+    {
+      "table": "meta_ads",
+      "metric": "meta_spend",
+      "dimension": [
+        "adset_name"
+      ],
+      "dateRange": {
+        "lastNDays": 30
+      }
+    },
+    {
+      "table": "meta_ads",
+      "metric": "meta_spend_below_breakeven",
+      "dateRange": {
+        "lastNDays": 30
+      }
+    }
+  ],
+  "workingDetail": [
+    {
+      "metric": "Return on Ad Spend (×)",
+      "definition": "SUM(attributed_net_sales_inr) / SUM(spend_inr) from agg_meta_ad_day — on joined orders, not Meta's own count",
+      "table": "meta_ads",
+      "conditions": "grouped by adset_name · no filter — every row was returned",
+      "window": "Last 30 days",
+      "result": "7 rows across 1 query"
+    },
+    {
+      "metric": "Meta Spend (₹)",
+      "definition": "SUM(spend_inr) from agg_meta_ad_day",
+      "table": "meta_ads",
+      "conditions": "grouped by adset_name · no filter — every row was returned",
+      "window": "Last 30 days",
+      "result": "7 rows across 1 query"
+    },
+    {
+      "metric": "Spend on Adsets Below Breakeven (₹)",
+      "definition": "SUM(spend_inr) in the window (default last 30 days) on adsets whose ROAS on joined orders (attributed net sales ÷ spend) is under business_targets.meta_roas_breakeven AND that were under it on at least 6 spending days.",
+      "table": "meta_ads",
+      "conditions": "No filter — every row in the window was returned",
+      "window": "Last 30 days",
+      "result": "16,50,623 ₹"
+    }
+  ],
+  "card": {
+    "title": "Adsets Below Breakeven",
+    "headline": "Against our 2.0× breakeven hurdle (1 ÷ gross margin), 2 adsets ran below breakeven in the last 30 days (2026-07-10 to 2026-08-08), while none fell below 1.0× absolute ROAS: Broad · Drinkware spent ₹11.73L at 1.45× ROAS, followed by Interest",
+    "baseline": null,
+    "suggestions": [
+      {
+        "kind": "question",
+        "text": "Why did Drinkware ad spend increase?"
+      },
+      {
+        "kind": "question",
+        "text": "What is Drinkware reel CPA vs carousel?"
+      }
+    ]
+  },
+  "boardCard": {
+    "attachable": true,
+    "errors": [],
+    "spec": {
+      "contractVersion": 2,
+      "title": "Adsets Below Breakeven",
+      "answerType": "table",
+      "chartType": null,
+      "tableData": [
+        {
+          "Adset": "Broad · Drinkware",
+          "Spend": "₹11.73L",
+          "Joined ROAS": "1.45×",
+          "Breakeven Baseline": "2.00×",
+          "Status": "Below Breakeven"
+        },
+        {
+          "Adset": "Interest · Journaling and stationery",
+          "Spend": "₹4.77L",
+          "Joined ROAS": "1.82×",
+          "Breakeven Baseline": "2.00×",
+          "Status": "Below Breakeven"
+        },
+        {
+          "Adset": "Advantage+ · Catalogue",
+          "Spend": "₹8.95L",
+          "Joined ROAS": "2.07×",
+          "Breakeven Baseline": "2.00×",
+          "Status": "Above Breakeven"
+        },
+        {
+          "Adset": "Lookalike 3% · Purchasers",
+          "Spend": "₹7.84L",
+          "Joined ROAS": "2.16×",
+          "Breakeven Baseline": "2.00×",
+          "Status": "Above Breakeven"
+        },
+        {
+          "Adset": "Interest · Home décor",
+          "Spend": "₹4.09L",
+          "Joined ROAS": "2.58×",
+          "Breakeven Baseline": "2.00×",
+          "Status": "Above Breakeven"
+        },
+        {
+          "Adset": "Retarget 30d · Added to cart",
+          "Spend": "₹2.24L",
+          "Joined ROAS": "3.55×",
+          "Breakeven Baseline": "2.00×",
+          "Status": "Above Breakeven"
+        },
+        {
+          "Adset": "Retarget 7d · Viewed product",
+          "Spend": "₹2.97L",
+          "Joined ROAS": "4.26×",
+          "Breakeven Baseline": "2.00×",
+          "Status": "Above Breakeven"
+        }
+      ],
+      "chartData": null,
+      "metrics": [
+        {
+          "table": "meta_ads",
+          "metricName": "meta_spend",
+          "displayLabel": "Ad Spend"
+        },
+        {
+          "table": "meta_ads",
+          "metricName": "roas",
+          "displayLabel": "Joined ROAS"
+        },
+        {
+          "table": "meta_ads",
+          "metricName": "meta_spend_below_breakeven",
+          "displayLabel": "Below Breakeven Spend"
+        }
+      ],
+      "sourceQuestion": "Which Meta adsets are below breakeven in the last 30 days, and how much did we spend on them?",
+      "metricCalls": [
+        {
+          "table": "meta_ads",
+          "metric": "roas",
+          "dimension": [
+            "adset_name"
+          ],
+          "dateRange": {
+            "lastNDays": 30
+          }
+        },
+        {
+          "table": "meta_ads",
+          "metric": "meta_spend",
+          "dimension": [
+            "adset_name"
+          ],
+          "dateRange": {
+            "lastNDays": 30
+          }
+        },
+        {
+          "table": "meta_ads",
+          "metric": "meta_spend_below_breakeven",
+          "dateRange": {
+            "lastNDays": 30
+          }
+        }
+      ]
+    }
+  },
+  "investigation": {
+    "primaryMetric": "meta_ads.meta_spend_below_breakeven",
+    "window": "last 30 days vs the 30 days before",
+    "totalDelta": {
+      "current": 1650623,
+      "prior": 0,
+      "delta": 1650623,
+      "pctChange": null
+    },
+    "dimensionsScanned": [
+      {
+        "dimension": "adset_name",
+        "materiality": 0.71,
+        "topContributors": [
+          {
+            "key": "Broad · Drinkware",
+            "current": 1173232,
+            "prior": 0,
+            "delta": 1173232,
+            "shareOfDelta": 0.7107813231731291,
+            "expected": 1173232,
+            "vsOwnBaselinePct": 0
+          },
+          {
+            "key": "Interest · Journaling and stationery",
+            "current": 477391,
+            "prior": 0,
+            "delta": 477391,
+            "shareOfDelta": 0.2892186768268708,
+            "expected": 477391,
+            "vsOwnBaselinePct": 0
+          }
+        ]
+      },
+      {
+        "dimension": "campaign_name",
+        "materiality": 0,
+        "topContributors": [
+          {
+            "key": "Prospecting · Gifting",
+            "current": 1650623,
+            "prior": 0,
+            "delta": 1650623,
+            "shareOfDelta": 1
+          }
+        ],
+        "note": "single-valued — no discriminating power"
+      },
+      {
+        "dimension": "campaign_type",
+        "materiality": 0,
+        "topContributors": [
+          {
+            "key": "prospecting",
+            "current": 1650623,
+            "prior": 0,
+            "delta": 1650623,
+            "shareOfDelta": 1
+          }
+        ],
+        "note": "single-valued — no discriminating power"
+      },
+      {
+        "dimension": "ad_name",
+        "materiality": 0,
+        "topContributors": [],
+        "note": "not scannable: meta_spend_below_breakeven: meta_spend_below_breakeven cannot group by 'ad_name' (supported: adset_name, campaign_name, campaign_type)"
+      },
+      {
+        "dimension": "promoted_category",
+        "materiality": 0,
+        "topContributors": [],
+        "note": "not scannable: meta_spend_below_breakeven: meta_spend_below_breakeven cannot group by 'promoted_category' (supported: adset_name, campaign_name, campaign_type)"
+      }
+    ],
+    "dimensionsSkipped": [],
+    "hypotheses": [
+      {
+        "rank": 1,
+        "statement": "adset_name: \"Broad · Drinkware\" accounts for ~71% of the increase in meta_ads.meta_spend_below_breakeven",
+        "dimension": "adset_name",
+        "contributorKey": "Broad · Drinkware",
+        "verification": {
+          "verdict": "supported",
+          "contributionPct": 71,
+          "detail": "filtered to adset_name=\"Broad · Drinkware\": 0 → 1173232 vs total 0 → 1650623"
+        }
+      }
+    ],
+    "outcome": "explained",
+    "priorsUsed": 1,
+    "budgets": {
+      "maxDimensionScans": 10,
+      "maxHypotheses": 5,
+      "maxVerificationTests": 5,
+      "maxSegmentDrillPairs": 3
+    },
+    "secondaries": [
+      {
+        "primaryMetric": "meta_ads.meta_spend",
+        "window": "2026-07-10 → 2026-08-08 vs 2026-06-10 → 2026-07-09",
+        "totalDelta": {
+          "current": 4259235,
+          "prior": 3258920,
+          "delta": 1000315,
+          "pctChange": 30.7
+        },
+        "dimensionsScanned": [
+          {
+            "dimension": "campaign_name",
+            "materiality": 0.83,
+            "topContributors": [
+              {
+                "key": "Prospecting · Gifting",
+                "current": 2843607,
+                "prior": 2010807,
+                "delta": 832800,
+                "shareOfDelta": 0.8325377506085583,
+                "expected": 1601896,
+                "vsOwnBaselinePct": 77.5
+              },
+              {
+                "key": "Advantage+ shopping · Catalogue",
+                "current": 894628,
+                "prior": 782669,
+                "delta": 111959,
+                "shareOfDelta": 0.1119237440206335,
+                "expected": 576093.5,
+                "vsOwnBaselinePct": 55.3
+              },
+              {
+                "key": "Retargeting",
+                "current": 521000,
+                "prior": 465444,
+                "delta": 55556,
+                "shareOfDelta": 0.0555385053708082,
+                "expected": 309775.5,
+                "vsOwnBaselinePct": 68.2
+              }
+            ]
+          },
+          {
+            "dimension": "campaign_type",
+            "materiality": 0.83,
+            "topContributors": [
+              {
+                "key": "prospecting",
+                "current": 2843607,
+                "prior": 2010807,
+                "delta": 832800,
+                "shareOfDelta": 0.8325377506085583
+              },
+              {
+                "key": "advantage_plus",
+                "current": 894628,
+                "prior": 782669,
+                "delta": 111959,
+                "shareOfDelta": 0.1119237440206335
+              },
+              {
+                "key": "retargeting",
+                "current": 521000,
+                "prior": 465444,
+                "delta": 55556,
+                "shareOfDelta": 0.0555385053708082
+              }
+            ]
+          },
+          {
+            "dimension": "adset_name",
+            "materiality": 0.39,
+            "topContributors": [
+              {
+                "key": "Broad · Drinkware",
+                "current": 1173232,
+                "prior": 781910,
+                "delta": 391322,
+                "shareOfDelta": 0.3911987723866982
+              },
+              {
+                "key": "Lookalike 3% · Purchasers",
+                "current": 783975,
+                "prior": 491846,
+                "delta": 292129,
+                "shareOfDelta": 0.2920370083423722
+              },
+              {
+                "key": "Interest · Journaling and stationery",
+                "current": 477391,
+                "prior": 339184,
+                "delta": 138207,
+                "shareOfDelta": 0.13816347850427116
+              }
+            ]
+          },
+          {
+            "dimension": "promoted_category",
+            "materiality": 0.39,
+            "topContributors": [
+              {
+                "key": "Drinkware",
+                "current": 1173232,
+                "prior": 781910,
+                "delta": 391322,
+                "shareOfDelta": 0.3911987723866982
+              },
+              {
+                "key": "Stationery & Diaries",
+                "current": 477391,
+                "prior": 339184,
+                "delta": 138207,
+                "shareOfDelta": 0.13816347850427116
+              },
+              {
+                "key": "Home Decor",
+                "current": 409009,
+                "prior": 397867,
+                "delta": 11142,
+                "shareOfDelta": 0.011138491375216806
+              }
+            ]
+          },
+          {
+            "dimension": "ad_name",
+            "materiality": 0.22,
+            "topContributors": [
+              {
+                "key": "Drinkware · Reel",
+                "current": 683398,
+                "prior": 461374,
+                "delta": 222024,
+                "shareOfDelta": 0.22195408446339404
+              },
+              {
+                "key": "Purchasers · Carousel",
+                "current": 473041,
+                "prior": 298542,
+                "delta": 174499,
+                "shareOfDelta": 0.17444405012421088
+              },
+              {
+                "key": "Drinkware · Carousel",
+                "current": 489834,
+                "prior": 320536,
+                "delta": 169298,
+                "shareOfDelta": 0.16924468792330416
+              }
+            ]
+          }
+        ],
+        "dimensionsSkipped": [],
+        "hypotheses": [
+          {
+            "rank": 1,
+            "statement": "campaign_name: \"Prospecting · Gifting\" accounts for ~83% of the increase in meta_ads.meta_spend — concentrated in campaign_type=\"prospecting\" (100% of that contributor's move)",
+            "dimension": "campaign_name",
+            "contributorKey": "Prospecting · Gifting",
+            "segment": [
+              {
+                "column": "campaign_name",
+                "value": "Prospecting · Gifting"
+              },
+              {
+                "column": "campaign_type",
+                "value": "prospecting"
+              }
+            ],
+            "verification": {
+              "verdict": "inconclusive",
+              "contributionPct": null,
+              "detail": "filtered re-measure unavailable"
+            }
+          },
+          {
+            "rank": 2,
+            "statement": "campaign_type: \"prospecting\" accounts for ~83% of the increase in meta_ads.meta_spend — concentrated in campaign_name=\"Prospecting · Gifting\" (100% of that contributor's move)",
+            "dimension": "campaign_type",
+            "contributorKey": "prospecting",
+            "segment": [
+              {
+                "column": "campaign_name",
+                "value": "Prospecting · Gifting"
+              },
+              {
+                "column": "campaign_type",
+                "value": "prospecting"
+              }
+            ],
+            "verification": {
+              "verdict": "inconclusive",
+              "contributionPct": null,
+              "detail": "filtered re-measure unavailable"
+            }
+          },
+          {
+            "rank": 3,
+            "statement": "adset_name: \"Broad · Drinkware\" accounts for ~39% of the increase in meta_ads.meta_spend — concentrated in campaign_name=\"Prospecting · Gifting\" (100% of that contributor's move)",
+            "dimension": "adset_name",
+            "contributorKey": "Broad · Drinkware",
+            "segment": [
+              {
+                "column": "campaign_name",
+                "value": "Prospecting · Gifting"
+              },
+              {
+                "column": "adset_name",
+                "value": "Broad · Drinkware"
+              }
+            ],
+            "verification": {
+              "verdict": "inconclusive",
+              "contributionPct": null,
+              "detail": "filtered re-measure unavailable"
+            }
+          },
+          {
+            "rank": 4,
+            "statement": "promoted_category: \"Drinkware\" accounts for ~39% of the increase in meta_ads.meta_spend — concentrated in campaign_name=\"Prospecting · Gifting\" (100% of that contributor's move)",
+            "dimension": "promoted_category",
+            "contributorKey": "Drinkware",
+            "segment": [
+              {
+                "column": "campaign_name",
+                "value": "Prospecting · Gifting"
+              },
+              {
+                "column": "promoted_category",
+                "value": "Drinkware"
+              }
+            ],
+            "verification": {
+              "verdict": "inconclusive",
+              "contributionPct": null,
+              "detail": "filtered re-measure unavailable"
+            }
+          },
+          {
+            "rank": 5,
+            "statement": "ad_name: \"Drinkware · Reel\" accounts for ~22% of the increase in meta_ads.meta_spend",
+            "dimension": "ad_name",
+            "contributorKey": "Drinkware · Reel",
+            "verification": {
+              "verdict": "inconclusive",
+              "contributionPct": 22,
+              "detail": "filtered to ad_name=\"Drinkware · Reel\": 461374 → 683398 vs total 3258920 → 4259235"
+            }
+          }
+        ],
+        "outcome": "inconclusive",
+        "priorsUsed": 1,
+        "budgets": {
+          "maxDimensionScans": 10,
+          "maxHypotheses": 5,
+          "maxVerificationTests": 5,
+          "maxSegmentDrillPairs": 3
+        },
+        "anomalyCheck": {
+          "observed": 4259235,
+          "expected": 2474057.5,
+          "deviationPct": 72.2,
+          "typicalDeviationPct": 25.3,
+          "isAnomalous": true,
+          "expectedIncludingFestivals": 2518142.5,
+          "festivalBaselineShiftPct": 1.8
+        },
+        "segmentScans": [
+          {
+            "dimensions": [
+              "campaign_name",
+              "campaign_type"
+            ],
+            "topCells": [
+              {
+                "keys": {
+                  "campaign_name": "Prospecting · Gifting",
+                  "campaign_type": "prospecting"
+                },
+                "current": 2843607,
+                "prior": 2010807,
+                "delta": 832800,
+                "shareOfDelta": 0.83
+              },
+              {
+                "keys": {
+                  "campaign_name": "Advantage+ shopping · Catalogue",
+                  "campaign_type": "advantage_plus"
+                },
+                "current": 894628,
+                "prior": 782669,
+                "delta": 111959,
+                "shareOfDelta": 0.11
+              },
+              {
+                "keys": {
+                  "campaign_name": "Retargeting",
+                  "campaign_type": "retargeting"
+                },
+                "current": 521000,
+                "prior": 465444,
+                "delta": 55556,
+                "shareOfDelta": 0.06
+              }
+            ]
+          },
+          {
+            "dimensions": [
+              "campaign_name",
+              "adset_name"
+            ],
+            "topCells": [
+              {
+                "keys": {
+                  "campaign_name": "Prospecting · Gifting",
+                  "adset_name": "Broad · Drinkware"
+                },
+                "current": 1173232,
+                "prior": 781910,
+                "delta": 391322,
+                "shareOfDelta": 0.39
+              },
+              {
+                "keys": {
+                  "campaign_name": "Prospecting · Gifting",
+                  "adset_name": "Lookalike 3% · Purchasers"
+                },
+                "current": 783975,
+                "prior": 491846,
+                "delta": 292129,
+                "shareOfDelta": 0.29
+              },
+              {
+                "keys": {
+                  "campaign_name": "Prospecting · Gifting",
+                  "adset_name": "Interest · Journaling and stationery"
+                },
+                "current": 477391,
+                "prior": 339184,
+                "delta": 138207,
+                "shareOfDelta": 0.14
+              },
+              {
+                "keys": {
+                  "campaign_name": "Advantage+ shopping · Catalogue",
+                  "adset_name": "Advantage+ · Catalogue"
+                },
+                "current": 894628,
+                "prior": 782669,
+                "delta": 111959,
+                "shareOfDelta": 0.11
+              },
+              {
+                "keys": {
+                  "campaign_name": "Retargeting",
+                  "adset_name": "Retarget 30d · Added to cart"
+                },
+                "current": 223809,
+                "prior": 189474,
+                "delta": 34335,
+                "shareOfDelta": 0.03
+              }
+            ]
+          },
+          {
+            "dimensions": [
+              "campaign_name",
+              "promoted_category"
+            ],
+            "topCells": [
+              {
+                "keys": {
+                  "campaign_name": "Prospecting · Gifting",
+                  "promoted_category": "Drinkware"
+                },
+                "current": 1173232,
+                "prior": 781910,
+                "delta": 391322,
+                "shareOfDelta": 0.39
+              },
+              {
+                "keys": {
+                  "campaign_name": "Prospecting · Gifting",
+                  "promoted_category": "Stationery & Diaries"
+                },
+                "current": 477391,
+                "prior": 339184,
+                "delta": 138207,
+                "shareOfDelta": 0.14
+              },
+              {
+                "keys": {
+                  "campaign_name": "Prospecting · Gifting",
+                  "promoted_category": "Home Decor"
+                },
+                "current": 409009,
+                "prior": 397867,
+                "delta": 11142,
+                "shareOfDelta": 0.01
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "primaryMetric": "meta_ads.roas",
+        "window": "2026-07-10 → 2026-08-08 vs 2026-06-10 → 2026-07-09",
+        "totalDelta": {
+          "current": 2.167217352411877,
+          "prior": 2.5474516097357407,
+          "delta": -0.38023425732386373,
+          "pctChange": -14.9
+        },
+        "dimensionsScanned": [],
+        "dimensionsSkipped": [],
+        "hypotheses": [],
+        "outcome": "not-an-anomaly",
+        "priorsUsed": 0,
+        "budgets": {
+          "maxDimensionScans": 10,
+          "maxHypotheses": 5,
+          "maxVerificationTests": 5,
+          "maxSegmentDrillPairs": 3
+        },
+        "anomalyCheck": {
+          "observed": 2.17,
+          "expected": 2.36,
+          "deviationPct": -8.1,
+          "typicalDeviationPct": 2836.4,
+          "isAnomalous": false,
+          "expectedIncludingFestivals": 2.33,
+          "festivalBaselineShiftPct": -1
+        }
+      }
+    ],
+    "relatedNote": "meta_ads.meta_spend_below_breakeven and meta_ads.meta_spend come from the same fact table; over the same window meta_ads.meta_spend_below_breakeven moved essentially flat (?%) and meta_ads.meta_spend moved up (30.7%) — co-movement is measured, causation is NOT established by this alone · meta_ads.meta_spend_below_breakeven and meta_ads.roas come from the same fact table; over the same window meta_ads.meta_spend_below_breakeven moved essentially flat (?%) and meta_ads.roas moved down (-14.9%) — co-movement is measured, causation is NOT established by this alone"
+  },
+  "trace": [
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "meta_ads.roas by adset_name (last 30d)",
+      "ms": 115,
+      "ok": true,
+      "evidence": "d0",
+      "engine": "graph"
+    },
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "meta_ads.meta_spend by adset_name (last 30d)",
+      "ms": 115,
+      "ok": true,
+      "evidence": "d1",
+      "engine": "graph"
+    },
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "meta_ads.meta_spend_below_breakeven (last 30d)",
+      "ms": 115,
+      "ok": true,
+      "evidence": "d2",
+      "engine": "graph"
+    },
+    {
+      "step": 0,
+      "tool": "run_investigation",
+      "args": "meta_ads.meta_spend_below_breakeven",
+      "ms": 18793,
+      "ok": true,
+      "note": "outcome: explained",
+      "engine": "graph"
+    }
+  ],
+  "standingContext": {
+    "dataSnapshot": "DATA AS OF: 2026-08-08 (the most recent complete trading day; \"yesterday\" means this date).\n\nNETWORK — MOST RECENT DAY (v4 — the same numbers the Sales board shows; includes online)\n- Total sales: ₹91.1L (+18.2% vs the weekday-matched baseline)\n- Total bills: 6,144 | Avg bill: ₹1.5K\n- Top store: Koramangala | Bottom store: Yelahanka\n- Physical stores above their weekday-matched baseline: 11 | below: 0 | reporting: 11 of 11\n\nNETWORK DAILY SALES (most recent last)\n- 2026-07-26: ₹1.07Cr\n- 2026-07-27: ₹81.2L\n- 2026-07-28: ₹85.9L\n- 2026-07-29: ₹94.2L\n- 2026-07-30: ₹1.18Cr\n- 2026-07-31: ₹1.53Cr\n- 2026-08-01: ₹2.21Cr\n- 2026-08-02: ₹2.76Cr\n- 2026-08-03: ₹19.9L\n- 2026-08-04: ₹33.3L\n- 2026-08-05: ₹34.3L\n- 2026-08-06: ₹35.8L\n- 2026-08-07: ₹44.7L\n- 2026-08-08: ₹91.1L\nSTORE COMPARISON (category: Candles & Fragrance)\n- Jayanagar: ₹2.2K/sqft | sell-through 98.7% | avg bill ₹1.4K | attach null%\n- Koramangala: ₹4.0K/sqft | sell-through 99.5% | avg bill ₹1.4K | attach null%\n- Indiranagar: ₹3.6K/sqft | sell-through 98.8% | avg bill ₹1.5K | attach null%\n- HSR Layout: ₹2.2K/sqft | sell-through 97.1% | avg bill ₹1.4K | attach null%\n- Whitefield: ₹1.7K/sqft | sell-through 97.9% | avg bill ₹1.4K | attach null%\n- Malleshwaram: ₹2.4K/sqft | sell-through 97.7% | avg bill ₹1.4K | attach null%\n- JP Nagar: ₹2.6K/sqft | sell-through 97.8% | avg bill ₹1.5K | attach null%\n- Sadashivanagar: ₹2.4K/sqft | sell-through 98.2% | avg bill ₹1.5K | attach null%\n- Banashankari: ₹2.4K/sqft | sell-through 97.7% | avg bill ₹1.4K | attach null%\n- Yelahanka: ₹1.5K/sqft | sell-through 94.9% | avg bill ₹1.4K | attach null%\n- Electronic City: ₹2.0K/sqft | sell-through 96.7% | avg bill ₹1.5K | attach null%\n- Read: Koramangala leads Candles & Fragrance at ₹4042.8/sqft — 2.7× Yelahanka's ₹1501.9/sqft.\n\nINVENTORY (v4 — the same numbers the Inventory board shows; latest snapshot)\n- Frozen capital (stock past its ageing floor): ₹1.02Cr\n- Capital in stock: ₹20.52Cr\n- Freeable by stock transfer (no new spend): ₹6.8L\n- Selling SKUs out of stock: 2\n- Most frozen capital by store: Yelahanka ₹22.0L | HSR Layout ₹14.8L | Banashankari ₹12.8L | JP Nagar ₹12.6L | Sadashivanagar ₹8.9L\n\nPRODUCT DROPS\n- Rakhi Gifting Range 2026 (active): day 6, 26 SKUs\n- Monsoon Gifting Range (closed): day 49, 32 SKUs\n- Ugadi Festive Edit 2026 (closed): day 166, 33 SKUs\n- Sankranti & New Year 2026 (closed): day 228, 33 SKUs\n- Winter Warmth 2025 (closed): day 254, 35 SKUs\n- Diwali Luxe 2025 (closed): day 322, 40 SKUs\n- Ganesh Utsav Collection (closed): day 368, 37 SKUs\n- Rakhi Gifting Range 2025 (closed): day 390, 37 SKUs\n- Summer Refresh 2025 (closed): day 464, 37 SKUs\n- Ugadi Festive Edit 2025 (closed): day 520, 33 SKUs",
+    "storeList": "  (Each store's figure below is its FLAT planning baseline — an all-days planning number. For any above/below-baseline performance claim, use the weekday-matched v4_trading_day.baseline metric instead, and label which baseline any shown figure is. store_id is the EXACT value to use in any store_id filter — never guess one from the store name (a fresh question about \"Malleshwaram\" with no store_id in prior context has no other way to know it's \"s6\", not \"malleshwaram\").)\n  Jayanagar (store_id: s1; South, 1200 sqft, 6 staff) — flat planning baseline ₹145K/day\n  Koramangala (store_id: s2; South, 1400 sqft, 7 staff) — flat planning baseline ₹178K/day\n  Indiranagar (store_id: s3; East, 1100 sqft, 6 staff) — flat planning baseline ₹162K/day\n  HSR Layout (store_id: s4; South, 900 sqft, 5 staff) — flat planning baseline ₹112K/day\n  Whitefield (store_id: s5; East, 1750 sqft, 8 staff) — flat planning baseline ₹134K/day\n  Malleshwaram (store_id: s6; North, 1050 sqft, 5 staff) — flat planning baseline ₹98K/day\n  JP Nagar (store_id: s7; South, 980 sqft, 5 staff) — flat planning baseline ₹105K/day\n  Sadashivanagar (store_id: s8; North, 1150 sqft, 6 staff) — flat planning baseline ₹125K/day\n  Banashankari (store_id: s9; South, 870 sqft, 4 staff) — flat planning baseline ₹88K/day\n  Yelahanka (store_id: s10; North, 820 sqft, 4 staff) — flat planning baseline ₹79K/day\n  Electronic City (store_id: s11; South, 1000 sqft, 5 staff) — flat planning baseline ₹96K/day"
+  },
+  "timing": {
+    "engine": "graph",
+    "totalMs": 66516,
+    "stages": {
+      "loadContext": 498,
+      "planQuestion": 19558,
+      "executeMetrics": 351,
+      "rca": 18797,
+      "answer": 24644,
+      "validate": 3,
+      "designReview": 2664,
+      "finalize": 1
+    }
+  }
+}

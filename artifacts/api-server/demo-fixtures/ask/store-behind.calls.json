@@ -1,0 +1,167 @@
+[
+  {
+    "call": "{\"dimension\":[\"store_id\"],\"filters\":[{\"column\":\"month\",\"op\":\"eq\",\"value\":\"2026-08\"}],\"metric\":\"vs_target\",\"table\":\"targets\"}",
+    "label": "targets.vs_target by store_id where month eq \"2026-08\"",
+    "status": "ok",
+    "rows": [
+      {
+        "store_id": "s1",
+        "value": 29.63295749351427
+      },
+      {
+        "store_id": "s10",
+        "value": 28.201966264098218
+      },
+      {
+        "store_id": "s11",
+        "value": 28.02534572532333
+      },
+      {
+        "store_id": "s2",
+        "value": 27.872242317000186
+      },
+      {
+        "store_id": "s3",
+        "value": 29.33173901825453
+      },
+      {
+        "store_id": "s4",
+        "value": 28.64660810464222
+      },
+      {
+        "store_id": "s5",
+        "value": 29.038467691760733
+      },
+      {
+        "store_id": "s6",
+        "value": 29.92155121020627
+      },
+      {
+        "store_id": "s7",
+        "value": 29.202280195160807
+      },
+      {
+        "store_id": "s8",
+        "value": 28.40864563673946
+      },
+      {
+        "store_id": "s9",
+        "value": 27.109556362600586
+      },
+      {
+        "store_id": "web",
+        "value": 29.473026102822164
+      }
+    ]
+  },
+  {
+    "call": "{\"dimension\":[\"store_id\"],\"filters\":[{\"column\":\"month\",\"op\":\"eq\",\"value\":\"2026-08\"}],\"metric\":\"target\",\"table\":\"targets\"}",
+    "label": "targets.target by store_id where month eq \"2026-08\"",
+    "status": "ok",
+    "rows": [
+      {
+        "store_id": "s1",
+        "value": 20044000
+      },
+      {
+        "store_id": "s10",
+        "value": 10019000
+      },
+      {
+        "store_id": "s11",
+        "value": 17861000
+      },
+      {
+        "store_id": "s2",
+        "value": 38429000
+      },
+      {
+        "store_id": "s3",
+        "value": 31006000
+      },
+      {
+        "store_id": "s4",
+        "value": 15596000
+      },
+      {
+        "store_id": "s5",
+        "value": 22502000
+      },
+      {
+        "store_id": "s6",
+        "value": 16774000
+      },
+      {
+        "store_id": "s7",
+        "value": 20086000
+      },
+      {
+        "store_id": "s8",
+        "value": 22254000
+      },
+      {
+        "store_id": "s9",
+        "value": 14043000
+      },
+      {
+        "store_id": "web",
+        "value": 33981000
+      }
+    ]
+  },
+  {
+    "call": "{\"dateRange\":{\"mtd\":true},\"dimension\":[\"store_id\"],\"metric\":\"net_sales\",\"table\":\"v4_trading_day\"}",
+    "label": "v4_trading_day.net_sales by store_id (MTD)",
+    "status": "ok",
+    "rows": [
+      {
+        "store_id": "s1",
+        "value": 5939630
+      },
+      {
+        "store_id": "s10",
+        "value": 2825555
+      },
+      {
+        "store_id": "s11",
+        "value": 5005607
+      },
+      {
+        "store_id": "s2",
+        "value": 10711024
+      },
+      {
+        "store_id": "s3",
+        "value": 9094599
+      },
+      {
+        "store_id": "s4",
+        "value": 4467725
+      },
+      {
+        "store_id": "s5",
+        "value": 6534236
+      },
+      {
+        "store_id": "s6",
+        "value": 5019041
+      },
+      {
+        "store_id": "s7",
+        "value": 5865570
+      },
+      {
+        "store_id": "s8",
+        "value": 6322060
+      },
+      {
+        "store_id": "s9",
+        "value": 3806995
+      },
+      {
+        "store_id": "web",
+        "value": 10015229
+      }
+    ]
+  }
+]

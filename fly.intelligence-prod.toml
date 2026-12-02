@@ -1,0 +1,177 @@
+# Deploy: fly deploy -c fly.intelligence-prod.toml
+app = "munim-intelligence"
+primary_region = "iad"  # Virginia — closest Fly region to the self-owned Neon DB in us-east-2 (Ohio)
+
+[build]
+  dockerfile = "artifacts/api-server/Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "8080"
+  # PilotStore Ask fixes 3 and 5 (close-context.ts): on in dev only until measured there.
+  ASK_EVIDENCE_CLOSE = "off"
+  ASK_CONTEXT_HYGIENE = "off"
+  # The data service over Fly's PRIVATE network (28-Sep-2026; dev went first,
+  # see fly.intelligence-dev.toml for the measurements and for why the 1-Sep
+  # attempt on munim-data.internal failed). munim-data.flycast is a private
+  # address served by Fly's proxy: it spreads requests over both machines,
+  # and nothing outside the organisation can reach it. Plain http — the
+  # traffic never leaves Fly's network and a .flycast name has no certificate.
+  # munim-data has NO public address; AGENTS.md says how a laptop reaches it.
+  DATA_SERVICE_URL = "http://munim-data.flycast"
+  # Ask harness flags. These are the flags every eval run must mirror (the
+  # munim-ask-eval skill reads this block) — on 14-Sep-2026 we found prod had
+  # run seven weeks without the design-review node while every eval had it
+  # on, because the flag lived only in the eval driver. The code default is
+  # now "on"; this line makes the deployed state explicit. "off" = ablation.
+  ASK_DESIGN_REVIEW = "on"
+  # PROMOTED FROM DEV (Abhishek, 16-Sep-2026): prod now runs the same Ask
+  # harness as dev. Every flag below was on in fly.intelligence-dev.toml since
+  # 15/16-Sep and measured there (the 15-Sep three-way test, the gate v2 strict
+  # run, the 16-Sep live profile_table check). Evals mirror this block, so from
+  # here on an eval measures what prod actually runs. ONLY the Ask flags are
+  # copied: dev's MATERIALIZATION_SCHEDULER / MATERIALIZATION_STARTUP_WARM "off"
+  # are a cost setting for an app that auto-suspends — prod must keep refreshing
+  # boards, so it keeps the defaults.
+  #
+  # 2-Oct-2026: prod is a demo with no daily users. This machine never stops,
+  # and its timers (worker poll every 2s, refresh tick and lease recovery every
+  # 60s, session prune every 15 min) kept the shared Neon awake 24/7 — about
+  # $20 a month for nobody. "off" stops all four; jobs still run when a board is
+  # opened (the worker drains on enqueue) and pulses still fire on schedule.
+  # Boards no longer refresh in the background. Set to "on" to restore.
+  DB_BACKGROUND_TIMERS = "off"
+  ASK_ROUTER = "on"
+  ASK_WORKFLOW_PROPOSALS = "on"
+  ASK_AGENT_ON_GAPS = "on"
+  ASK_AGENT_ON_PUSHBACK = "on"
+  ASK_AGENT_VERIFY = "on"
+  # Retry resumes a failed run from its LangGraph checkpoint. Checkpoints live in
+  # the SHARED Neon (schema ask_graph) — dev has written there since 15-Sep, so
+  # the tables already exist; prod adds write volume. Released on success,
+  # swept after 14 days. If pool pressure shows, this is the first line to remove.
+  ASK_CHECKPOINTER = "postgres"
+  ASK_AGENT_MAX_TURNS = "12"
+  ASK_AGENT_MAX_TOOL_CALLS = "18"
+  ASK_WORKFLOW_PROFILE_TABLE = "on"
+  ASK_GATE_V2 = "on"
+  ASK_GATE_RCA_POLICY = "strict"
+  # LLM-steered RCA drill-down (Abhishek, 16-Sep-2026 evening), dev AND prod.
+  # Measured in the 15-Sep three-way test: steer on 5.0 vs off 4.33 (3 chains,
+  # 6 turns), 4.86 vs 5.16 cents, p50 +15 s. Bounded inside rca-graph.ts, not by
+  # the agent budget: at most 3 steering calls and 12 probe executor calls, no
+  # repeated probe, and the model only picks from a code-built allowlist.
+  # ASK_RCA_STEER_ACTIONS stays OFF — it would add LLM calls to the unattended
+  # Actions background pass.
+  ASK_RCA_STEER = "on"
+  # Value discovery for the WORKFLOW (Abhishek, 16-Sep-2026 night), dev AND prod.
+  # When a plan filters on a value the column does not hold, a fuzzy search over
+  # the real data (data service /data/v3/values/search) resolves it: one match
+  # at >= 0.90 is substituted in code with no LLM call, several ask the user
+  # which one, and a failed or empty lookup leaves the plan exactly as before.
+  # Max 3 lookups per plan, 1.5 s each. The agent's distinct_values uses the same
+  # search. Covers high-cardinality columns (SKU names, customers, campaigns)
+  # that no prompt carries.
+  ASK_VALUE_DISCOVERY = "on"
+  # SWITCHED ON 28-Sep-2026 (Abhishek: "switch these on, do whatever testing is
+  # needed"), dev AND prod. Built 27-Sep behind flags that nothing turned on;
+  # measured in eval/ask-munim/runs/2026-09-28-switch-on (README there), each
+  # flag as the ONLY difference between two arms, 101 answers.
+  # Attached CSV/XLSX as a session table (T11): ON, dev and prod. The file's
+  # list filters in the executor, never through the model: 9 of 9 right with
+  # it on; off failed the 60-SKU list and the sheet total.
+  # History, so nobody repeats it: on for one release on 28-Sep-2026 and off
+  # again the same hour, because a session table lives in the MEMORY of the
+  # data-service machine that registered it and munim-data runs two. The fix:
+  # the parsed sheet is kept in the bucket and every request carries a signed
+  # link to it; a machine without the table loads it. Checked ON PROD with the
+  # switch still off, the same day, on both munim-data machines: each refused
+  # the table without the link and answered with it; then the Ask code itself,
+  # from inside this app, 12 of 12 through the load balancer with both
+  # machines made to forget the table first (docs/features/ask.md).
+  ASK_UPLOAD_TABLES = "on"
+  # Dependent plan steps (T7): "the days of cover of the 5 SKUs that grew
+  # most". 5 of 5 two-step questions right with it on (after the two fixes the
+  # run forced: the named-day rule and the rollup-row guard); off got 2 of 5.
+  ASK_PLAN_DEPENDENT_STEPS = "on"
+  # Standing-context marker: PARTIAL. It marks a snapshot fact about half the
+  # time it should (1 of 2; the first wording managed 0 of 3) and never
+  # over-marks. On because it costs nothing and is right when it fires — it is
+  # not a guarantee, and the validator does not check it.
+  ASK_STANDING_CONTEXT_MARKER = "on"
+  # Default same-units comparison for period answers + metric gotchas in the prompts (default-comparison.ts;
+  # eval/ask-munim/runs/2026-10-09-default-comparison{,-regression}/README.md)
+  ASK_DEFAULT_COMPARISON = "on"
+  ASK_METRIC_GOTCHAS = "on"
+  # Actions root clustering (T4), dev AND prod (28-Sep-2026). A group forms
+  # only under the row the investigation is about (the store's own row), and
+  # a SKU joins only when that investigation names it. On the live rows of
+  # 28-Sep no group forms, so nothing changes on screen until one does.
+  ACTIONS_CLUSTER = "on"
+  # Board index and board reads for Ask (ASK_BOARD_INDEX), and the summaries per
+  # board and across boards that replace the Actions list (ACTIONS_BOARD_SUMMARY),
+  # dev AND prod (founder, 20-Nov-2026). Eval: general-board-5 3.5/5 -> 4.5/5,
+  # control held (eval/ask-munim/runs/2026-11-19-board-index/README.md). The
+  # summaries add one flex call per board and one overall per actions pass.
+  ASK_BOARD_INDEX = "on"
+  ACTIONS_BOARD_SUMMARY = "on"
+  # Answer layout and business scorecard (founder, 20-Nov-2026): every answer
+  # leads with the verdict and one action, then "• " insight lines
+  # (ASK_ANSWER_LAYOUT); a question about the business as a whole gets the
+  # code-built scorecard: latest day vs a week earlier, month to date vs the
+  # same days last month, target pace (ASK_SCORECARD). Eval: answer-format-8
+  # 4.0 -> 6.5 of 8, format 1.9 -> 3.0 of 5
+  # (eval/ask-munim/runs/2026-11-20-answer-format/README.md).
+  ASK_ANSWER_LAYOUT = "on"
+  ASK_SCORECARD = "on"
+  # PRIVATE_OBJECT_DIR, S3_ENDPOINT, S3_REGION also belong here once the
+  # Tigris bucket is provisioned. ALLOWED_ORIGINS is likely unnecessary now
+  # that the frontend is served from this same app (same-origin) — only add
+  # it if something else needs cross-origin API access.
+  # MULTI-BRAND (release/brand-p5, docs/features/multi-brand.md): the demo plus
+  # each /brand-data/<brand_id>/ folder. A request's brand is the signed-in
+  # user's (users.brand_id, else users.default_brand_id, else the DEMO), so a
+  # visitor with no brand sees exactly today's demo; no MUNIM_DEFAULT_BRAND.
+  # Fly secrets (never here): MUNIM_INTERNAL_TOKEN (same value as munim-data),
+  # MUNIM_SSO_SECRET, MUNIM_BRAND_REFRESH_TOKEN, ADMIN_API_TOKEN.
+  MUNIM_BRANDS_ROOT = "/brand-data"
+
+# The brand folders; one volume for this app's one machine. It must exist
+# before the first deploy with this block.
+[mounts]
+  source = "brand_data"
+  destination = "/brand-data"
+
+# 2-Oct-2026 (Abhishek: "make prod suspend too"): prod is a demo with 0
+# enabled pulses, and always-on cost ~$11/month on Fly for nobody. "suspend"
+# keeps the process in memory: the next request resumes it in about a second,
+# with no boot and no startup-schema race. While asleep the WhatsApp link is
+# down and digest crons do not fire; WhatsApp reconnects on resume. For a live
+# client that needs scheduled sends, set back to "off" / 1.
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 0
+  # Explicit per-machine limits (5-Sep-2026 concurrency readout). Fly's
+  # default is 20 soft / 25 hard CONNECTIONS, which five open browser tabs
+  # (each holding several keep-alive sockets plus polling) exhaust — the
+  # proxy then queues everyone behind the slowest request. Counting
+  # requests, with room for a Node event loop that mostly waits on the
+  # database and the data service, keeps small teams out of the queue.
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 60
+    hard_limit = 120
+
+[[vm]]
+  cpu_kind = "shared"
+  # Same fix as fly.intelligence-dev.toml — a WhatsApp reconnect/app-state
+  # resync blocked the event loop badly enough on 1 core that plain page
+  # loads took 15-40s (1-Sep, dev). Prod is always-on so it'll hit the same
+  # reconnect bursts; fixing preemptively rather than waiting to reproduce it.
+  cpus = 2
+  # Same margin fix as fly.intelligence-dev.toml — see that file's comment.
+  # 7-Sep-2026: sat at 792/962MB while CPU-pinned during the sign-in outage.
+  memory_mb = 2048

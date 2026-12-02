@@ -1,0 +1,509 @@
+{
+  "answer": "Across 1,057 total returns logged on web orders in the last 30 days, Cross hearts - Greeting card had the most refunds at 50 units (₹8,463), followed by EDP Perfume - Our Beloved Summer at 47 units (₹16,535) and Pen Set Bow Bunny at 29 units (₹6,250). The table below lists all top 10 returned SKUs. EDP Perfume - Our Beloved Summer drives the highest capital leakage at ₹16.5K in refunds—check packaging and scent leakage feedback before the next dispatch run.",
+  "confidence": "high",
+  "sourceFunction": "fact_returns(count_line_items, sum_refund_value_inr by sku_id)",
+  "grain": "sku",
+  "supportingData": "Total returns across all web products in the last 30 days reached 1,057 units.",
+  "followUps": [
+    "What are the top return reasons for EDP Perfume?",
+    "Which categories have the highest return exposure?"
+  ],
+  "intent": "question",
+  "matchedRegistryId": null,
+  "matchedReportType": null,
+  "matchedReportName": null,
+  "multiEntity": true,
+  "entityDimension": "sku_id",
+  "entityCount": 10,
+  "subQuestions": [],
+  "answerType": "table",
+  "chartType": null,
+  "tableData": [
+    {
+      "Product": "Cross hearts - Greeting card",
+      "Returns": 50,
+      "Refund Value": "₹8,463"
+    },
+    {
+      "Product": "EDP Perfume - Our Beloved Summer",
+      "Returns": 47,
+      "Refund Value": "₹16,535"
+    },
+    {
+      "Product": "Pen Set Bow Bunny",
+      "Returns": 29,
+      "Refund Value": "₹6,250"
+    },
+    {
+      "Product": "Pen set Pastel",
+      "Returns": 26,
+      "Refund Value": "₹12,215"
+    },
+    {
+      "Product": "Bearista Cup (Bear cup)",
+      "Returns": 25,
+      "Refund Value": "₹11,908"
+    },
+    {
+      "Product": "EDP Perfume - Snow Drop",
+      "Returns": 24,
+      "Refund Value": "₹8,230"
+    },
+    {
+      "Product": "3D Puffer Jacket - Pen Holder",
+      "Returns": 23,
+      "Refund Value": "₹2,744"
+    },
+    {
+      "Product": "Greeting Card - Chandler & Joey",
+      "Returns": 21,
+      "Refund Value": "₹3,780"
+    },
+    {
+      "Product": "Astro Supercute Bags",
+      "Returns": 20,
+      "Refund Value": "₹13,089"
+    },
+    {
+      "Product": "Art Box - Penguin",
+      "Returns": 19,
+      "Refund Value": "₹3,262"
+    }
+  ],
+  "chartData": null,
+  "blocks": [
+    {
+      "kind": "stats",
+      "stats": [
+        {
+          "label": "Total Web Returns (30d)",
+          "value": "1,057"
+        },
+        {
+          "label": "Top Returned SKU",
+          "value": "50 units",
+          "change": "Cross hearts - Greeting card",
+          "changeTone": "mut"
+        },
+        {
+          "label": "Highest Refund Value",
+          "value": "₹16.5K",
+          "change": "EDP Perfume - Summer",
+          "changeTone": "warn"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "title": "Top 10 Products by Refund Count (Last 30 Days)",
+      "rows": [
+        {
+          "Product": "Cross hearts - Greeting card",
+          "Returns": 50,
+          "Refund Value": "₹8,463"
+        },
+        {
+          "Product": "EDP Perfume - Our Beloved Summer",
+          "Returns": 47,
+          "Refund Value": "₹16,535"
+        },
+        {
+          "Product": "Pen Set Bow Bunny",
+          "Returns": 29,
+          "Refund Value": "₹6,250"
+        },
+        {
+          "Product": "Pen set Pastel",
+          "Returns": 26,
+          "Refund Value": "₹12,215"
+        },
+        {
+          "Product": "Bearista Cup (Bear cup)",
+          "Returns": 25,
+          "Refund Value": "₹11,908"
+        },
+        {
+          "Product": "EDP Perfume - Snow Drop",
+          "Returns": 24,
+          "Refund Value": "₹8,230"
+        },
+        {
+          "Product": "3D Puffer Jacket - Pen Holder",
+          "Returns": 23,
+          "Refund Value": "₹2,744"
+        },
+        {
+          "Product": "Greeting Card - Chandler & Joey",
+          "Returns": 21,
+          "Refund Value": "₹3,780"
+        },
+        {
+          "Product": "Astro Supercute Bags",
+          "Returns": 20,
+          "Refund Value": "₹13,089"
+        },
+        {
+          "Product": "Art Box - Penguin",
+          "Returns": 19,
+          "Refund Value": "₹3,262"
+        }
+      ]
+    }
+  ],
+  "contract": {
+    "items": [
+      "Top 10 products by return count",
+      "Return count for each of these products",
+      "Return value for each of these products",
+      "Total return count across all products",
+      "Time window: last 30 days"
+    ],
+    "coverage": [
+      {
+        "item": "Top 10 products by return count",
+        "status": "covered",
+        "evidence": "[d0]"
+      },
+      {
+        "item": "Return count for each of these products",
+        "status": "covered",
+        "evidence": "[d0]"
+      },
+      {
+        "item": "Return value for each of these products",
+        "status": "covered",
+        "evidence": "[d1]"
+      },
+      {
+        "item": "Total return count across all products",
+        "status": "covered",
+        "evidence": "[d2] (1,057)"
+      },
+      {
+        "item": "Time window: last 30 days",
+        "status": "covered",
+        "evidence": "last 30d filter"
+      }
+    ],
+    "source": "answer"
+  },
+  "working": {
+    "metricName": "COUNT(line_item_id) of the top 10 sku_id by COUNT(line_item_id), SUM(return_value_inr) of the top 10 sku_id by COUNT(line_item_id), Returns (count)",
+    "dateRange": "Last 30 days",
+    "filters": "grouped by sku_id, sku_name · no filter — every row was returned",
+    "joinPath": "fact_returns → dim_sku on sku_id (for sku_name)"
+  },
+  "spec": {
+    "name": "Top Refunded SKUs Report",
+    "shortDescription": "Top SKUs by return volume and refund value over trailing 30 days",
+    "grain": "sku",
+    "scheduleDescription": "Weekly on Monday at 8:00 am",
+    "triggerRule": "scheduled",
+    "fireCondition": "true",
+    "cadence": "weekly",
+    "vizType": "table",
+    "metrics": [
+      {
+        "table": "fact_returns",
+        "metricName": "return_count",
+        "displayLabel": "Returns"
+      },
+      {
+        "table": "fact_returns",
+        "metricName": "return_value_inr",
+        "displayLabel": "Refund Value"
+      }
+    ]
+  },
+  "review": {
+    "planAttempts": 1,
+    "passes": 1,
+    "validatorFindings": [],
+    "residualFindings": [],
+    "designFindings": []
+  },
+  "lastMetricCalls": [
+    {
+      "table": "fact_returns",
+      "rawSpec": {
+        "table": "fact_returns",
+        "aggregation": "COUNT",
+        "column": "line_item_id",
+        "preAggregate": {
+          "groupBy": [
+            "sku_id"
+          ],
+          "topK": {
+            "column": "line_item_id",
+            "aggregation": "COUNT",
+            "direction": "desc",
+            "k": 10
+          }
+        }
+      },
+      "dimension": [
+        "sku_id",
+        "sku_name"
+      ],
+      "dateRange": {
+        "lastNDays": 30
+      }
+    },
+    {
+      "table": "fact_returns",
+      "rawSpec": {
+        "table": "fact_returns",
+        "aggregation": "SUM",
+        "column": "return_value_inr",
+        "preAggregate": {
+          "groupBy": [
+            "sku_id"
+          ],
+          "topK": {
+            "column": "line_item_id",
+            "aggregation": "COUNT",
+            "direction": "desc",
+            "k": 10
+          }
+        }
+      },
+      "dimension": [
+        "sku_id",
+        "sku_name"
+      ],
+      "dateRange": {
+        "lastNDays": 30
+      }
+    },
+    {
+      "table": "fact_returns",
+      "metric": "return_count",
+      "dateRange": {
+        "lastNDays": 30
+      }
+    }
+  ],
+  "workingDetail": [
+    {
+      "metric": "COUNT(line_item_id) of the top 10 sku_id by COUNT(line_item_id)",
+      "definition": "Ad-hoc formula: ranks sku_id by COUNT(line_item_id) and keeps the top 10, then takes COUNT of line_item_id over their rows — composed for this question, not a dictionary metric.",
+      "table": "fact_returns",
+      "conditions": "grouped by sku_id, sku_name · no filter — every row was returned",
+      "window": "Last 30 days",
+      "result": "10 rows across 1 query"
+    },
+    {
+      "metric": "SUM(return_value_inr) of the top 10 sku_id by COUNT(line_item_id)",
+      "definition": "Ad-hoc formula: ranks sku_id by COUNT(line_item_id) and keeps the top 10, then takes SUM of return_value_inr over their rows — composed for this question, not a dictionary metric.",
+      "table": "fact_returns",
+      "conditions": "grouped by sku_id, sku_name · no filter — every row was returned",
+      "window": "Last 30 days",
+      "result": "10 rows across 1 query"
+    },
+    {
+      "metric": "Returns (count)",
+      "definition": "COUNT(*) of return events. Group by reason_code for a returns-by-reason breakdown, or by disposition for the restock/writeoff/rtv split.",
+      "table": "fact_returns",
+      "conditions": "No filter — every row in the window was returned",
+      "window": "Last 30 days",
+      "result": "1,057 returns"
+    }
+  ],
+  "card": {
+    "title": "Top Refunded SKUs Report",
+    "headline": "Across 1,057 total returns logged on web orders in the last 30 days, Cross hearts - Greeting card had the most refunds at 50 units (₹8,463), followed by EDP Perfume - Our Beloved Summer at 47 units (₹16,535) and Pen Set Bow Bunny at 29 unit",
+    "baseline": null,
+    "suggestions": [
+      {
+        "kind": "question",
+        "text": "What are the top return reasons for EDP Perfume?"
+      },
+      {
+        "kind": "question",
+        "text": "Which categories have the highest return exposure?"
+      }
+    ]
+  },
+  "boardCard": {
+    "attachable": true,
+    "errors": [],
+    "spec": {
+      "contractVersion": 2,
+      "title": "Top Refunded SKUs Report",
+      "answerType": "table",
+      "chartType": null,
+      "tableData": [
+        {
+          "Product": "Cross hearts - Greeting card",
+          "Returns": 50,
+          "Refund Value": "₹8,463"
+        },
+        {
+          "Product": "EDP Perfume - Our Beloved Summer",
+          "Returns": 47,
+          "Refund Value": "₹16,535"
+        },
+        {
+          "Product": "Pen Set Bow Bunny",
+          "Returns": 29,
+          "Refund Value": "₹6,250"
+        },
+        {
+          "Product": "Pen set Pastel",
+          "Returns": 26,
+          "Refund Value": "₹12,215"
+        },
+        {
+          "Product": "Bearista Cup (Bear cup)",
+          "Returns": 25,
+          "Refund Value": "₹11,908"
+        },
+        {
+          "Product": "EDP Perfume - Snow Drop",
+          "Returns": 24,
+          "Refund Value": "₹8,230"
+        },
+        {
+          "Product": "3D Puffer Jacket - Pen Holder",
+          "Returns": 23,
+          "Refund Value": "₹2,744"
+        },
+        {
+          "Product": "Greeting Card - Chandler & Joey",
+          "Returns": 21,
+          "Refund Value": "₹3,780"
+        },
+        {
+          "Product": "Astro Supercute Bags",
+          "Returns": 20,
+          "Refund Value": "₹13,089"
+        },
+        {
+          "Product": "Art Box - Penguin",
+          "Returns": 19,
+          "Refund Value": "₹3,262"
+        }
+      ],
+      "chartData": null,
+      "metrics": [
+        {
+          "table": "fact_returns",
+          "metricName": "return_count",
+          "displayLabel": "Returns"
+        },
+        {
+          "table": "fact_returns",
+          "metricName": "return_value_inr",
+          "displayLabel": "Refund Value"
+        }
+      ],
+      "sourceQuestion": "Which products had the most refunds in the last 30 days?",
+      "metricCalls": [
+        {
+          "table": "fact_returns",
+          "rawSpec": {
+            "table": "fact_returns",
+            "aggregation": "COUNT",
+            "column": "line_item_id",
+            "preAggregate": {
+              "groupBy": [
+                "sku_id"
+              ],
+              "topK": {
+                "column": "line_item_id",
+                "aggregation": "COUNT",
+                "direction": "desc",
+                "k": 10
+              }
+            }
+          },
+          "dimension": [
+            "sku_id",
+            "sku_name"
+          ],
+          "dateRange": {
+            "lastNDays": 30
+          }
+        },
+        {
+          "table": "fact_returns",
+          "rawSpec": {
+            "table": "fact_returns",
+            "aggregation": "SUM",
+            "column": "return_value_inr",
+            "preAggregate": {
+              "groupBy": [
+                "sku_id"
+              ],
+              "topK": {
+                "column": "line_item_id",
+                "aggregation": "COUNT",
+                "direction": "desc",
+                "k": 10
+              }
+            }
+          },
+          "dimension": [
+            "sku_id",
+            "sku_name"
+          ],
+          "dateRange": {
+            "lastNDays": 30
+          }
+        },
+        {
+          "table": "fact_returns",
+          "metric": "return_count",
+          "dateRange": {
+            "lastNDays": 30
+          }
+        }
+      ]
+    }
+  },
+  "trace": [
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "raw:COUNT(fact_returns.line_item_id) over the 10 sku_id with the highest COUNT(line_item_id) by sku_id, sku_name (last 30d)",
+      "ms": 19,
+      "ok": true,
+      "evidence": "d0",
+      "engine": "graph"
+    },
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "raw:SUM(fact_returns.refund_value_inr) over the 10 sku_id with the highest COUNT(line_item_id) by sku_id, sku_name (last 30d)",
+      "ms": 19,
+      "ok": true,
+      "evidence": "d1",
+      "engine": "graph"
+    },
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "fact_returns.return_count (last 30d)",
+      "ms": 19,
+      "ok": true,
+      "evidence": "d2",
+      "engine": "graph"
+    }
+  ],
+  "standingContext": {
+    "dataSnapshot": "DATA AS OF: 2026-08-08 (the most recent complete trading day; \"yesterday\" means this date).\n\nNETWORK — MOST RECENT DAY (v4 — the same numbers the Sales board shows; includes online)\n- Total sales: ₹91.1L (+18.2% vs the weekday-matched baseline)\n- Total bills: 6,144 | Avg bill: ₹1.5K\n- Top store: Koramangala | Bottom store: Yelahanka\n- Physical stores above their weekday-matched baseline: 11 | below: 0 | reporting: 11 of 11\n\nNETWORK DAILY SALES (most recent last)\n- 2026-07-26: ₹1.07Cr\n- 2026-07-27: ₹81.2L\n- 2026-07-28: ₹85.9L\n- 2026-07-29: ₹94.2L\n- 2026-07-30: ₹1.18Cr\n- 2026-07-31: ₹1.53Cr\n- 2026-08-01: ₹2.21Cr\n- 2026-08-02: ₹2.76Cr\n- 2026-08-03: ₹19.9L\n- 2026-08-04: ₹33.3L\n- 2026-08-05: ₹34.3L\n- 2026-08-06: ₹35.8L\n- 2026-08-07: ₹44.7L\n- 2026-08-08: ₹91.1L\nSTORE COMPARISON (category: Candles & Fragrance)\n- Jayanagar: ₹2.2K/sqft | sell-through 98.7% | avg bill ₹1.4K | attach null%\n- Koramangala: ₹4.0K/sqft | sell-through 99.5% | avg bill ₹1.4K | attach null%\n- Indiranagar: ₹3.6K/sqft | sell-through 98.8% | avg bill ₹1.5K | attach null%\n- HSR Layout: ₹2.2K/sqft | sell-through 97.1% | avg bill ₹1.4K | attach null%\n- Whitefield: ₹1.7K/sqft | sell-through 97.9% | avg bill ₹1.4K | attach null%\n- Malleshwaram: ₹2.4K/sqft | sell-through 97.7% | avg bill ₹1.4K | attach null%\n- JP Nagar: ₹2.6K/sqft | sell-through 97.8% | avg bill ₹1.5K | attach null%\n- Sadashivanagar: ₹2.4K/sqft | sell-through 98.2% | avg bill ₹1.5K | attach null%\n- Banashankari: ₹2.4K/sqft | sell-through 97.7% | avg bill ₹1.4K | attach null%\n- Yelahanka: ₹1.5K/sqft | sell-through 94.9% | avg bill ₹1.4K | attach null%\n- Electronic City: ₹2.0K/sqft | sell-through 96.7% | avg bill ₹1.5K | attach null%\n- Read: Koramangala leads Candles & Fragrance at ₹4042.8/sqft — 2.7× Yelahanka's ₹1501.9/sqft.\n\nINVENTORY (v4 — the same numbers the Inventory board shows; latest snapshot)\n- Frozen capital (stock past its ageing floor): ₹1.02Cr\n- Capital in stock: ₹20.52Cr\n- Freeable by stock transfer (no new spend): ₹6.8L\n- Selling SKUs out of stock: 2\n- Most frozen capital by store: Yelahanka ₹22.0L | HSR Layout ₹14.8L | Banashankari ₹12.8L | JP Nagar ₹12.6L | Sadashivanagar ₹8.9L\n\nPRODUCT DROPS\n- Rakhi Gifting Range 2026 (active): day 6, 26 SKUs\n- Monsoon Gifting Range (closed): day 49, 32 SKUs\n- Ugadi Festive Edit 2026 (closed): day 166, 33 SKUs\n- Sankranti & New Year 2026 (closed): day 228, 33 SKUs\n- Winter Warmth 2025 (closed): day 254, 35 SKUs\n- Diwali Luxe 2025 (closed): day 322, 40 SKUs\n- Ganesh Utsav Collection (closed): day 368, 37 SKUs\n- Rakhi Gifting Range 2025 (closed): day 390, 37 SKUs\n- Summer Refresh 2025 (closed): day 464, 37 SKUs\n- Ugadi Festive Edit 2025 (closed): day 520, 33 SKUs",
+    "storeList": "  (Each store's figure below is its FLAT planning baseline — an all-days planning number. For any above/below-baseline performance claim, use the weekday-matched v4_trading_day.baseline metric instead, and label which baseline any shown figure is. store_id is the EXACT value to use in any store_id filter — never guess one from the store name (a fresh question about \"Malleshwaram\" with no store_id in prior context has no other way to know it's \"s6\", not \"malleshwaram\").)\n  Jayanagar (store_id: s1; South, 1200 sqft, 6 staff) — flat planning baseline ₹145K/day\n  Koramangala (store_id: s2; South, 1400 sqft, 7 staff) — flat planning baseline ₹178K/day\n  Indiranagar (store_id: s3; East, 1100 sqft, 6 staff) — flat planning baseline ₹162K/day\n  HSR Layout (store_id: s4; South, 900 sqft, 5 staff) — flat planning baseline ₹112K/day\n  Whitefield (store_id: s5; East, 1750 sqft, 8 staff) — flat planning baseline ₹134K/day\n  Malleshwaram (store_id: s6; North, 1050 sqft, 5 staff) — flat planning baseline ₹98K/day\n  JP Nagar (store_id: s7; South, 980 sqft, 5 staff) — flat planning baseline ₹105K/day\n  Sadashivanagar (store_id: s8; North, 1150 sqft, 6 staff) — flat planning baseline ₹125K/day\n  Banashankari (store_id: s9; South, 870 sqft, 4 staff) — flat planning baseline ₹88K/day\n  Yelahanka (store_id: s10; North, 820 sqft, 4 staff) — flat planning baseline ₹79K/day\n  Electronic City (store_id: s11; South, 1000 sqft, 5 staff) — flat planning baseline ₹96K/day"
+  },
+  "timing": {
+    "engine": "graph",
+    "totalMs": 60122,
+    "stages": {
+      "loadContext": 173,
+      "planQuestion": 43713,
+      "executeMetrics": 62,
+      "answer": 16157,
+      "validate": 12,
+      "finalize": 1
+    }
+  }
+}

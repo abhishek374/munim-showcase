@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="./doc-page.js"></script>
+<style>
+  body { margin:0; font-family:'Outfit',sans-serif; color:#22201d; -webkit-font-smoothing:antialiased; }
+  doc-page:not(:defined) { visibility:hidden; }
+  a { color:#b3271b; }
+  a:hover { color:#8f1f15; }
+</style>
+</helmet>
+<doc-page margin="0.8in">
+
+<div style="display:flex; align-items:baseline; justify-content:space-between; border-bottom:2px solid #22201d; padding-bottom:10px">
+  <div style="font-size:11pt; font-weight:600; letter-spacing:.08em; text-transform:uppercase">Munim · Product handoff</div>
+  <div style="font-family:'Spline Sans Mono',monospace; font-size:9.5pt; color:#6d6862">Pulse creation workflow · v1</div>
+</div>
+
+<h1 style="font-size:24pt; font-weight:600; line-height:1.2; margin:22px 0 8px; max-width:34ch">Redesigning the pulse create step</h1>
+<p style="font-size:11.5pt; line-height:1.6; color:#3c3934; max-width:66ch; margin:0">The prototype is <strong>Pulse Create Step.dc.html</strong>. It replaces the current <code style="font-family:'Spline Sans Mono',monospace; font-size:10.5pt">PulseComposer</code> configure screen (920px two-column modal). This document lists the rules to hold to, then walks the journey click by click. Where this document and the prototype disagree, the rules below win.</p>
+
+<h2 style="font-size:13pt; font-weight:600; margin:30px 0 4px; padding-bottom:5px; border-bottom:1px solid #d3cbbd">1 · Non-negotiables</h2>
+<p style="font-size:10.5pt; color:#6d6862; margin:8px 0 12px">These came up explicitly during design. Treat each as a requirement.</p>
+
+<div style="display:flex; flex-direction:column; gap:11px; font-size:11pt; line-height:1.55">
+  <div style="display:grid; grid-template-columns:26px 1fr; gap:12px; break-inside:avoid">
+    <div style="font-family:'Spline Sans Mono',monospace; font-size:10pt; color:#b3271b; font-weight:600">01</div>
+    <div><strong>Pulse creation is a step, not a side effect.</strong> Accepting a card in Ask Munim must no longer create the pulse silently. Both “Create a new pulse” and “Ask Munim” route into the Ask Munim chat; the user builds the pulse there, clicks Create, and lands on this confirm step. The pulse exists only after <em>Create pulse</em> on this screen.</div>
+  </div>
+  <div style="display:grid; grid-template-columns:26px 1fr; gap:12px; break-inside:avoid">
+    <div style="font-family:'Spline Sans Mono',monospace; font-size:10pt; color:#b3271b; font-weight:600">02</div>
+    <div><strong>Digest membership is never optional.</strong> Every pulse is part of the Pulse Digest. No toggle, no checkbox. The creator is the pulse owner; ownership has to be transferable, so a pulse always has exactly one owner (an owner who wants out hands it over — do not offer a plain unsubscribe that leaves a pulse ownerless). Do not add explanatory copy about unsubscribing on this screen.</div>
+  </div>
+  <div style="display:grid; grid-template-columns:26px 1fr; gap:12px; break-inside:avoid">
+    <div style="font-family:'Spline Sans Mono',monospace; font-size:10pt; color:#b3271b; font-weight:600">03</div>
+    <div><strong>Two refresh options only: Daily and Live.</strong> Daily is the default and means one refresh before 06:00. Live means the latest number on every open. Nothing else — no weekly, hourly, or custom cadence on this screen.</div>
+  </div>
+  <div style="display:grid; grid-template-columns:26px 1fr; gap:12px; break-inside:avoid">
+    <div style="font-family:'Spline Sans Mono',monospace; font-size:10pt; color:#b3271b; font-weight:600">04</div>
+    <div><strong>Live is open unless the data source can’t support it.</strong> If live is available, clicking Live simply selects it. If it is locked, the chip shows a padlock and a small clickable line sits to its <em>right</em>: “→ Ask the workspace owner to make it live.” Clicking it notifies the workspace owner (the person who has to make the data source live) and the line becomes “Live requested · pending. Stays daily meanwhile.” Keep the explanation to one short line — no paragraphs about what the owner can and cannot do.</div>
+  </div>
+  <div style="display:grid; grid-template-columns:26px 1fr; gap:12px; break-inside:avoid">
+    <div style="font-family:'Spline Sans Mono',monospace; font-size:10pt; color:#b3271b; font-weight:600">05</div>
+    <div><strong>WhatsApp is an add-on after creation, never a step before it.</strong> Recipients and send time do not exist on the create step. They live inside the collapsed “Also send to WhatsApp” section, which appears only once the pulse is created.</div>
+  </div>
+  <div style="display:grid; grid-template-columns:26px 1fr; gap:12px; break-inside:avoid">
+    <div style="font-family:'Spline Sans Mono',monospace; font-size:10pt; color:#b3271b; font-weight:600">06</div>
+    <div><strong>The right pane does not change until the user asks to see the WhatsApp card.</strong> Expanding “Also send to WhatsApp” keeps the Pulse Digest View on the right. It switches only when the user picks the WhatsApp layout (board origin) or clicks “Show the card” (Ask Munim origin).</div>
+  </div>
+  <div style="display:grid; grid-template-columns:26px 1fr; gap:12px; break-inside:avoid">
+    <div style="font-family:'Spline Sans Mono',monospace; font-size:10pt; color:#b3271b; font-weight:600">07</div>
+    <div><strong>Layout is a selection, not a prompt.</strong> Do not ask “show me the WhatsApp version”. Present two rows — <em>Pulse Digest View</em> and <em>Update Pulse Digest to fit WhatsApp</em> — with the active one badged “Current”. Clicking a row is the choice; the right pane then shows what was chosen. There is no separate confirm button.</div>
+  </div>
+  <div style="display:grid; grid-template-columns:26px 1fr; gap:12px; break-inside:avoid">
+    <div style="font-family:'Spline Sans Mono',monospace; font-size:10pt; color:#b3271b; font-weight:600">08</div>
+    <div><strong>At least one level of undo.</strong> A layout switch and a redraw are both undoable, one step at a time, restoring the previous layout and the previous set of edits. The Undo control sits with the Layout selector and stays visible after a layout is chosen.</div>
+  </div>
+  <div style="display:grid; grid-template-columns:26px 1fr; gap:12px; break-inside:avoid">
+    <div style="font-family:'Spline Sans Mono',monospace; font-size:10pt; color:#b3271b; font-weight:600">09</div>
+    <div><strong>Modification happens inline, not in a chat window.</strong> One text field plus a Redraw button on the compare pane. It is a single instruction (“keep the target value”), not a conversation, and not a Q&amp;A surface. Accepted instructions are listed under “What Munim changed” as “Your edit: …”.</div>
+  </div>
+  <div style="display:grid; grid-template-columns:26px 1fr; gap:12px; break-inside:avoid">
+    <div style="font-family:'Spline Sans Mono',monospace; font-size:10pt; color:#b3271b; font-weight:600">10</div>
+    <div><strong>Only the new version is shown.</strong> When Munim redraws, show the current candidate — do not stack previous/next versions the user has already seen. Undo is the way back, not a version carousel.</div>
+  </div>
+  <div style="display:grid; grid-template-columns:26px 1fr; gap:12px; break-inside:avoid">
+    <div style="font-family:'Spline Sans Mono',monospace; font-size:10pt; color:#b3271b; font-weight:600">11</div>
+    <div><strong>Testing is a first-class escape hatch.</strong> A user who does not want to adapt anything can send the card as it is and judge it on their own phone. “Send test now” comes before “Turn WhatsApp on”, both rendered as outlined buttons; each takes on the accent fill only after it is clicked (Turn WhatsApp on is a state, so it reads “WhatsApp is on” once active).</div>
+  </div>
+  <div style="display:grid; grid-template-columns:26px 1fr; gap:12px; break-inside:avoid">
+    <div style="font-family:'Spline Sans Mono',monospace; font-size:10pt; color:#b3271b; font-weight:600">12</div>
+    <div><strong>Pulses built in Ask Munim skip the second pass.</strong> If the pulse was authored in the chat it is WhatsApp-ready: no “needs a WhatsApp version” notch, no layout selector, just a confirmation line and an optional “Show the card”. The tip stays: asking Munim “for WhatsApp” designs it for a phone from the start.</div>
+  </div>
+  <div style="display:grid; grid-template-columns:26px 1fr; gap:12px; break-inside:avoid">
+    <div style="font-family:'Spline Sans Mono',monospace; font-size:10pt; color:#b3271b; font-weight:600">13</div>
+    <div><strong>Cards can be added from this screen.</strong> Quick chips for known report cards, plus “Ask Munim to create an additional card”, which returns to the chat and comes back with the new card appended. A pulse holds multiple cards; the prototype shows two.</div>
+  </div>
+</div>
+
+<h2 style="font-size:13pt; font-weight:600; margin:30px 0 4px; padding-bottom:5px; border-bottom:1px solid #d3cbbd">2 · The journey</h2>
+
+<h3 style="font-size:11.5pt; font-weight:600; margin:18px 0 6px">Entry</h3>
+<p style="font-size:11pt; line-height:1.6; margin:0 0 10px; max-width:66ch">Both entry points — “Create a new pulse” and “Ask Munim” — open the Ask Munim chat. The user shapes the cards there and clicks <strong>Create</strong>, which opens the confirm step. A pulse created from a board opens the same confirm step directly, with origin <code style="font-family:'Spline Sans Mono',monospace; font-size:10pt">board</code>.</p>
+<p style="font-size:11pt; line-height:1.6; margin:0; max-width:66ch">Origin drives one thing only: WhatsApp readiness. <code style="font-family:'Spline Sans Mono',monospace; font-size:10pt">ask</code> is ready; <code style="font-family:'Spline Sans Mono',monospace; font-size:10pt">board</code> needs a WhatsApp version.</p>
+
+<h3 style="font-size:11.5pt; font-weight:600; margin:22px 0 8px">Click-by-click behaviour</h3>
+<div style="border:1px solid #d3cbbd; border-radius:6px; overflow:hidden">
+  <div style="display:grid; grid-template-columns:1.1fr 2fr; gap:0; background:#22201d; color:#fff; font-size:9.5pt; font-weight:600; letter-spacing:.05em; text-transform:uppercase">
+    <div style="padding:8px 11px">Control</div>
+    <div style="padding:8px 11px">What happens</div>
+  </div>
+  <div style="font-size:10.5pt; line-height:1.5">
+    <div style="display:grid; grid-template-columns:1.1fr 2fr; border-top:1px solid #e7e1d6; break-inside:avoid">
+      <div style="padding:9px 11px; font-weight:500">Card ✕</div>
+      <div style="padding:9px 11px; color:#3c3934">Removes that card from the pulse. Card count updates. Both previews drop it.</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1.1fr 2fr; border-top:1px solid #e7e1d6; background:#faf8f4; break-inside:avoid">
+      <div style="padding:9px 11px; font-weight:500">+ report chips</div>
+      <div style="padding:9px 11px; color:#3c3934">Appends a known report card in one click. No dialog.</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1.1fr 2fr; border-top:1px solid #e7e1d6; break-inside:avoid">
+      <div style="padding:9px 11px; font-weight:500">Ask Munim to create an additional card</div>
+      <div style="padding:9px 11px; color:#3c3934">Returns to the Ask Munim chat with this draft pulse in context. Accepting the new card brings the user back to the confirm step with it appended — the draft is not lost.</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1.1fr 2fr; border-top:1px solid #e7e1d6; background:#faf8f4; break-inside:avoid">
+      <div style="padding:9px 11px; font-weight:500">Daily / Live</div>
+      <div style="padding:9px 11px; color:#3c3934">Selects the refresh mode. Live selects normally when available; when locked it carries a padlock and clicking it fires the request instead of selecting. The digest preview stamp follows: “refreshed 05:40” for daily, “live” for live.</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1.1fr 2fr; border-top:1px solid #e7e1d6; break-inside:avoid">
+      <div style="padding:9px 11px; font-weight:500">→ Ask the workspace owner to make it live</div>
+      <div style="padding:9px 11px; color:#3c3934">Sends the request to the workspace owner and is replaced by “Live requested · pending. Stays daily meanwhile.” Refresh stays Daily until the source is actually made live.</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1.1fr 2fr; border-top:1px solid #e7e1d6; background:#faf8f4; break-inside:avoid">
+      <div style="padding:9px 11px; font-weight:500">Create pulse</div>
+      <div style="padding:9px 11px; color:#3c3934">Creates the pulse and puts it in the digest. The button area is replaced by a created confirmation plus the collapsed “Also send to WhatsApp” row. Nothing has been sent on WhatsApp at this point.</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1.1fr 2fr; border-top:1px solid #e7e1d6; break-inside:avoid">
+      <div style="padding:9px 11px; font-weight:500">Also send to WhatsApp</div>
+      <div style="padding:9px 11px; color:#3c3934">Expands the WhatsApp section. Right pane <em>stays</em> on the Pulse Digest View. Board-origin pulses show a “Needs a WhatsApp version” notch on this row; Ask-Munim pulses show none.</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1.1fr 2fr; border-top:1px solid #e7e1d6; background:#faf8f4; break-inside:avoid">
+      <div style="padding:9px 11px; font-weight:500">Layout · Pulse Digest View</div>
+      <div style="padding:9px 11px; color:#3c3934">Keeps the as-built layout for WhatsApp too. Badged “Current”. Closes the compare pane, right pane returns to the digest view. Pushes an undo entry.</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1.1fr 2fr; border-top:1px solid #e7e1d6; break-inside:avoid">
+      <div style="padding:9px 11px; font-weight:500">Layout · Update Pulse Digest to fit WhatsApp</div>
+      <div style="padding:9px 11px; color:#3c3934">Selects the phone layout <em>and</em> opens the compare pane on the right (digest version beside the WhatsApp version, plus “What Munim changed”). The badge moves to this row. Pushes an undo entry. No further confirmation.</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1.1fr 2fr; border-top:1px solid #e7e1d6; background:#faf8f4; break-inside:avoid">
+      <div style="padding:9px 11px; font-weight:500">↩ Undo</div>
+      <div style="padding:9px 11px; color:#3c3934">Steps back one entry: reverts the layout choice or the last redraw, restoring the prior edit list. Label names what will be undone (“Undo redraw” / “Undo layout change”). Hidden when there is nothing to undo.</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1.1fr 2fr; border-top:1px solid #e7e1d6; break-inside:avoid">
+      <div style="padding:9px 11px; font-weight:500">Edit field + Redraw</div>
+      <div style="padding:9px 11px; color:#3c3934">Sends one instruction to Munim, which redraws the WhatsApp version in place. The field clears, the instruction is appended to “What Munim changed” as “Your edit: …”, and the layout row subtitle counts the edits (“Regrouped for a phone · 1 edit”). Enter submits. Pushes an undo entry.</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1.1fr 2fr; border-top:1px solid #e7e1d6; background:#faf8f4; break-inside:avoid">
+      <div style="padding:9px 11px; font-weight:500">Send it as is, to me</div>
+      <div style="padding:9px 11px; color:#3c3934">For users who would rather judge than adapt: sends the unmodified card to the first selected recipient (or self) so they can see how it reads on a phone.</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1.1fr 2fr; border-top:1px solid #e7e1d6; break-inside:avoid">
+      <div style="padding:9px 11px; font-weight:500">Group checkboxes</div>
+      <div style="padding:9px 11px; color:#3c3934">Multi-select of WhatsApp destinations. The WhatsApp preview header lists whoever is selected, or “No group picked yet”.</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1.1fr 2fr; border-top:1px solid #e7e1d6; background:#faf8f4; break-inside:avoid">
+      <div style="padding:9px 11px; font-weight:500">Send at</div>
+      <div style="padding:9px 11px; color:#3c3934">WhatsApp delivery time only, default 07:30 Asia/Kolkata. It does not change the digest refresh, which stays before 06:00.</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1.1fr 2fr; border-top:1px solid #e7e1d6; break-inside:avoid">
+      <div style="padding:9px 11px; font-weight:500">Send test now</div>
+      <div style="padding:9px 11px; color:#3c3934">Sends one immediate copy to the selected destination. Fills with the accent and reads “Test sent”, followed by a line inviting the user to tell Munim what looked off.</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1.1fr 2fr; border-top:1px solid #e7e1d6; background:#faf8f4; break-inside:avoid">
+      <div style="padding:9px 11px; font-weight:500">Turn WhatsApp on</div>
+      <div style="padding:9px 11px; color:#3c3934">Turns the schedule on — a state, not a submit. Fills with the accent and reads “WhatsApp is on”; clicking again turns it off. The pulse and its digest membership are unaffected either way.</div>
+    </div>
+  </div>
+</div>
+
+<h3 style="font-size:11.5pt; font-weight:600; margin:24px 0 6px">Right pane states</h3>
+<p style="font-size:11pt; line-height:1.6; margin:0 0 8px; max-width:66ch">Exactly one of three, in this priority:</p>
+<ol style="font-size:11pt; line-height:1.65; margin:0; padding-left:20px; max-width:66ch">
+  <li><strong>Compare</strong> — while the WhatsApp layout is being reviewed or redrawn: Pulse Digest View beside the WhatsApp version, what changed, edit field, Redraw.</li>
+  <li><strong>WhatsApp preview</strong> — the phone card as it will be delivered, once the user has chosen or asked to see it.</li>
+  <li><strong>Pulse Digest View</strong> — the default, and where the pane returns whenever the WhatsApp version is not the thing under discussion.</li>
+</ol>
+
+<h2 style="font-size:13pt; font-weight:600; margin:30px 0 4px; padding-bottom:5px; border-bottom:1px solid #d3cbbd">3 · Open items for production</h2>
+<ul style="font-size:11pt; line-height:1.65; margin:10px 0 0; padding-left:20px; max-width:66ch">
+  <li>Ownership transfer UI is asserted but not designed — a pulse must never end up ownerless.</li>
+  <li>The rule that decides WhatsApp readiness is origin-based in the prototype. If a stronger signal exists server-side (card density, chart types), use it and keep the same two states.</li>
+  <li>Undo is one step in the prototype; deeper history is fine as long as the control stays a single Undo.</li>
+  <li>Live-request routing needs the real owner resolution and a notification surface for the owner, plus the state that flips a pending pulse to live once the source is ready.</li>
+</ul>
+
+</doc-page>
+
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#efeae1;color:#22201d;font-family:Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#b3271b}a:hover{color:#8d1f15}
+.num{font-family:'Spline Sans Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+
+<div style="max-width:1560px;margin:0 auto;padding:22px 20px 60px">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:14px">
+    <div>
+      <div style="font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#a29c93">P6 · Pulse studio · take 2</div>
+      <h1 style="margin:5px 0 0;font-size:27px;font-weight:600;letter-spacing:-.02em">Pulse Config, with the board dock</h1>
+      <p style="margin:7px 0 0;font-size:13.5px;color:#6d6862;max-width:720px;text-wrap:pretty">The current Pulse Config page as built (<span class="num" style="font-size:12px">PulseCreateStep.tsx</span>), unchanged. What's new: every glyph that today navigates to <span class="num" style="font-size:12px">/ask</span> now opens the same <span class="num" style="font-size:12px">EditChatPanel</span> dock the board uses, on the right, with the pulse as context. Config, preview and chat stay side by side; the chevron between config and preview collapses config when you want the preview big.</p>
+    </div>
+    <button onClick="{{ resetAll }}" style="border:1px solid #d3cbbd;background:#fffdf9;border-radius:9px;font:inherit;font-size:12px;color:#6d6862;padding:7px 13px;cursor:pointer" style-hover="border-color:#b3271b;color:#b3271b">Reset journey</button>
+  </div>
+
+  <div style="position:relative;height:860px;border:1px solid #d3cbbd;border-radius:16px;overflow:hidden;background:#f7f4ef;box-shadow:0 12px 34px rgba(34,32,29,.09)">
+    <div style="height:44px;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid #e7e1d6;background:#fffdf9">
+      <div style="display:flex;gap:6px"><span style="width:9px;height:9px;border-radius:50%;background:#d3cbbd;display:block"></span><span style="width:9px;height:9px;border-radius:50%;background:#d3cbbd;display:block"></span><span style="width:9px;height:9px;border-radius:50%;background:#d3cbbd;display:block"></span></div>
+      <div style="font-size:12px;color:#6d6862">munim / pulse / new?open=inventory-cash</div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
+        <span class="num" style="font-size:10.5px;color:#6d6862;border:1px solid #d3cbbd;border-radius:6px;padding:2px 7px">{{ specChip }}</span>
+      </div>
+    </div>
+
+    <div style="position:absolute;inset:44px 0 0 0;display:flex;align-items:stretch;overflow:hidden">
+      <div style="flex:1;min-width:0;overflow:auto;transition:padding .28s ease">
+        <div style="{{ pageStyle }}">
+
+          <sc-if value="{{ configCollapsed }}" hint-placeholder-val="{{ false }}">
+            <div style="width:54px;flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:4px">
+              <button onClick="{{ expandConfig }}" title="Show config" style="width:30px;height:30px;border:1px solid #d3cbbd;background:#fffdf9;border-radius:8px;cursor:pointer;color:#6d6862;display:grid;place-items:center;font-size:13px" style-hover="border-color:#b3271b;color:#b3271b">›</button>
+              <div style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#a29c93;padding:6px 0">Config · {{ cardCount }} cards</div>
+              <span style="font-size:9.5px;font-weight:600;color:#b3271b;background:rgba(179,39,27,.09);border-radius:12px;padding:3px 7px">Pulse</span>
+              <span style="{{ waMiniStyle }}">WA</span>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ configExpanded }}" hint-placeholder-val="{{ true }}">
+            <div style="{{ configColStyle }}">
+              <div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:12px">
+                <div style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#6d6862"><span style="display:inline-grid;place-items:center;border:1px solid #d3cbbd;border-radius:6px;width:24px;height:24px;font-size:12px">←</span>Previous page</div>
+                <span style="font-size:12px;color:#6d6862;text-decoration:underline dotted;text-underline-offset:4px">Pulse Config</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <span style="font-size:11px;font-weight:600;color:#b3271b;background:rgba(179,39,27,.09);border-radius:20px;padding:4px 10px">Pulse</span>
+                <span style="min-width:0">
+                  <span style="display:block;font-size:14px;font-weight:600">Inventory &amp; Cash</span>
+                  <span style="display:block;font-size:11px;color:#a29c93">Built in · by system</span>
+                </span>
+              </div>
+
+              <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:22px">
+                <span style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a29c93">Cards · delivered together</span>
+                <span class="num" style="font-size:10.5px;color:#a29c93">{{ cardCount }} cards</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px">
+                <sc-for list="{{ cardRows }}" as="c" hint-placeholder-count="2">
+                  <div style="{{ c.rowStyle }}">
+                    <span style="color:#a29c93;font-size:13px;flex:none;cursor:grab">⋮⋮</span>
+                    <span class="num" style="font-size:11px;color:#a29c93;flex:none">{{ c.n }}</span>
+                    <span style="flex:1;min-width:0">
+                      <span style="display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.title }}</span>
+                      <span style="display:block;font-size:10.5px;color:#a29c93">{{ c.kind }}</span>
+                    </span>
+                    <span style="{{ c.tagStyle }}">{{ c.tag }}</span>
+                    <button onClick="{{ c.refine }}" title="Refine with Munim" style="{{ c.glyphStyle }}" style-hover="background:rgba(179,39,27,.08)"><svg viewBox="0 0 64 64" width="13" height="13"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg></button>
+                    <span style="color:#a29c93;font-size:13px;flex:none;cursor:pointer">✕</span>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">
+                <span style="font-size:11.5px;color:#6d6862;border:1px solid #e7e1d6;border-radius:20px;padding:4px 10px;white-space:nowrap">+ Store scorecard</span>
+                <span style="font-size:11.5px;color:#6d6862;border:1px solid #e7e1d6;border-radius:20px;padding:4px 10px;white-space:nowrap">+ Slow movers</span>
+                <span style="font-size:11.5px;color:#6d6862;border:1px solid #e7e1d6;border-radius:20px;padding:4px 10px;white-space:nowrap">+ Reorder now</span>
+                <button onClick="{{ askAdd }}" style="display:inline-flex;align-items:center;gap:6px;border:1px solid #b3271b;background:none;border-radius:20px;padding:4px 10px;cursor:pointer;font:inherit;font-size:11.5px;color:#b3271b;white-space:nowrap" style-hover="background:rgba(179,39,27,.06)"><svg viewBox="0 0 64 64" width="12" height="12"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg>Ask Munim to create an additional card</button>
+              </div>
+
+              <div style="margin-top:24px;border:1px solid #e7e1d6;border-radius:12px;overflow:hidden">
+                <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #e7e1d6;background:#f7f4ef">
+                  <span style="width:16px;height:16px;border-radius:50%;background:#1f6b4f;color:#fff;display:grid;place-items:center;font-size:10px">✓</span>
+                  <span style="font-size:12.5px;font-weight:500">Pulse created · in your digest, refreshing daily</span>
+                </div>
+                <div style="padding:12px;border-bottom:1px solid #e7e1d6;background:#fffdf9">
+                  <div style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a29c93">Digest refresh</div>
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px">
+                    <span style="font-size:11.5px;font-weight:500;color:#b3271b;border:1px solid #b3271b;background:rgba(179,39,27,.09);border-radius:20px;padding:5px 14px">Daily</span>
+                    <span style="font-size:11.5px;font-weight:500;color:#6d6862;border:1px solid #e7e1d6;border-radius:20px;padding:5px 14px">Live</span>
+                    <span style="font-size:11.5px;font-weight:500;color:#6d6862;border:1px solid #e7e1d6;border-radius:20px;padding:5px 14px">Off</span>
+                    <span style="font-size:11px;color:#a29c93">One refresh before 06:00.</span>
+                  </div>
+                </div>
+                <button onClick="{{ toggleWa }}" style="width:100%;display:flex;align-items:center;gap:10px;padding:12px;border:0;border-bottom:1px solid #e7e1d6;background:#fffdf9;text-align:left;cursor:pointer;font:inherit;color:#22201d">
+                  <span style="width:22px;height:22px;border-radius:6px;background:#128c5e;color:#fff;display:grid;place-items:center;font-size:10px;font-weight:600;flex:none">WA</span>
+                  <span style="flex:1;min-width:0">
+                    <span style="display:block;font-size:12.5px;font-weight:500">Also send to WhatsApp</span>
+                    <span style="display:block;font-size:10.5px;color:#a29c93">Optional · a group, a time, and a card that reads on a phone</span>
+                  </span>
+                  <span style="{{ waNeedsStyle }}">{{ waNeedsLabel }}</span>
+                  <span style="font-size:11px;color:#a29c93">{{ waCaret }}</span>
+                </button>
+                <sc-if value="{{ waOpen }}" hint-placeholder-val="{{ true }}">
+                  <div style="padding:14px;display:flex;flex-direction:column;gap:16px;background:#fffdf9">
+                    <div>
+                      <div style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a29c93">Layout</div>
+                      <div style="margin-top:8px;border:1px solid #e7e1d6;border-radius:10px;overflow:hidden">
+                        <div style="{{ layoutDigestStyle }}">
+                          <span style="{{ layoutDigestDot }}"></span>
+                          <span style="flex:1;min-width:0"><span style="display:block;font-size:12.5px;font-weight:500">Pulse Digest View</span><span style="display:block;font-size:10.5px;color:#a29c93">As built — wide cards, full labels</span></span>
+                          <span style="{{ currentDigestStyle }}">Current</span>
+                        </div>
+                        <button onClick="{{ askWa }}" style="{{ layoutWaStyle }}">
+                          <span style="{{ layoutWaDot }}"></span>
+                          <span style="flex:1;min-width:0;text-align:left"><span style="display:block;font-size:12.5px;font-weight:500">Update Pulse Digest to fit WhatsApp</span><span style="display:block;font-size:10.5px;color:#a29c93">{{ layoutWaSub }}</span></span>
+                          <span style="{{ currentWaStyle }}">Current</span>
+                        </button>
+                      </div>
+                      <div style="font-size:11px;color:#a29c93;margin-top:6px;line-height:1.5">{{ layoutNote }}</div>
+                      <div style="display:flex;gap:6px;margin-top:10px">
+                        <div style="flex:1;border:1px solid #d3cbbd;border-radius:10px;background:#f7f4ef;padding:8px 10px;font-size:11.5px;color:#a29c93;line-height:1.45">Describe the changes — e.g. keep the target value, drop the delta column</div>
+                        <button onClick="{{ askWaRedraw }}" style="flex:none;border:0;background:#c98a80;color:#fff;border-radius:10px;font:inherit;font-size:12px;font-weight:500;padding:0 14px;cursor:pointer" style-hover="background:#b3271b">Redraw</button>
+                      </div>
+                    </div>
+                    <div>
+                      <div style="display:flex;align-items:baseline;justify-content:space-between"><span style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a29c93">Group</span><span class="num" style="font-size:10.5px;color:#a29c93">1 of 2 selected</span></div>
+                      <div style="display:flex;flex-direction:column;gap:5px;margin-top:8px">
+                        <div style="display:flex;align-items:center;gap:9px;border:1px solid #e7e1d6;border-radius:9px;padding:8px 10px"><span style="width:14px;height:14px;border-radius:4px;background:#b3271b;color:#fff;display:grid;place-items:center;font-size:9px;flex:none">✓</span><span style="font-size:12px;font-weight:500">Whatsapp TG</span><span style="font-size:10px;color:#a29c93;margin-left:auto">group</span></div>
+                        <div style="display:flex;align-items:center;gap:9px;border:1px solid #e7e1d6;border-radius:9px;padding:8px 10px;opacity:.7"><span style="width:14px;height:14px;border-radius:4px;border:1px solid #d3cbbd;flex:none"></span><span style="font-size:12px;font-weight:500">Founder · test</span><span class="num" style="font-size:10px;color:#a29c93;margin-left:auto">···· 4608</span></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a29c93">Send</div>
+                      <div style="display:flex;align-items:center;gap:6px;margin-top:8px">
+                        <span style="font-size:11.5px;font-weight:500;color:#b3271b;border:1px solid #b3271b;background:rgba(179,39,27,.09);border-radius:20px;padding:4px 12px">Daily</span>
+                        <span style="font-size:11.5px;color:#6d6862;border:1px solid #e7e1d6;border-radius:20px;padding:4px 12px">Custom</span>
+                        <span class="num" style="font-size:11.5px;border:1px solid #e7e1d6;border-radius:8px;padding:4px 9px;margin-left:auto">07:00</span>
+                      </div>
+                      <div style="font-size:10.5px;color:#a29c93;margin-top:7px">Asia/Kolkata · sends from Munim Reports, the default sender</div>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ dockOpen }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ toggleConfig }}" title="{{ collapseTitle }}" style="flex:none;align-self:flex-start;margin-top:4px;width:22px;height:44px;border:1px solid #e7e1d6;background:#fffdf9;border-radius:7px;cursor:pointer;color:#a29c93;display:grid;place-items:center;font-size:13px" style-hover="border-color:#b3271b;color:#b3271b">{{ collapseGlyph }}</button>
+          </sc-if>
+
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:baseline;justify-content:space-between">
+              <span style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a29c93">Pulse Digest View</span>
+              <span class="num" style="font-size:10px;color:#a29c93">refreshed 05:52 · yesterday's close</span>
+            </div>
+            <div style="margin-top:10px;border:1px solid #e7e1d6;border-radius:12px;background:#f7f4ef;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:320px">
+
+              <div style="{{ wcCardStyle }}">
+                <div style="background:#b3271b;color:#fdf6f0;padding:11px 14px;display:flex;align-items:center;gap:10px">
+                  <span style="flex:none;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.14);display:grid;place-items:center"><svg viewBox="0 0 64 64" width="14" height="14"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg></span>
+                  <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600">Working-capital health</span><span class="num" style="display:block;font-size:10.5px;opacity:.75">1 of {{ cardCount }}</span></span>
+                  <span style="{{ wcBadgeStyle }}">{{ wcBadge }}</span>
+                  <button onClick="{{ refineWc }}" title="Refine this card with Munim" style="flex:none;width:26px;height:26px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);border-radius:50%;color:#fdf6f0;cursor:pointer;display:grid;place-items:center" style-hover="background:rgba(255,255,255,.25)"><svg viewBox="0 0 64 64" width="12" height="12"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg></button>
+                </div>
+                <div style="padding:12px 14px 14px">
+                  <div style="font-size:12.5px;color:#3d3a35"><strong class="num" style="font-weight:600">0.2%</strong> in-stock — 0.0pp, on 2 ranged pairs against a 2.0% target.</div>
+                  <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#a29c93;border-bottom:1px solid #e7e1d6;padding:10px 0 6px"><span style="font-weight:600;color:#6d6862">Metric</span><span style="display:flex;gap:22px"><span>Yesterday</span><span>7-day avg</span></span></div>
+                  <sc-for list="{{ wcRows }}" as="r" hint-placeholder-count="8">
+                    <div style="{{ r.rowStyle }}">
+                      <span style="min-width:0"><span style="display:block;font-size:12.5px;font-weight:500">{{ r.k }}<span style="{{ r.flagStyle }}">{{ r.flag }}</span></span><span style="display:block;font-size:10.5px;color:#a29c93">{{ r.sub }}</span></span>
+                      <span style="display:flex;gap:22px;flex:none"><span class="num" style="font-size:12.5px;width:62px;text-align:right">{{ r.a }}</span><span class="num" style="font-size:12.5px;width:62px;text-align:right;color:#6d6862">{{ r.b }}</span></span>
+                    </div>
+                  </sc-for>
+                  <sc-if value="{{ showBand }}" hint-placeholder-val="{{ false }}">
+                    <div style="{{ bandStyle }}">
+                      <div style="display:flex;justify-content:space-between;font-size:11px;color:#6d6862"><span>Days of cover vs target band<span style="{{ newTagStyle }}">NEW</span></span><span class="num">52d · band 55–65d</span></div>
+                      <div style="position:relative;margin-top:7px;height:12px;border-radius:4px;background:#e7e1d6">
+                        <div style="position:absolute;left:55%;width:20%;top:0;bottom:0;background:rgba(31,107,79,.22);border-radius:3px"></div>
+                        <div style="position:absolute;left:50%;top:-2px;bottom:-2px;width:3px;border-radius:2px;background:#b3271b"></div>
+                      </div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ showApprove }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(154,98,18,.07);border:1px solid rgba(154,98,18,.28);border-radius:10px;padding:9px 12px">
+                      <span style="flex:1;min-width:180px;font-size:12px;color:#3d3a35">Verified against the metric layer. The digest and the 07:00 send keep the current card until you approve.</span>
+                      <span style="display:flex;gap:7px;flex:none">
+                        <button onClick="{{ approve }}" style="border:0;background:#1f6b4f;color:#f7f4ef;border-radius:9px;font:inherit;font-size:12px;font-weight:500;padding:6px 12px;cursor:pointer">Approve</button>
+                        <button onClick="{{ discard }}" style="border:1px solid #d3cbbd;background:#fffdf9;border-radius:9px;font:inherit;font-size:12px;color:#6d6862;padding:6px 11px;cursor:pointer">Discard</button>
+                      </span>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+
+              <div style="border:1px solid #e7e1d6;border-radius:12px;background:#fffdf9;overflow:hidden">
+                <div style="background:#22201d;color:#f7f4ef;padding:11px 14px;display:flex;align-items:center;gap:10px">
+                  <span style="flex:none;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.12);display:grid;place-items:center"><svg viewBox="0 0 64 64" width="14" height="14"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg></span>
+                  <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600">Today's biggest availability misses</span><span class="num" style="display:block;font-size:10.5px;opacity:.7">2 of {{ cardCount }}</span></span>
+                  <button onClick="{{ refineAvail }}" title="Refine this card with Munim" style="flex:none;width:26px;height:26px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);border-radius:50%;color:#f7f4ef;cursor:pointer;display:grid;place-items:center" style-hover="background:rgba(255,255,255,.22)"><svg viewBox="0 0 64 64" width="12" height="12"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg></button>
+                </div>
+                <div style="padding:4px 14px 12px">
+                  <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#a29c93;border-bottom:1px solid #e7e1d6;padding:10px 0 6px"><span style="font-weight:600;color:#6d6862">What's missing</span><span>Status</span></div>
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid #f2eee7;padding:8px 0"><span><span style="display:block;font-size:12.5px;font-weight:500">Bottle Graphic</span><span style="display:block;font-size:10.5px;color:#a29c93">Malleshwaram</span></span><span class="num" style="font-size:12px;color:#b3271b">Out of stock</span></div>
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0"><span><span style="display:block;font-size:12.5px;font-weight:500">Belly Pot Candle - Pink</span><span style="display:block;font-size:10.5px;color:#a29c93">Indiranagar</span></span><span class="num" style="font-size:12px;color:#b3271b">Out of stock</span></div>
+                  <div style="font-size:10px;color:#a29c93;border-top:1px solid #e7e1d6;padding-top:8px;margin-top:2px">Ranked by what the miss is costing, on 2026-09-01.</div>
+                </div>
+              </div>
+
+              <sc-if value="{{ addProposed }}" hint-placeholder-val="{{ false }}">
+                <div style="border:2px dashed rgba(154,98,18,.5);border-radius:12px;background:rgba(154,98,18,.04);overflow:hidden">
+                  <div style="padding:11px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(154,98,18,.2)">
+                    <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600">Store scorecard</span><span class="num" style="display:block;font-size:10.5px;color:#9a6212">3 of 3 · not in the digest yet</span></span>
+                    <span style="flex:none;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#9a6212;background:rgba(154,98,18,.14);border-radius:6px;padding:3px 8px">Preview</span>
+                  </div>
+                  <div style="padding:12px 14px">
+                    <sc-for list="{{ storeRows }}" as="s" hint-placeholder-count="3">
+                      <div style="display:flex;align-items:center;gap:10px;padding:5px 0"><span style="width:104px;flex:none;font-size:12px">{{ s.k }}</span><span style="flex:1;height:10px;border-radius:3px;background:#e7e1d6;overflow:hidden;display:block"><span style="{{ s.barStyle }}"></span></span><span class="num" style="width:52px;flex:none;font-size:11.5px;text-align:right">{{ s.v }}</span></div>
+                    </sc-for>
+                    <div style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fffdf9;border:1px solid rgba(154,98,18,.28);border-radius:10px;padding:8px 11px">
+                      <span style="flex:1;min-width:160px;font-size:11.5px;color:#3d3a35">Verified against yesterday's close. Add it to the digest?</span>
+                      <span style="display:flex;gap:7px;flex:none"><button onClick="{{ approveAdd }}" style="border:0;background:#1f6b4f;color:#f7f4ef;border-radius:8px;font:inherit;font-size:11.5px;font-weight:500;padding:5px 11px;cursor:pointer">Add card</button><button onClick="{{ discardAdd }}" style="border:1px solid #d3cbbd;background:#fffdf9;border-radius:8px;font:inherit;font-size:11.5px;color:#6d6862;padding:5px 10px;cursor:pointer">Discard</button></span>
+                    </div>
+                  </div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ addApplied }}" hint-placeholder-val="{{ false }}">
+                <div style="border:1px solid #e7e1d6;border-radius:12px;background:#fffdf9;overflow:hidden">
+                  <div style="background:#22201d;color:#f7f4ef;padding:11px 14px;display:flex;align-items:center;gap:10px">
+                    <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:600">Store scorecard</span><span class="num" style="display:block;font-size:10.5px;opacity:.7">3 of 3</span></span>
+                    <span style="flex:none;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8fd0b4;background:rgba(31,107,79,.35);border-radius:6px;padding:3px 8px">Added</span>
+                    <button onClick="{{ refineStore }}" title="Refine this card with Munim" style="flex:none;width:26px;height:26px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);border-radius:50%;color:#f7f4ef;cursor:pointer;display:grid;place-items:center"><svg viewBox="0 0 64 64" width="12" height="12"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg></button>
+                  </div>
+                  <div style="padding:12px 14px">
+                    <sc-for list="{{ storeRows }}" as="s" hint-placeholder-count="3">
+                      <div style="display:flex;align-items:center;gap:10px;padding:5px 0"><span style="width:104px;flex:none;font-size:12px">{{ s.k }}</span><span style="flex:1;height:10px;border-radius:3px;background:#e7e1d6;overflow:hidden;display:block"><span style="{{ s.barStyle }}"></span></span><span class="num" style="width:52px;flex:none;font-size:11.5px;text-align:right">{{ s.v }}</span></div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+
+            <sc-if value="{{ showWaPane }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:18px">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+                  <span style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#b3271b">For WhatsApp · what the group receives</span>
+                  <span style="{{ waPaneBadgeStyle }}">{{ waPaneBadge }}</span>
+                </div>
+                <div style="margin-top:10px;background:#0b141a;border-radius:12px;padding:14px">
+                  <div style="display:flex;align-items:center;gap:9px;padding-bottom:10px">
+                    <span style="width:28px;height:28px;border-radius:50%;background:#1f2c34;color:#e9edef;display:grid;place-items:center"><svg viewBox="0 0 64 64" width="13" height="13"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg></span>
+                    <span><span style="display:block;font-size:12.5px;font-weight:500;color:#e9edef">Munim Reports</span><span style="display:block;font-size:10.5px;color:#8696a0">Whatsapp TG · daily 07:00</span></span>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:8px;max-width:360px">
+                    <div style="background:#1f2c34;border-radius:10px;padding:10px 12px">
+                      <div style="display:flex;align-items:center;gap:8px"><span style="flex:1;font-size:12.5px;font-weight:600;color:#e9edef">Working-capital health</span><button onClick="{{ refineWaCard }}" title="Refine the WhatsApp version with Munim" style="flex:none;width:22px;height:22px;border:1px solid rgba(255,255,255,.25);background:none;border-radius:50%;color:#e9edef;cursor:pointer;display:grid;place-items:center" style-hover="background:rgba(255,255,255,.12)"><svg viewBox="0 0 64 64" width="11" height="11"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg></button></div>
+                      <div class="num" style="font-size:20px;color:#e9edef;margin-top:6px">0.2% in-stock <span style="font-size:10px;color:#8fd0b4">+0.0pp</span></div>
+                      <div style="display:flex;gap:6px;margin-top:8px">
+                        <sc-for list="{{ waTiles }}" as="t" hint-placeholder-count="3">
+                          <span style="flex:1;border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:5px 7px"><span style="display:block;font-size:8.5px;color:#8696a0">{{ t.k }}</span><span class="num" style="display:block;font-size:12px;color:#e9edef;margin-top:1px">{{ t.v }}</span></span>
+                        </sc-for>
+                      </div>
+                      <sc-for list="{{ waRows }}" as="r" hint-placeholder-count="6">
+                        <div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.07)"><span style="font-size:10.5px;color:#d1d7db">{{ r.k }}</span><span class="num" style="font-size:10.5px;color:#e9edef">{{ r.v }} <span style="font-size:8.5px;color:#8696a0">{{ r.note }}</span></span></div>
+                      </sc-for>
+                    </div>
+                    <div style="background:#1f2c34;border-radius:10px;padding:10px 12px">
+                      <div style="font-size:12.5px;font-weight:600;color:#e9edef">Today's biggest availability misses</div>
+                      <div style="font-size:10.5px;color:#d1d7db;margin-top:5px">Bottle Graphic · Malleshwaram · <span style="color:#f5a3a3">out</span></div>
+                      <div style="font-size:10.5px;color:#d1d7db;margin-top:2px">Belly Pot Candle - Pink · Indiranagar · <span style="color:#f5a3a3">out</span></div>
+                    </div>
+                  </div>
+                  <div style="font-size:9.5px;color:#8696a0;text-align:right;margin-top:8px">07:00 ✓✓</div>
+                </div>
+                <sc-if value="{{ waChoosing }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:10px;border:1px solid #e7e1d6;border-radius:10px;background:#fffdf9;padding:10px 12px">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a29c93">What Munim changed</div>
+                    <ul style="margin:6px 0 0;padding-left:16px;font-size:11.5px;color:#6d6862;line-height:1.6"><li>Hero number first, then three tiles for the metrics you flagged as risk</li><li>Two-column table flattened to label + value with the target inline</li><li>Card 2 shortened to two lines per miss</li></ul>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid #e7e1d6">
+                      <span style="flex:1;min-width:160px;font-size:12px;color:#3d3a35">Use this layout for the 07:00 send? The digest keeps its own view.</span>
+                      <span style="display:flex;gap:7px"><button onClick="{{ approveWa }}" style="border:0;background:#128c5e;color:#fff;border-radius:9px;font:inherit;font-size:12px;font-weight:500;padding:6px 12px;cursor:pointer">Use for WhatsApp</button><button onClick="{{ discardWa }}" style="border:1px solid #d3cbbd;background:#fffdf9;border-radius:9px;font:inherit;font-size:12px;color:#6d6862;padding:6px 11px;cursor:pointer">Keep digest view</button></span>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+
+      <sc-if value="{{ dockOpen }}" hint-placeholder-val="{{ false }}">
+        <aside style="width:400px;flex:none;display:flex;flex-direction:column;padding:12px 12px 12px 4px;background:#f7f4ef">
+          <div style="position:relative;display:flex;flex-direction:column;flex:1;min-height:0;border:1px solid #d3cbbd;border-radius:14px;overflow:hidden;background:#f7f4ef;box-shadow:0 1px 3px rgba(34,32,29,.08)">
+            <div style="display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid #e7e1d6;background:#fffdf9">
+              <svg viewBox="0 0 64 64" width="15" height="15" style="color:#b3271b;flex:none"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg>
+              <span style="flex:1;min-width:0;font-size:13px;font-weight:600">Ask Munim</span>
+              <button title="Past conversations on this pulse" style="border:0;background:none;border-radius:8px;padding:6px;cursor:pointer;color:#a29c93;display:grid;place-items:center" style-hover="background:rgba(34,32,29,.05)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2" stroke-linecap="round"></path></svg></button>
+              <button title="Start a new conversation" style="border:0;background:none;border-radius:8px;padding:6px;cursor:pointer;color:#a29c93;display:grid;place-items:center" style-hover="background:rgba(34,32,29,.05)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2"></path><path d="M18 2v6M15 5h6"></path></svg></button>
+              <button title="More" style="border:0;background:none;border-radius:8px;padding:6px;cursor:pointer;color:#a29c93;display:grid;place-items:center" style-hover="background:rgba(34,32,29,.05)"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><circle cx="12" cy="5" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="12" cy="19" r="1.7"></circle></svg></button>
+              <button onClick="{{ closeDock }}" title="Close the Munim panel" style="border:0;background:none;border-radius:8px;padding:6px;cursor:pointer;color:#a29c93;display:grid;place-items:center" style-hover="background:rgba(34,32,29,.05)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;padding:6px 14px;font-size:11px;color:#6d6862;border-bottom:1px solid #e7e1d6;background:rgba(34,32,29,.05)">
+              <span style="width:6px;height:6px;border-radius:50%;background:#b3271b;flex:none"></span>
+              <span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">In context: {{ contextLabel }}</span>
+              <sc-if value="{{ ctxIsCard }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ widenCtx }}" title="Widen to the whole pulse" style="border:0;background:none;font:inherit;font-size:10.5px;color:#b3271b;cursor:pointer;padding:0;text-decoration:underline dotted;text-underline-offset:3px">whole pulse</button>
+              </sc-if>
+            </div>
+
+            <div style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:14px;display:flex;flex-direction:column;gap:12px">
+              <sc-if value="{{ threadEmpty }}" hint-placeholder-val="{{ true }}">
+                <div style="font-size:12.5px;color:#6d6862;line-height:1.55;padding:6px 2px">Munim can see this pulse — its {{ cardCount }} cards and their saved searches, the daily refresh, and the WhatsApp send to Whatsapp TG at 07:00. Describe a change, or pick one below. Nothing changes until you approve it on the card.</div>
+              </sc-if>
+
+              <sc-if value="{{ isEditFlow }}" hint-placeholder-val="{{ false }}">
+                <div style="align-self:flex-end;max-width:88%;background:#22201d;color:#f7f4ef;border-radius:12px 12px 4px 12px;padding:9px 12px;font-size:12.5px;line-height:1.5">Drop GMROI and stock turns — show days of cover against the 55–65d band instead.</div>
+                <div style="font-size:11px;color:#a29c93;display:flex;align-items:center;gap:6px"><span style="font-size:9px">▸</span>Read the card's saved search · recomputed 7 rows · checked against the metric layer</div>
+                <div style="max-width:94%;font-size:12.5px;line-height:1.55;color:#3d3a35">That changes the row set, so it's structural. Here's the proposal — verify it and I'll preview it on the card in the digest view. Nothing ships until you approve there.</div>
+                <sc-if value="{{ editPending }}" hint-placeholder-val="{{ false }}">
+                  <div style="border:1px solid #d3cbbd;border-radius:12px;background:#fffdf9;overflow:hidden">
+                    <div style="padding:9px 12px;border-bottom:1px solid #e7e1d6;display:flex;justify-content:space-between;align-items:center"><span style="font-size:11.5px;font-weight:600">Proposed edit · card 01</span><span style="font-size:10px;color:#9a6212;background:rgba(154,98,18,.1);border-radius:5px;padding:2px 6px">structural</span></div>
+                    <div style="padding:9px 12px;display:flex;flex-direction:column;gap:6px;font-size:11.5px">
+                      <div style="display:flex;justify-content:space-between;gap:10px"><span style="color:#6d6862">Rows</span><span><s style="color:#a29c93">8</s> → <strong style="font-weight:600">7</strong></span></div>
+                      <div style="display:flex;justify-content:space-between;gap:10px"><span style="color:#6d6862">Remove</span><span style="color:#b3271b">GMROI · Stock turns</span></div>
+                      <div style="display:flex;justify-content:space-between;gap:10px"><span style="color:#6d6862">Add</span><span style="color:#1f6b4f">Days of cover vs band</span></div>
+                    </div>
+                    <div style="padding:8px 12px 10px;display:flex;gap:7px;border-top:1px solid #e7e1d6"><button onClick="{{ verify }}" style="flex:1;border:0;background:#b3271b;color:#fffdf9;border-radius:9px;font:inherit;font-size:12px;font-weight:500;padding:6px 10px;cursor:pointer">Verify &amp; preview on card</button><button onClick="{{ discard }}" style="border:1px solid #d3cbbd;background:#fffdf9;border-radius:9px;font:inherit;font-size:12px;color:#6d6862;padding:6px 11px;cursor:pointer">Dismiss</button></div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ editPreviewed }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size:11.5px;color:#9a6212;background:rgba(154,98,18,.08);border:1px solid rgba(154,98,18,.25);border-radius:9px;padding:7px 10px">✓ Verified — previewing on card 01 in the digest view. Approve it there.</div>
+                </sc-if>
+                <sc-if value="{{ editApplied }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size:11.5px;color:#1f6b4f;background:rgba(31,107,79,.08);border:1px solid rgba(31,107,79,.2);border-radius:9px;padding:7px 10px">Applied · {{ specNote }}. Say "undo that" to move back a version.</div>
+                  <sc-if value="{{ waIsCurrent }}" hint-placeholder-val="{{ false }}">
+                    <div style="font-size:11.5px;color:#9a6212;background:rgba(154,98,18,.08);border:1px solid rgba(154,98,18,.25);border-radius:9px;padding:7px 10px">The WhatsApp layout was drawn from the old card. I'll redraw card 01 for the phone before 07:00 — or say "keep it" to hold today's.</div>
+                  </sc-if>
+                </sc-if>
+              </sc-if>
+
+              <sc-if value="{{ isWaFlow }}" hint-placeholder-val="{{ false }}">
+                <div style="align-self:flex-end;max-width:88%;background:#22201d;color:#f7f4ef;border-radius:12px 12px 4px 12px;padding:9px 12px;font-size:12.5px;line-height:1.5">Convert this pulse for WhatsApp.</div>
+                <div style="font-size:11px;color:#a29c93;display:flex;align-items:center;gap:6px"><span style="font-size:9px">▸</span>Read both cards · regrouped for a 360px screen · rendered the send PNG</div>
+                <div style="max-width:94%;font-size:12.5px;line-height:1.55;color:#3d3a35">Done — it's below the digest view, exactly what the group would receive at 07:00, with what I changed listed under it. Choose "Use for WhatsApp" there and the send switches to it; the digest keeps its wide view either way.</div>
+                <sc-if value="{{ waApplied }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size:11.5px;color:#1f6b4f;background:rgba(31,107,79,.08);border:1px solid rgba(31,107,79,.2);border-radius:9px;padding:7px 10px;display:flex;gap:8px;align-items:center"><span style="flex:1">WhatsApp now sends the phone layout · {{ specNote }}.</span><button style="border:0;background:none;font:inherit;font-size:11px;color:#1f6b4f;text-decoration:underline;cursor:pointer;padding:0;flex:none">Send a test</button></div>
+                </sc-if>
+                <sc-if value="{{ waDeclined }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size:11.5px;color:#6d6862;background:#f2eee7;border:1px solid #e7e1d6;border-radius:9px;padding:7px 10px">Kept the digest view for WhatsApp. The phone version is saved under Layout if you change your mind.</div>
+                </sc-if>
+              </sc-if>
+
+              <sc-if value="{{ isAddFlow }}" hint-placeholder-val="{{ false }}">
+                <div style="align-self:flex-end;max-width:88%;background:#22201d;color:#f7f4ef;border-radius:12px 12px 4px 12px;padding:9px 12px;font-size:12.5px;line-height:1.5">Add a store scorecard to this pulse.</div>
+                <div style="font-size:11px;color:#a29c93;display:flex;align-items:center;gap:6px"><span style="font-size:9px">▸</span>Found the saved "Store scorecard" search · ran it for yesterday · 3 stores</div>
+                <div style="max-width:94%;font-size:12.5px;line-height:1.55;color:#3d3a35">Built it and verified against yesterday's close. It's previewing as card 03 at the bottom of the digest — add it there and it ships in tomorrow's 06:00 refresh.</div>
+                <sc-if value="{{ addApplied }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size:11.5px;color:#1f6b4f;background:rgba(31,107,79,.08);border:1px solid rgba(31,107,79,.2);border-radius:9px;padding:7px 10px">Card 03 added · {{ specNote }}.</div>
+                  <sc-if value="{{ waIsCurrent }}" hint-placeholder-val="{{ false }}">
+                    <div style="font-size:11.5px;color:#9a6212;background:rgba(154,98,18,.08);border:1px solid rgba(154,98,18,.25);border-radius:9px;padding:7px 10px">The WhatsApp view doesn't include card 03 yet — I'll adapt it before 07:00.</div>
+                  </sc-if>
+                </sc-if>
+              </sc-if>
+            </div>
+
+            <div style="padding:10px 12px 12px;border-top:1px solid #e7e1d6;background:#fffdf9;flex:none">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px">
+                <sc-for list="{{ promptChips }}" as="p" hint-placeholder-count="3">
+                  <button onClick="{{ p.pick }}" style="{{ p.style }}" style-hover="border-color:#b3271b;color:#b3271b">{{ p.label }}</button>
+                </sc-for>
+              </div>
+              <div style="border:1px solid #d3cbbd;border-radius:12px;background:#f7f4ef;padding:10px 12px 8px">
+                <div style="font-size:13px;color:#a29c93;line-height:20px;min-height:40px">{{ composerHint }}</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px">
+                  <button title="Add files, use a skill, or save this as a skill" style="border:1px solid #d3cbbd;background:#fffdf9;border-radius:8px;width:28px;height:28px;cursor:pointer;color:#6d6862;font-size:16px;line-height:1;display:grid;place-items:center" style-hover="background:rgba(34,32,29,.05)">+</button>
+                  <span style="border-radius:10px;background:#b3271b;color:#fffdf9;font-size:13px;font-weight:500;padding:6px 14px;opacity:.5">Ask</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </sc-if>
+
+      <sc-if value="{{ dockClosed }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ openPulseDock }}" style="position:absolute;right:20px;bottom:20px;z-index:5;display:flex;align-items:center;gap:8px;border:1px solid #d3cbbd;background:#fffdf9;border-radius:24px;padding:10px 16px;font:inherit;font-size:13px;font-weight:500;color:#22201d;cursor:pointer;box-shadow:0 8px 24px rgba(34,32,29,.14)" style-hover="border-color:#b3271b"><svg viewBox="0 0 64 64" width="14" height="14" style="color:#b3271b"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg>Ask Munim</button>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:22px">
+    <div style="background:#fffdf9;border:1px solid #e7e1d6;border-radius:13px;padding:14px 15px">
+      <div style="font-size:12.5px;font-weight:600">What opens the dock</div>
+      <p style="margin:6px 0 0;font-size:11.5px;color:#6d6862;line-height:1.55">Five buttons already on the page, none new: the glyph on a card row and on a digest card header (card in context), "Ask Munim to create an additional card" and the floating pill (whole pulse), and the WhatsApp Layout option / Redraw (whole pulse, "convert for WhatsApp" pre-filled). Today they all navigate to /ask.</p>
+    </div>
+    <div style="background:#fffdf9;border:1px solid #e7e1d6;border-radius:13px;padding:14px 15px">
+      <div style="font-size:12.5px;font-weight:600">Context, not tabs</div>
+      <p style="margin:6px 0 0;font-size:11.5px;color:#6d6862;line-height:1.55">No digest/WhatsApp toggle. Context is set by what you clicked — "In context: Card 01 · Working-capital health" — and the chip's "whole pulse" link widens it. This scales to any number of cards; the WhatsApp version's own glyph puts that rendition in context.</p>
+    </div>
+    <div style="background:#fffdf9;border:1px solid #e7e1d6;border-radius:13px;padding:14px 15px">
+      <div style="font-size:12.5px;font-weight:600">Three panes, or two</div>
+      <p style="margin:6px 0 0;font-size:11.5px;color:#6d6862;line-height:1.55">The dock is the board's EditChatPanel in dock variant: same header (history, new conversation, ⋮, close), same + menu and Ask button. The page drops its 1100px cap and reflows to config · preview · chat; the chevron collapses config to a rail when you want the preview big.</p>
+    </div>
+    <div style="background:#fffdf9;border:1px solid #e7e1d6;border-radius:13px;padding:14px 15px">
+      <div style="font-size:12.5px;font-weight:600">Approve where it renders</div>
+      <p style="margin:6px 0 0;font-size:11.5px;color:#6d6862;line-height:1.55">Card edits preview on the digest card (amber). The WhatsApp conversion stacks below the digest, as the real RightPane compare mode does, with "What Munim changed" and the choice under it. Neither send changes until approved.</p>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1560,&quot;height&quot;:1500}}">
+class Component extends DCLogic {
+  // ctx: 'pulse' | 'card1' | 'card2' | 'card3' | 'wa'. flow: none|edit|wa|add
+  // edit: idle|pending|previewed|applied. wa: none|proposed|applied|declined. add: none|proposed|applied
+  state={dockOpen:false,configCollapsed:false,waOpen:true,ctx:'pulse',flow:'none',edit:'idle',wa:'none',add:'none'};
+
+  renderVals(){
+    const {dockOpen,configCollapsed,waOpen,ctx,flow,edit,wa,add}=this.state;
+    const applied=edit==='applied';
+    const waCurrent=wa==='applied';
+    const versions=2+(applied?1:0)+(add==='applied'?1:0)+(waCurrent?1:0);
+    const specV='v'+versions;
+    const cardCount=add==='applied'?3:2;
+    const collapsed=dockOpen&&configCollapsed;
+    const open=(patch)=>this.setState(s=>({dockOpen:true,...patch}));
+
+    const wcBase=[
+      ['Capital in stock','2 sellers out of stock','₹19.80Cr','—'],
+      ['Stock-out rate','2 sellers · 38,179/day at risk','0.2%','0.2%'],
+      ['Frozen capital','98.8L at cost','5.0%','4.4%'],
+      ['Aged inventory','stock with no recent sale','4.4%','4.4%'],
+      ['Stock age · avg','freshness proxy','9d','9d'],
+      ['Days of cover','range 55–65 days','52d','48d'],
+      ['GMROI','annual margin / avg stock','8.33x','8.33x'],
+      ['Stock turns','annualised','7.68x','7.68x']
+    ];
+    const previewing=edit==='previewed';
+    const wcRows=wcBase.map(([k,sub,a,b])=>{
+      const cut=k==='GMROI'||k==='Stock turns';
+      const removed=previewing&&cut;
+      return {k,sub,a,b,flag:removed?'REMOVED':'',
+        flagStyle:removed?'margin-left:7px;font-size:9px;letter-spacing:.08em;color:#b3271b;background:rgba(179,39,27,.1);border-radius:4px;padding:2px 5px':'display:none',
+        rowStyle:`display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid #f2eee7;padding:7px 0;${removed?'opacity:.45;text-decoration:line-through':''}`,hide:applied&&cut};
+    }).filter(r=>!r.hide);
+
+    const cardTitles={card1:'Card 01 · Working-capital health',card2:"Card 02 · Today's biggest availability misses",card3:'Card 03 · Store scorecard',wa:'WhatsApp version · Working-capital health',pulse:'Whole pulse · Inventory & Cash'};
+    const cardRows=[
+      {n:'01',title:'Working-capital health',kind:'report',key:'card1',tag:applied?'edited · '+specV:''},
+      {n:'02',title:"Today's biggest availability misses",kind:'report',key:'card2',tag:''},
+      ...(add==='applied'?[{n:'03',title:'Store scorecard',kind:'report · by Munim',key:'card3',tag:'new'}]:[])
+    ].map(c=>{const hot=dockOpen&&ctx===c.key;return {...c,
+      rowStyle:`display:flex;align-items:center;gap:10px;border:1px solid ${hot?'#b3271b':'#e7e1d6'};background:#f7f4ef;border-radius:10px;padding:8px 12px`,
+      tagStyle:c.tag?'flex:none;font-size:9.5px;letter-spacing:.06em;color:#1f6b4f;background:rgba(31,107,79,.09);border-radius:5px;padding:2px 7px':'display:none',
+      glyphStyle:`flex:none;width:28px;height:28px;border:1px solid #b3271b;background:${hot?'rgba(179,39,27,.1)':'none'};border-radius:50%;color:#b3271b;cursor:pointer;display:grid;place-items:center`,
+      refine:()=>open({ctx:c.key,flow:c.key==='card1'?'edit':this.state.flow,edit:c.key==='card1'&&this.state.edit==='idle'?'pending':this.state.edit})};});
+
+    const chipBase=(hot)=>`font:inherit;font-size:11.5px;cursor:pointer;border-radius:20px;padding:4px 10px;white-space:nowrap;border:1px solid ${hot?'#b3271b':'#d3cbbd'};background:${hot?'rgba(179,39,27,.06)':'none'};color:${hot?'#b3271b':'#6d6862'}`;
+    const startWa=()=>open({ctx:'pulse',flow:'wa',wa:this.state.wa==='none'?'proposed':this.state.wa});
+    const startEdit=()=>open({ctx:'card1',flow:'edit',edit:this.state.edit==='idle'?'pending':this.state.edit});
+    const startAdd=()=>open({ctx:'pulse',flow:'add',add:this.state.add==='none'?'proposed':this.state.add});
+    const chips=ctx==='card1'?[
+      {label:'Drop GMROI and stock turns',pick:startEdit,hot:edit==='idle'},{label:'Show only breaches'},{label:'Reorder rows by cash at risk'}
+    ]:ctx==='wa'?[
+      {label:'Drop the delta column'},{label:'Bigger hero number'},{label:'One tile per line'}
+    ]:ctx==='card2'||ctx==='card3'?[
+      {label:'Rank by revenue lost'},{label:'Show top 5 instead of 2'},{label:'Add a per-store total'}
+    ]:[
+      {label:'Convert this pulse for WhatsApp',pick:startWa,hot:wa==='none'},{label:'Add a store scorecard card',pick:startAdd,hot:add==='none'},{label:'Only send when something breaches'}
+    ];
+    const promptChips=chips.map(c=>({label:c.label,pick:c.pick||(()=>{}),style:chipBase(c.hot)}));
+
+    const waRows=(applied?wcBase.slice(0,6):wcBase).map(([k,,a])=>({k,v:a,note:{'Days of cover':'55–65d','Stock-out rate':'max 2%','Frozen capital':'max 8%','GMROI':'min 2x'}[k]||''}));
+    const showWaPane=wa!=='none';
+    const layoutRow=(sel)=>`width:100%;display:flex;align-items:center;gap:10px;padding:9px 12px;border:0;background:${sel?'rgba(179,39,27,.05)':'#fffdf9'};font:inherit;color:#22201d;cursor:pointer`;
+    const dot=(sel)=>`width:13px;height:13px;border-radius:50%;flex:none;border:1.5px solid ${sel?'#b3271b':'#d3cbbd'};background:${sel?'#b3271b':'transparent'}`;
+    const cur='flex:none;font-size:10px;font-weight:600;color:#b3271b;background:rgba(179,39,27,.09);border-radius:20px;padding:3px 8px';
+
+    return {
+      specChip:'spec '+specV,specNote:'pulse spec v'+(versions-1)+' → '+specV,cardCount:String(cardCount),
+      dockOpen,dockClosed:!dockOpen,
+      configCollapsed:collapsed,configExpanded:!collapsed,
+      pageStyle:dockOpen?'display:flex;gap:18px;align-items:flex-start;padding:22px 20px 60px 26px;width:100%':'display:flex;gap:32px;align-items:flex-start;padding:26px 32px 60px;max-width:1100px;margin:0 auto',
+      configColStyle:dockOpen?'width:330px;flex:none;transition:width .28s ease':'width:calc(50% - 16px);flex:none',
+      collapseGlyph:collapsed?'›':'‹',collapseTitle:collapsed?'Show config':'Collapse config — make the preview bigger',
+      waMiniStyle:`font-size:8px;font-weight:600;border-radius:5px;padding:3px 5px;color:#fff;background:${waCurrent?'#128c5e':'#a29c93'}`,
+      cardRows,wcRows,waRows,promptChips,
+      waTiles:(applied?[['Days cover','52d'],['Frozen','5.0%'],['Band','55–65d']]:[['Days cover','52d'],['Frozen','5.0%'],['GMROI','8.33x']]).map(([k,v])=>({k,v})),
+      storeRows:[['Indiranagar','₹2.41L',96],['Malleshwaram','₹1.88L',75],['Jayanagar','₹1.52L',61]].map(([k,v,p])=>({k,v,barStyle:`display:block;height:100%;width:${p}%;background:#22201d;border-radius:3px`})),
+      waOpen,waCaret:waOpen?'▲':'▼',
+      waNeedsLabel:waCurrent?'Phone layout · current':'Needs a WhatsApp version',
+      waNeedsStyle:`flex:none;font-size:10px;font-weight:600;border-radius:20px;padding:4px 8px;white-space:nowrap;${waCurrent?'color:#1f6b4f;background:rgba(31,107,79,.1)':'color:#9a6212;background:rgba(154,98,18,.12)'}`,
+      layoutDigestStyle:layoutRow(!waCurrent)+';border-bottom:1px solid #e7e1d6;cursor:default',layoutDigestDot:dot(!waCurrent),currentDigestStyle:waCurrent?'display:none':cur,
+      layoutWaStyle:layoutRow(waCurrent)+';text-align:left',layoutWaDot:dot(waCurrent),currentWaStyle:waCurrent?cur:'display:none',
+      layoutWaSub:waCurrent?'Regrouped for a phone · 3 edits':wa==='proposed'?'Previewing below the digest — choose there':'Munim regroups the cards for a phone',
+      layoutNote:waCurrent?'WhatsApp sends the phone layout. The digest itself keeps its own view.':'Pick the second option and Munim redraws it for a phone in the chat — you approve before it sends.',
+      wcCardStyle:`border:1px solid ${previewing?'rgba(154,98,18,.5)':applied?'rgba(31,107,79,.4)':'#e7e1d6'};border-radius:12px;background:#fffdf9;overflow:hidden;${dockOpen&&ctx==='card1'?'box-shadow:0 0 0 2px rgba(179,39,27,.35)':''}`,
+      wcBadge:previewing?'Preview · not in the digest':applied?'Updated · '+specV:'',
+      wcBadgeStyle:previewing?'flex:none;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#3a2c07;background:#f2d9a4;border-radius:6px;padding:3px 8px':applied?'flex:none;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#eafff4;background:rgba(0,0,0,.22);border-radius:6px;padding:3px 8px':'display:none',
+      showBand:previewing||applied,
+      bandStyle:`margin-top:10px;background:#f7f4ef;border:1px solid ${previewing?'rgba(154,98,18,.35)':'#e7e1d6'};border-radius:10px;padding:10px 12px`,
+      newTagStyle:previewing?'font-size:9px;letter-spacing:.08em;color:#9a6212;background:rgba(154,98,18,.12);border-radius:4px;padding:2px 5px;margin-left:6px':'display:none',
+      showApprove:previewing,
+      addProposed:add==='proposed',addApplied:add==='applied',
+      showWaPane,waChoosing:wa==='proposed',
+      waPaneBadge:wa==='proposed'?'Preview · not sending yet':waCurrent?'Sends at 07:00':'Saved · not in use',
+      waPaneBadgeStyle:`flex:none;font-size:10px;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:3px 8px;${wa==='proposed'?'color:#3a2c07;background:#f2d9a4':waCurrent?'color:#1f6b4f;background:rgba(31,107,79,.1)':'color:#6d6862;background:#f2eee7'}`,
+      contextLabel:cardTitles[ctx],ctxIsCard:ctx!=='pulse',
+      threadEmpty:flow==='none',
+      isEditFlow:flow==='edit',isWaFlow:flow==='wa',isAddFlow:flow==='add',
+      editPending:edit==='pending',editPreviewed:previewing,editApplied:applied,
+      waApplied:waCurrent,waDeclined:wa==='declined',waIsCurrent:waCurrent,
+      composerHint:ctx==='pulse'?'Describe a change to this pulse, or ask it anything…':ctx==='wa'?'Describe a change to the WhatsApp version…':'Describe a change to this card — "make it weekly", "drop a row"…',
+      toggleConfig:()=>this.setState(s=>({configCollapsed:!s.configCollapsed})),
+      expandConfig:()=>this.setState({configCollapsed:false}),
+      toggleWa:()=>this.setState(s=>({waOpen:!s.waOpen})),
+      openPulseDock:()=>open({ctx:'pulse'}),
+      closeDock:()=>this.setState({dockOpen:false}),
+      widenCtx:()=>this.setState({ctx:'pulse'}),
+      askAdd:startAdd,askWa:startWa,askWaRedraw:startWa,
+      refineWc:startEdit,
+      refineAvail:()=>open({ctx:'card2'}),
+      refineStore:()=>open({ctx:'card3'}),
+      refineWaCard:()=>open({ctx:'wa'}),
+      verify:()=>this.setState({edit:'previewed'}),
+      approve:()=>this.setState({edit:'applied'}),
+      discard:()=>this.setState({edit:'pending'}),
+      approveAdd:()=>this.setState({add:'applied'}),
+      discardAdd:()=>this.setState({add:'none',flow:'none'}),
+      approveWa:()=>this.setState({wa:'applied'}),
+      discardWa:()=>this.setState({wa:'declined'}),
+      resetAll:()=>this.setState({dockOpen:false,configCollapsed:false,waOpen:true,ctx:'pulse',flow:'none',edit:'idle',wa:'none',add:'none'})
+    };
+  }
+}
+</script>
+</body>
+</html>

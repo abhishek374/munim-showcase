@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#efeae1;color:#22201d;font-family:Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#b3271b}a:hover{color:#8d1f15}
+.num{font-family:'Spline Sans Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(179,39,27,.28)}70%{box-shadow:0 0 0 12px rgba(179,39,27,0)}100%{box-shadow:0 0 0 0 rgba(179,39,27,0)}}
+</style>
+</helmet>
+
+<div style="max-width:1500px;margin:0 auto;padding:22px 20px 60px">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:6px">
+    <div>
+      <div style="font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#a29c93">B5 · Studio view</div>
+      <h1 style="margin:5px 0 0;font-size:27px;font-weight:600;letter-spacing:-.02em">Ask Munim, docked on a board</h1>
+      <p style="margin:7px 0 0;font-size:13.5px;color:#6d6862;max-width:640px;text-wrap:pretty">Three answers to the same problem: the dock costs the board horizontal space. Switch modes and watch the tiles behind. The board is a mock of the web-funnel board from §5.</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;background:#fffdf9;border:1px solid #d3cbbd;border-radius:11px;padding:6px">
+      <span style="font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#a29c93;padding:0 4px">Dock mode</span>
+      <sc-for list="{{ modes }}" as="m" hint-placeholder-count="3">
+        <button onClick="{{ m.pick }}" style="{{ m.btnStyle }}">{{ m.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="position:relative;height:760px;margin-top:16px;border:1px solid #d3cbbd;border-radius:16px;overflow:hidden;background:#f7f4ef;box-shadow:0 12px 34px rgba(34,32,29,.09)">
+    <div style="height:44px;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid #e7e1d6;background:#f2eee7">
+      <div style="display:flex;gap:6px"><span style="width:9px;height:9px;border-radius:50%;background:#d3cbbd;display:block"></span><span style="width:9px;height:9px;border-radius:50%;background:#d3cbbd;display:block"></span><span style="width:9px;height:9px;border-radius:50%;background:#d3cbbd;display:block"></span></div>
+      <div style="font-size:12px;color:#6d6862">Boards · Web funnel</div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
+        <span style="font-size:10.5px;color:#9a6212;background:rgba(154,98,18,.1);border:1px solid rgba(154,98,18,.25);border-radius:6px;padding:2px 7px">Online channel only</span>
+        <span style="font-size:10.5px;color:#6d6862;border:1px solid #d3cbbd;border-radius:6px;padding:2px 7px">Snapshot 08:04</span>
+      </div>
+    </div>
+
+    <div style="position:absolute;inset:44px 0 0 0;display:flex;overflow:hidden">
+      <div style="{{ boardPaneStyle }}">
+        <div style="{{ boardInnerStyle }}">
+          <sc-if value="{{ isFocus }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:14px;height:100%">
+              <div style="width:112px;flex:none;display:flex;flex-direction:column;gap:8px;overflow:auto;padding-right:2px">
+                <button onClick="{{ doneFocus }}" style="border:1px solid #22201d;background:#22201d;color:#f7f4ef;border-radius:9px;padding:7px 8px;cursor:pointer;font:inherit;font-size:11px;font-weight:500">← Back to board</button>
+                <sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="6">
+                  <button onClick="{{ t.pick }}" style="{{ t.style }}">
+                    <div style="font-size:10.5px;font-weight:500;line-height:1.25;text-align:left">{{ t.title }}</div>
+                    <div style="margin-top:6px;height:22px;border-radius:4px;background:repeating-linear-gradient(90deg,#e7e1d6 0 8px,transparent 8px 12px)"></div>
+                  </button>
+                </sc-for>
+              </div>
+              <div style="flex:1;min-width:0;background:#fffdf9;border:1px solid #e7e1d6;border-radius:14px;padding:18px 20px;box-shadow:0 1px 2px rgba(34,32,29,.05);position:relative">
+                <div style="position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;border:2px solid rgba(179,39,27,.4);border-radius:15px;pointer-events:none"></div>
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+                  <div>
+                    <div style="font-size:15px;font-weight:600">Web funnel · reach → orders</div>
+                    <div style="font-size:11.5px;color:#a29c93;margin-top:3px">{{ focusMeta }}</div>
+                  </div>
+                  <span style="{{ tileBadgeStyle }}">{{ tileBadge }}</span>
+                </div>
+                <sc-if value="{{ showDaily }}" hint-placeholder-val="{{ true }}">
+                  <div style="margin-top:20px;display:flex;flex-direction:column;gap:11px">
+                    <sc-for list="{{ funnel }}" as="f" hint-placeholder-count="5">
+                      <div>
+                        <div style="display:flex;justify-content:space-between;font-size:12.5px;color:#6d6862"><span>{{ f.stage }}<span style="{{ f.tagStyle }}">{{ f.tag }}</span></span><span class="num" style="color:#22201d">{{ f.value }}</span></div>
+                        <div style="margin-top:5px;height:14px;border-radius:4px;background:#f2eee7;overflow:hidden"><div style="{{ f.barStyle }}"></div></div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ showWeekly }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:20px;display:flex;flex-direction:column;gap:9px">
+                    <sc-for list="{{ previewWeeks }}" as="w" hint-placeholder-count="8">
+                      <div style="display:flex;align-items:center;gap:10px">
+                        <span class="num" style="width:36px;flex:none;font-size:11px;color:#6d6862">{{ w.label }}</span>
+                        <div style="flex:1;height:13px;border-radius:4px;background:#f2eee7;overflow:hidden"><div style="{{ w.barStyle }}"></div></div>
+                        <span class="num" style="width:48px;flex:none;font-size:11.5px;text-align:right">{{ w.value }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ showApprove }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:16px;display:flex;align-items:center;gap:10px;background:rgba(154,98,18,.07);border:1px solid rgba(154,98,18,.28);border-radius:11px;padding:9px 12px">
+                    <span style="font-size:12px;color:#3d3a35">Verified to the rupee against the metric layer. Looks correct?</span>
+                    <div style="margin-left:auto;display:flex;gap:7px;flex:none">
+                      <button onClick="{{ applyToBoard }}" style="border:1px solid #1f6b4f;background:#1f6b4f;color:#f7f4ef;border-radius:9px;font:inherit;font-size:12px;padding:6px 12px;cursor:pointer">Approve</button>
+                      <button onClick="{{ discard }}" style="border:1px solid #d3cbbd;background:#fffdf9;border-radius:9px;font:inherit;font-size:12px;color:#6d6862;padding:6px 11px;cursor:pointer">Discard</button>
+                    </div>
+                  </div>
+                </sc-if>
+                <div style="margin-top:18px;border-top:1px solid #e7e1d6;padding-top:10px;font-size:11px;color:#a29c93;line-height:1.5">Sessions, carts and checkouts are sample data — analytics is not wired yet. Munim will not narrate them as insight.</div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isBoard }}" hint-placeholder-val="{{ true }}">
+            <div>
+              <h2 style="margin:0;font-size:22px;font-weight:600;letter-spacing:-.02em">Web funnel</h2>
+              <p style="margin:6px 0 0;font-size:12.5px;color:#6d6862;max-width:560px">Where online demand leaks between reach and a paid order.</p>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin-top:16px">
+                <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+                  <div style="background:#fffdf9;border:1px solid #e7e1d6;border-radius:13px;padding:12px 13px;box-shadow:0 1px 2px rgba(34,32,29,.05)">
+                    <div style="font-size:10.5px;color:#a29c93">{{ k.label }}</div>
+                    <div class="num" style="font-size:21px;margin-top:3px;letter-spacing:-.01em">{{ k.value }}</div>
+                    <div style="{{ k.deltaStyle }}">{{ k.delta }}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px;margin-top:12px">
+                <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="6">
+                  <div style="{{ t.cardStyle }}">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+                      <div style="min-width:0">
+                        <div style="font-size:13.5px;font-weight:600">{{ t.title }}</div>
+                        <div style="font-size:11px;color:#a29c93;margin-top:2px">{{ t.meta }}</div>
+                      </div>
+                      <button onClick="{{ t.edit }}" title="Edit with Munim" style="{{ t.editStyle }}" style-hover="background:rgba(179,39,27,.09);border-color:#b3271b"><svg viewBox="0 0 64 64" width="13" height="13"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg></button>
+                    </div>
+                    <div style="margin-top:12px;display:flex;flex-direction:column;gap:7px">
+                      <sc-for list="{{ t.rows }}" as="r" hint-placeholder-count="4">
+                        <div>
+                          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#6d6862"><span>{{ r.k }}</span><span class="num" style="color:#22201d">{{ r.v }}</span></div>
+                          <div style="margin-top:4px;height:8px;border-radius:3px;background:#f2eee7;overflow:hidden"><div style="{{ r.barStyle }}"></div></div>
+                        </div>
+                      </sc-for>
+                    </div>
+                    <div style="{{ t.sampleStyle }}">{{ t.sample }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+
+      <sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
+        <div style="{{ dockStyle }}">
+          <div style="display:flex;align-items:center;gap:9px;padding:13px 14px 11px;border-bottom:1px solid #e7e1d6">
+            <span style="width:22px;height:22px;border-radius:7px;background:#f7f4ef;border:1px solid #e7e1d6;color:#b3271b;display:grid;place-items:center"><svg viewBox="0 0 64 64" width="14" height="14"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg></span>
+            <div style="font-size:13px;font-weight:600">Ask Munim</div>
+            <div style="margin-left:auto;display:flex;gap:5px;align-items:center">
+              <button onClick="{{ toggleHist }}" title="Conversation history" style="border:0;background:none;border-radius:7px;width:26px;height:24px;cursor:pointer;color:#6d6862;display:grid;place-items:center" style-hover="background:rgba(34,32,29,.06)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2" stroke-linecap="round"></path></svg></button>
+              <button onClick="{{ toggleMenu }}" title="More" style="border:0;background:none;border-radius:7px;width:26px;height:24px;cursor:pointer;color:#6d6862;font-size:14px;letter-spacing:1px" style-hover="background:rgba(34,32,29,.06)">⋮</button>
+              <button onClick="{{ close }}" style="border:0;background:none;border-radius:7px;font:inherit;font-size:12px;color:#6d6862;width:26px;height:24px;cursor:pointer;line-height:1" style-hover="background:rgba(34,32,29,.06)">✕</button>
+            </div>
+          </div>
+
+          <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:44px;right:10px;z-index:6;background:#fffdf9;border:1px solid #d3cbbd;border-radius:11px;box-shadow:0 12px 30px rgba(34,32,29,.16);padding:5px;min-width:200px;display:flex;flex-direction:column">
+              <button style="border:0;background:none;font:inherit;font-size:12.5px;color:#22201d;text-align:left;padding:7px 10px;border-radius:8px;cursor:pointer" style-hover="background:rgba(34,32,29,.05)">Instructions for this board…</button>
+              <button style="border:0;background:none;font:inherit;font-size:12.5px;color:#22201d;text-align:left;padding:7px 10px;border-radius:8px;cursor:pointer" style-hover="background:rgba(34,32,29,.05)">Download transcript</button>
+              <div style="height:1px;background:#e7e1d6;margin:4px 6px"></div>
+              <button style="border:0;background:none;font:inherit;font-size:12.5px;color:#22201d;text-align:left;padding:7px 10px;border-radius:8px;cursor:pointer" style-hover="background:rgba(34,32,29,.05)">Summarize &amp; clear thread</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ histOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:44px;right:10px;left:10px;z-index:6;background:#fffdf9;border:1px solid #d3cbbd;border-radius:11px;box-shadow:0 12px 30px rgba(34,32,29,.16);padding:6px;display:flex;flex-direction:column;gap:2px">
+              <div style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#a29c93;padding:5px 9px 3px">This board's conversations</div>
+              <sc-for list="{{ histThreads }}" as="h" hint-placeholder-count="3">
+                <button style="border:0;background:none;font:inherit;text-align:left;padding:7px 9px;border-radius:8px;cursor:pointer;display:flex;gap:8px;align-items:baseline" style-hover="background:rgba(34,32,29,.05)">
+                  <span style="flex:1;min-width:0;font-size:12.5px;color:#22201d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.title }}</span>
+                  <span class="num" style="font-size:10.5px;color:#a29c93;flex:none">{{ h.age }}</span>
+                </button>
+              </sc-for>
+              <div style="font-size:10.5px;color:#a29c93;padding:5px 9px 4px;border-top:1px solid #e7e1d6;margin-top:3px">Threads older than 30 days are summarized into board memory, then archived.</div>
+            </div>
+          </sc-if>
+
+          <div style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:14px 14px 6px;display:flex;flex-direction:column;gap:12px">
+            <div style="flex:none;background:#f2eee7;border:1px solid #e7e1d6;border-radius:11px;padding:8px 10px">
+              <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#6d6862">
+                <span style="width:6px;height:6px;border-radius:50%;background:#b3271b;display:block;flex:none"></span>
+                In context: <strong style="font-weight:600">{{ contextTile }}</strong>
+              </div>
+              <div style="font-size:10.5px;color:#a29c93;margin-top:3px;line-height:1.5">Munim can see this page in full — Web funnel board, 6 tiles, online channel only, snapshot 08:04, spec v4 — plus its metric definitions. Board edits and open data questions both work here.</div>
+            </div>
+
+            <div style="flex:none;display:flex;align-items:center;gap:8px;font-size:11px;color:#9a6212;background:rgba(154,98,18,.07);border:1px solid rgba(154,98,18,.25);border-radius:9px;padding:7px 10px;line-height:1.45">
+              <span style="flex:1">This thread spans 14 days. Turns older than 7 days were folded into a summary to keep Munim fast.</span>
+              <button style="flex:none;border:1px solid rgba(154,98,18,.4);background:#fffdf9;border-radius:8px;font:inherit;font-size:11px;color:#9a6212;padding:4px 9px;cursor:pointer">Summarize &amp; continue</button>
+            </div>
+
+            <div style="flex:none;align-self:flex-end;max-width:88%;background:#22201d;color:#f7f4ef;border-radius:12px 12px 4px 12px;padding:9px 12px;font-size:12.5px;line-height:1.5">Make the funnel tile weekly, and drop checkouts.</div>
+
+            <div style="flex:none;max-width:92%;font-size:12.5px;line-height:1.55;color:#3d3a35">Two ops. Dropping a stage is cosmetic and is already applied. The grain change is structural — I'll recompute it, verify the numbers, and show you the tile here first. The board doesn't change until you apply.</div>
+
+            <sc-if value="{{ editPending }}" hint-placeholder-val="{{ true }}">
+              <div style="flex:none;border:1px solid #d3cbbd;border-radius:12px;background:#fffdf9;overflow:hidden">
+                <div style="padding:10px 12px;border-bottom:1px solid #e7e1d6;display:flex;justify-content:space-between;align-items:center">
+                  <span style="font-size:11.5px;font-weight:600">Proposed edit · structural</span>
+                  <span style="font-size:10px;color:#9a6212;background:rgba(154,98,18,.1);border-radius:5px;padding:2px 6px;white-space:nowrap">not yet verified</span>
+                </div>
+                <div style="padding:10px 12px;display:flex;flex-direction:column;gap:7px;font-size:11.5px">
+                  <div style="display:flex;justify-content:space-between;gap:10px"><span style="color:#6d6862">Grain</span><span style="white-space:nowrap"><s style="color:#a29c93">daily</s> → <strong style="font-weight:600">weekly</strong></span></div>
+                  <div style="display:flex;justify-content:space-between;gap:10px"><span style="color:#6d6862">Window</span><span style="white-space:nowrap">last 7d → <strong style="font-weight:600">last 8 weeks</strong></span></div>
+                  <div style="display:flex;justify-content:space-between;gap:10px"><span style="color:#6d6862">Baseline</span><span style="white-space:nowrap">trailing 30d avg</span></div>
+                </div>
+                <div style="padding:9px 12px 11px;display:flex;gap:7px;border-top:1px solid #e7e1d6">
+                  <button onClick="{{ verify }}" style="flex:1;border:1px solid #22201d;background:#22201d;color:#f7f4ef;border-radius:9px;font:inherit;font-size:12px;padding:6px 10px;cursor:pointer">Verify &amp; preview</button>
+                  <button style="border:1px solid #d3cbbd;background:#fffdf9;border-radius:9px;font:inherit;font-size:12px;color:#6d6862;padding:6px 11px;cursor:pointer">Discard</button>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ editPreviewed }}" hint-placeholder-val="{{ false }}">
+              <div style="flex:none;display:flex;align-items:center;gap:8px;font-size:11.5px;color:#9a6212;background:rgba(154,98,18,.08);border:1px solid rgba(154,98,18,.25);border-radius:9px;padding:7px 10px">
+                <span>✓ Verified — previewing on the tile. Approve it there.</span>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ editApplied }}" hint-placeholder-val="{{ false }}">
+              <div style="flex:none;display:flex;align-items:center;gap:8px;font-size:11.5px;color:#1f6b4f;background:rgba(31,107,79,.08);border:1px solid rgba(31,107,79,.2);border-radius:9px;padding:7px 10px">
+                <span>Funnel tile is now weekly · spec v4 → v5. Say "undo that" to move back a version.</span>
+                <button onClick="{{ resetFlow }}" style="margin-left:auto;flex:none;border:0;background:none;font:inherit;font-size:11px;color:#6d6862;text-decoration:underline;cursor:pointer;padding:0">Run the flow again</button>
+              </div>
+            </sc-if>
+
+            <div style="flex:none;display:flex;align-items:center;gap:8px;font-size:11.5px;color:#1f6b4f;background:rgba(31,107,79,.08);border:1px solid rgba(31,107,79,.2);border-radius:9px;padding:7px 10px">
+              <span>Checkouts stage removed</span>
+              <button style="margin-left:auto;border:0;background:none;font:inherit;font-size:11.5px;color:#1f6b4f;text-decoration:underline;cursor:pointer;padding:0">Undo</button>
+            </div>
+          </div>
+
+          <div style="padding:9px 12px 12px;border-top:1px solid #e7e1d6;background:#fffdf9">
+            <div style="display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;letter-spacing:.04em;color:#a29c93;margin-bottom:6px">
+              <svg viewBox="0 0 64 64" width="10" height="10" style="color:#b3271b"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg>
+              CHANGES MUNIM SUGGESTS FOR THIS BOARD
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px">
+              <span style="font-size:12px;color:#6d6862;border:1px solid #d3cbbd;border-radius:20px;padding:4px 11px;cursor:pointer" style-hover="border-color:#b3271b;color:#b3271b">Make the funnel tile weekly</span>
+              <span style="font-size:12px;color:#6d6862;border:1px solid #d3cbbd;border-radius:20px;padding:4px 11px;cursor:pointer" style-hover="border-color:#b3271b;color:#b3271b">Add a repeat-buyers tile</span>
+              <span style="font-size:12px;color:#6d6862;border:1px solid #d3cbbd;border-radius:20px;padding:4px 11px;cursor:pointer" style-hover="border-color:#b3271b;color:#b3271b">Move campaign split up — it's your fastest-moving number</span>
+            </div>
+            <div style="border:1px solid #d3cbbd;border-radius:14px;background:#f7f4ef;padding:10px 12px 8px">
+              <div style="font-size:13.5px;color:#a29c93;line-height:22px;min-height:22px">{{ composerHint }}</div>
+              <div style="display:flex;align-items:center;gap:6px;margin-top:7px">
+                <button title="Add files, tiles, or context" style="border:0;background:none;border-radius:8px;width:26px;height:26px;cursor:pointer;color:#6d6862;font-size:16px;line-height:1" style-hover="background:rgba(34,32,29,.06)">+</button>
+                <button title="Dictate" style="border:0;background:none;border-radius:8px;width:26px;height:26px;cursor:pointer;color:#6d6862;display:grid;place-items:center" style-hover="background:rgba(34,32,29,.06)"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke-linecap="round"></path></svg></button>
+                <span style="margin-left:auto;width:26px;height:26px;border-radius:9px;background:#22201d;color:#f7f4ef;display:grid;place-items:center;font-size:12px">↑</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ closed }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ openDock }}" style="position:absolute;right:20px;bottom:20px;display:flex;align-items:center;gap:9px;border:1px solid #d3cbbd;background:#fffdf9;border-radius:24px;padding:8px 14px 8px 9px;cursor:pointer;font:inherit;box-shadow:0 8px 22px rgba(34,32,29,.14);animation:pulseRing 3.2s ease-out infinite">
+          <span style="width:30px;height:30px;border-radius:50%;background:#f7f4ef;border:1px solid #e7e1d6;color:#b3271b;display:grid;place-items:center"><svg viewBox="0 0 64 64" width="17" height="17"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg></span>
+          <span style="font-size:12.5px;color:#22201d">Ask Munim</span>
+          <span style="font-size:10.5px;color:#b3271b;background:rgba(179,39,27,.1);border-radius:20px;padding:2px 7px">2</span>
+        </button>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:22px">
+    <div style="background:#fffdf9;border:1px solid #e7e1d6;border-radius:13px;padding:14px 15px">
+      <div style="font-size:12.5px;font-weight:600">Reflow — the dock owns a rail</div>
+      <p style="margin:6px 0 0;font-size:11.5px;color:#6d6862;line-height:1.55">The board grid is <span class="num">auto-fit minmax(330px)</span>, so it steps 3→2→1 columns instead of squashing. Nothing overlaps the board; the tiles just get shorter rows. Best for long editing sessions.</p>
+    </div>
+    <div style="background:#fffdf9;border:1px solid #e7e1d6;border-radius:13px;padding:14px 15px">
+      <div style="font-size:12.5px;font-weight:600">Overlay — the board never moves</div>
+      <p style="margin:6px 0 0;font-size:11.5px;color:#6d6862;line-height:1.55">Panel floats above the right gutter with a shadow; layout is untouched, so nothing re-tiles mid-thought. Costs you the tiles underneath — fine for a quick ask, wrong for a long edit.</p>
+    </div>
+    <div style="background:#fffdf9;border:1px solid #e7e1d6;border-radius:13px;padding:14px 15px">
+      <div style="font-size:12.5px;font-weight:600">Focus — one tile, full size</div>
+      <p style="margin:6px 0 0;font-size:11.5px;color:#6d6862;line-height:1.55">Editing a single tile collapses the rest to a rail. The tile stays at its real size next to the chat, which is the only mode where you can actually judge the change you asked for.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:26px">
+    <div style="font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#a29c93">Launcher, closed</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;align-items:flex-start">
+      <div style="background:#f7f4ef;border:1px solid #e7e1d6;border-radius:13px;padding:16px;min-width:200px;display:flex;flex-direction:column;align-items:flex-end;gap:12px">
+        <div style="width:100%;font-size:11px;color:#6d6862">Idle — icon only</div>
+        <div style="display:flex;align-items:center;border:1px solid #d3cbbd;background:#fffdf9;border-radius:24px;padding:8px;box-shadow:0 8px 22px rgba(34,32,29,.12)">
+          <span style="width:30px;height:30px;border-radius:50%;background:#f7f4ef;border:1px solid #e7e1d6;color:#b3271b;display:grid;place-items:center"><svg viewBox="0 0 64 64" width="17" height="17"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg></span>
+        </div>
+      </div>
+      <div style="background:#f7f4ef;border:1px solid #e7e1d6;border-radius:13px;padding:16px;min-width:200px;display:flex;flex-direction:column;align-items:flex-end;gap:12px">
+        <div style="width:100%;font-size:11px;color:#6d6862">Default — labelled</div>
+        <div style="display:flex;align-items:center;gap:9px;border:1px solid #d3cbbd;background:#fffdf9;border-radius:24px;padding:8px 14px 8px 9px;box-shadow:0 8px 22px rgba(34,32,29,.12)">
+          <span style="width:30px;height:30px;border-radius:50%;background:#f7f4ef;border:1px solid #e7e1d6;color:#b3271b;display:grid;place-items:center;flex:none"><svg viewBox="0 0 64 64" width="17" height="17"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg></span>
+          <span style="font-size:12.5px;white-space:nowrap">Ask Munim</span>
+        </div>
+      </div>
+      <div style="background:#f7f4ef;border:1px solid #e7e1d6;border-radius:13px;padding:16px;min-width:200px;display:flex;flex-direction:column;align-items:flex-end;gap:12px">
+        <div style="width:100%;font-size:11px;color:#6d6862">Has something to say</div>
+        <div style="display:flex;align-items:center;gap:9px;border:1px solid #d3cbbd;background:#fffdf9;border-radius:24px;padding:8px 14px 8px 9px;box-shadow:0 8px 22px rgba(34,32,29,.12)">
+          <span style="width:30px;height:30px;border-radius:50%;background:#f7f4ef;border:1px solid #e7e1d6;color:#b3271b;display:grid;place-items:center;flex:none"><svg viewBox="0 0 64 64" width="17" height="17"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg></span>
+          <span style="font-size:12.5px;white-space:nowrap">2 things need you</span>
+          <span style="width:7px;height:7px;border-radius:50%;background:#b3271b;flex:none"></span>
+        </div>
+      </div>
+      <div style="background:#f7f4ef;border:1px solid #e7e1d6;border-radius:13px;padding:16px;min-width:200px;display:flex;flex-direction:column;align-items:flex-end;gap:12px">
+        <div style="width:100%;font-size:11px;color:#6d6862">Tile in context</div>
+        <div style="display:flex;align-items:center;gap:9px;border:1px solid #d3cbbd;background:#fffdf9;border-radius:24px;padding:8px 14px 8px 9px;box-shadow:0 8px 22px rgba(34,32,29,.12)">
+          <span style="width:30px;height:30px;border-radius:50%;background:#f7f4ef;border:1px solid #e7e1d6;color:#b3271b;display:grid;place-items:center;flex:none"><svg viewBox="0 0 64 64" width="17" height="17"><circle cx="32" cy="15.5" r="6" fill="none" stroke="currentColor" stroke-width="3.4"></circle><path d="M18 27.5h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M21 33.5h22l-3 17.5a4 4 0 0 1-3.9 3h-8.2a4 4 0 0 1-3.9-3z" fill="currentColor"></path></svg></span>
+          <span style="font-size:12.5px;white-space:nowrap">Edit “Web funnel”</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1500,&quot;height&quot;:1400},&quot;dockWidth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:380,&quot;min&quot;:300,&quot;max&quot;:480,&quot;step&quot;:10,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;}}">
+const C={ink:'#22201d',mut:'#6d6862',mut2:'#a29c93',rule:'#e7e1d6',rule2:'#d3cbbd',acc:'#b3271b',pos:'#1f6b4f',surf:'#fffdf9'};
+
+class Component extends DCLogic {
+  state={mode:'reflow',open:true,focusTile:'Web funnel · reach → orders',editStep:'pending',menuOpen:false,histOpen:false};
+
+  mk(list){return list;}
+
+  renderVals(){
+    const {mode,open}=this.state;
+    const dockW=this.props.dockWidth??380;
+    const isFocus=open&&mode==='focus';
+    const push=open&&mode!=='overlay';
+
+    const modes=[['reflow','Reflow'],['overlay','Overlay'],['focus','Focus']].map(([id,label])=>({
+      label,pick:()=>this.setState({mode:id,open:true}),
+      btnStyle:`border:1px solid ${mode===id?C.ink:'transparent'};background:${mode===id?C.ink:'transparent'};color:${mode===id?'#f7f4ef':C.mut};border-radius:8px;font:inherit;font-size:12px;padding:5px 11px;cursor:pointer`
+    }));
+
+    const kpis=[
+      {label:'Web net sales',value:'₹14.2L',delta:'+8.0% vs past 7d',pos:true},
+      {label:'Web orders',value:'1,284',delta:'+3.1% vs past 7d',pos:true},
+      {label:'Web AOV',value:'₹1,106',delta:'−2.4% vs past 7d',pos:false},
+      {label:'Funnel conversion',value:'1.9%',delta:'sample — not captured',pos:null}
+    ].map(k=>({...k,deltaStyle:`font-size:10.5px;margin-top:3px;color:${k.pos===null?C.mut2:k.pos?C.pos:C.acc};${k.pos===null?'font-style:italic':''}`}));
+
+    const bar=(pct,color)=>`height:100%;width:${pct}%;background:${color};border-radius:3px`;
+    const tileDefs=[
+      {title:'Web funnel · reach → orders',meta:'Stage counts · last 7d',rows:[['Reach','412K',100],['Sessions','38.4K',42],['Carts','6.1K',20],['Orders','1,284',9]],sample:'Sessions and carts are sample data'},
+      {title:'Web vs stores',meta:'Sales · last 7d / MTD',rows:[['Web','₹14.2L',34],['Retail','₹41.8L',100],['Web share','25.4%',25]]},
+      {title:'Campaign-attributed orders',meta:'Organic vs campaign · last 7d',rows:[['Organic','741',58],['Campaign','543',42]]},
+      {title:'Reach vs web orders',meta:'Weekly overlay · 8 weeks',rows:[['W31','1,102',72],['W32','1,190',78],['W33','1,284',84]]},
+      {title:'Top landing categories',meta:'Sessions → orders · last 7d',rows:[['Sarees','412',100],['Kurtas','288',70],['Lehenga','131',32]]},
+      {title:'Payment drop-off',meta:'Failed vs paid · last 7d',rows:[['Paid','1,284',92],['Failed','112',8]]}
+    ];
+    const applied=this.state.editStep==='applied';
+    const tiles=tileDefs.map(t=>{
+      const active=isFocus&&t.title===this.state.focusTile;
+      const isFunnel=t.title==='Web funnel · reach → orders';
+      const meta=isFunnel&&applied?'Orders per week · last 8 weeks':t.meta;
+      const rows=isFunnel&&applied?[['W30','1,096',82],['W31','1,190',89],['W32','1,241',93],['W33','1,284',96]]:t.rows;
+      return {
+        title:t.title,meta,sample:t.sample||'',
+        cardStyle:`background:${C.surf};border:1px solid ${active?'rgba(179,39,27,.45)':C.rule};border-radius:14px;padding:14px 15px;box-shadow:0 1px 2px rgba(34,32,29,.05)`,
+        editStyle:`flex:none;width:26px;height:26px;border:1px solid ${C.rule2};background:#f7f4ef;border-radius:50%;font:inherit;color:${C.acc};cursor:pointer;display:grid;place-items:center;transition:all .15s ease`,
+        edit:()=>this.setState({mode:'focus',open:true,focusTile:t.title}),
+        sampleStyle:t.sample?`margin-top:11px;border-top:1px solid ${C.rule};padding-top:8px;font-size:10px;color:${C.mut2};font-style:italic`:'display:none',
+        rows:rows.map(([k,v,p])=>({k,v,barStyle:bar(p,k==='Sessions'||k==='Carts'?'#d3cbbd':C.ink)}))
+      };
+    });
+
+    const funnel=[['Reach','412,000',100,''],['Sessions','38,400',42,'SAMPLE'],['Carts','6,120',20,'SAMPLE'],['Orders','1,284',9,'']]
+      .map(([stage,value,p,tag])=>({stage,value,tag,
+        tagStyle:tag?`margin-left:7px;font-size:9px;letter-spacing:.08em;color:#9a6212;background:rgba(154,98,18,.12);border-radius:4px;padding:2px 5px`:'display:none',
+        barStyle:bar(p,tag?'#d3cbbd':C.ink)}));
+
+    const thumbs=tileDefs.map(t=>({
+      title:t.title,pick:()=>this.setState({focusTile:t.title}),
+      style:`border:1px solid ${t.title===this.state.focusTile?C.ink:C.rule};background:${C.surf};border-radius:9px;padding:8px;cursor:pointer;font:inherit;color:${C.ink};text-align:left`
+    }));
+
+    return {
+      modes,kpis,tiles,funnel,thumbs,
+      open,closed:!open,isFocus,isBoard:!isFocus,
+      contextTile:isFocus?this.state.focusTile:'Whole board',
+      modeLabel:{reflow:'Reflow',overlay:'Overlay',focus:'Focus'}[mode],
+      cycleMode:()=>this.setState(s=>({mode:{reflow:'overlay',overlay:'focus',focus:'reflow'}[s.mode]})),
+      close:()=>this.setState({open:false}),
+      openDock:()=>this.setState({open:true}),
+      editPending:this.state.editStep==='pending',
+      editPreviewed:this.state.editStep==='previewed',
+      editApplied:this.state.editStep==='applied',
+      verify:()=>this.setState({editStep:'previewed',mode:'focus',open:true}),
+      applyToBoard:()=>this.setState({editStep:'applied'}),
+      discard:()=>this.setState({editStep:'pending'}),
+      doneFocus:()=>this.setState({mode:'reflow'}),
+      resetFlow:()=>this.setState({editStep:'pending',mode:'reflow',focusTile:'Web funnel · reach → orders'}),
+      menuOpen:this.state.menuOpen,histOpen:this.state.histOpen,
+      toggleMenu:()=>this.setState(s=>({menuOpen:!s.menuOpen,histOpen:false})),
+      toggleHist:()=>this.setState(s=>({histOpen:!s.histOpen,menuOpen:false})),
+      histThreads:[{title:'Weekly grain on the funnel tile',age:'today'},{title:'Why did web AOV drop after the drop?',age:'2d'},{title:'Built this board (plan → v1)',age:'9d'}],
+      composerHint:this.state.editStep==='applied'?'Reply, or /skillify to save this edit as a reusable skill':'Describe a change to this board, or ask it anything…',
+      focusMeta:this.state.editStep==='pending'?'Stage counts · last 7d · daily grain':'Orders per week · last 8 weeks · vs trailing 30d avg',
+      showDaily:this.state.editStep==='pending'||this.state.focusTile!=='Web funnel · reach → orders',
+      showWeekly:this.state.editStep!=='pending'&&this.state.focusTile==='Web funnel · reach → orders',
+      showApprove:this.state.editStep==='previewed'&&this.state.focusTile==='Web funnel · reach → orders',
+      tileBadge:{pending:'Editing',previewed:'Preview · not on the board',applied:'Applied · spec v5'}[this.state.editStep],
+      tileBadgeStyle:`flex:none;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;${
+        {pending:'color:#b3271b;background:rgba(179,39,27,.09)',previewed:'color:#9a6212;background:rgba(154,98,18,.12)',applied:'color:#1f6b4f;background:rgba(31,107,79,.1)'}[this.state.editStep]}`,
+      previewWeeks:[['W26','1,041',78],['W27','988',74],['W28','1,102',82],['W29','1,163',87],['W30','1,096',82],['W31','1,190',89],['W32','1,241',93],['W33','1,284',96]].map(([label,value,p])=>({label,value,barStyle:bar(p,C.ink)})),
+      boardPaneStyle:`flex:1;min-width:0;overflow:auto;transition:padding .28s ease;padding-right:${mode==='overlay'&&open?dockW+16:0}px`,
+      boardInnerStyle:`padding:18px 20px 26px;min-height:100%;${isFocus?'height:100%':''}`,
+      dockStyle:mode==='overlay'&&open
+        ? `position:absolute;top:12px;right:12px;bottom:12px;width:${dockW}px;display:flex;flex-direction:column;background:${C.surf};border:1px solid ${C.rule2};border-radius:14px;box-shadow:0 18px 44px rgba(34,32,29,.22)`
+        : `position:relative;width:${dockW}px;flex:none;display:flex;flex-direction:column;background:${C.surf};border-left:1px solid ${C.rule2}`
+    };
+  }
+}
+
+</script>
+</body>
+</html>

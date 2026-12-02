@@ -1,0 +1,242 @@
+{
+ "forecast/network?horizon=forward": {
+  "bytes": 9062,
+  "sha256": "71e787428fc072c6799ee1a0e618e28df47291a4239ac1f2c8f84feda50ae120",
+  "status": 200
+ },
+ "forecast/stores?horizon=all": {
+  "bytes": 1843437,
+  "sha256": "257c91d2823874d2a8e82ae016a711b0e2d18962d6154e0ceb4d49e6c75ac4a1",
+  "status": 200
+ },
+ "hourly/today?nowHour=16": {
+  "bytes": 7682,
+  "sha256": "b43116092342d3deabcb2ca5fd03db09781230831ed93185707851dab8f6d1c7",
+  "status": 200
+ },
+ "inputs/scorecard?days=7": {
+  "bytes": 17906,
+  "sha256": "e58b25d54b2ed756fb25077bbb3c2a33c8234f8ce00f0678ef3a31ff3f9dd4c9",
+  "status": 200
+ },
+ "inventory/ageing-gmroi": {
+  "bytes": 5006,
+  "sha256": "2173a79ac491e9133643707895c79620c1b63ce0b822a3e7b148fe74f0b86c7c",
+  "status": 200
+ },
+ "inventory/cover": {
+  "bytes": 45156,
+  "sha256": "d8ef5225ef066c77e6bcb567f1851e98833de4bb9bcd8e0c01e124574fb035f4",
+  "status": 200
+ },
+ "inventory/dead-stock": {
+  "bytes": 27299,
+  "sha256": "7767c2a9a1fc52ab2adb4d9abba2e22a45578cb911cf44e3be12093b132fc7c0",
+  "status": 200
+ },
+ "inventory/index?salesWindow=15": {
+  "bytes": 1470,
+  "sha256": "d10914f8110e76c7f848b5d3658527ee8f0803d9772195f70e8b1d9fef8b6355",
+  "status": 200
+ },
+ "inventory/index?salesWindow=30": {
+  "bytes": 1473,
+  "sha256": "6ad8699c893479cdb7b9dc85c6fafa692e9add47e3af07b629494642f62536eb",
+  "status": 200
+ },
+ "inventory/index?salesWindow=7": {
+  "bytes": 1468,
+  "sha256": "a0b95e064b21773cae072026a720095c775ab0589d3d3e8ccc5ade91a8da03c9",
+  "status": 200
+ },
+ "inventory/scorecard": {
+  "bytes": 2090,
+  "sha256": "4cad2f25fd6b3bedaf6e270f3cc572e0c5342e338709844f1dcac474cf02d28b",
+  "status": 200
+ },
+ "inventory/stat-band": {
+  "bytes": 521,
+  "sha256": "b24649d230e7456de4a20d282feb2af0f1d9c053ab0d341dc548b6441a7f35a1",
+  "status": 200
+ },
+ "inventory/stockouts?section=all": {
+  "bytes": 20947,
+  "sha256": "aec1829b9889ffefa40c29a17a84511f206380dcdd29d8882ea2b21e0b11a07d",
+  "status": 200
+ },
+ "inventory/stockouts?section=out": {
+  "bytes": 914,
+  "sha256": "eb3b0f5bcd96082ad50cd498fb059648a61363b49d4073ac7ab02cad2f50cf45",
+  "status": 200
+ },
+ "inventory/stockouts?section=thin": {
+  "bytes": 20114,
+  "sha256": "e836ded46b37fa6c6f0be52657572a7f5a634fdc185a41f538a9adbeb4dcbb3a",
+  "status": 200
+ },
+ "inventory/summary?limit=20": {
+  "bytes": 3069,
+  "sha256": "ba856f74b75bc61388c9119d087c45fa339235409e074e98c5d01be03345f064",
+  "status": 200
+ },
+ "inventory/transfers?page=1&page_size=200": {
+  "bytes": 3933,
+  "sha256": "5e4682581ff2efc7d2b6f40085fc691d463757b3408c661036d5768bf9a2429f",
+  "status": 200
+ },
+ "meta": {
+  "bytes": 1598,
+  "sha256": "ee9b27565830dd597844bd822f1470d343b5a5862f563de4deee0ce7d486a388",
+  "status": 200
+ },
+ "product/attributes": {
+  "bytes": 69953,
+  "sha256": "b7d689ed359f45a57e415fa452e149fd04f2a4389102ce23438b279fc807e4c1",
+  "status": 200
+ },
+ "product/catalog": {
+  "bytes": 8931,
+  "sha256": "db09877ac2545f653513b9d3f43bab79bc3d6651466daed752c5a27807513484",
+  "status": 200
+ },
+ "product/demand-calendar": {
+  "bytes": 11561,
+  "sha256": "12a8e670d10fb831b60ab8db1aaacc3652c36f9468a937e91eea362150d6d59d",
+  "status": 200
+ },
+ "product/exceptions": {
+  "bytes": 453,
+  "sha256": "b90101c5ee8cf7512b8f88da5d51f8583b8ccf7a15041636e6382afb81d8e8d0",
+  "status": 200
+ },
+ "product/sku-maturity": {
+  "bytes": 5907,
+  "sha256": "8230e597f48627dcb930b2c05c464342e772c780318723fc3ce4f193e976dcfe",
+  "status": 200
+ },
+ "product/top-sellers": {
+  "bytes": 189256,
+  "sha256": "5a7f7d8e6893982516eeed681635a6a3c8c4fbd4f8c34f90d6c9e8a04e581f39",
+  "status": 200
+ },
+ "product/winners-losers": {
+  "bytes": 49032,
+  "sha256": "1d0b37e51208f9e464f0b937bf7c41b5e8b20b49fd8581b1380f34ad2398e11f",
+  "status": 200
+ },
+ "products/movers?channel=all&rankDays=30&limit=8": {
+  "bytes": 74748,
+  "sha256": "fdd93597b60ef1c6fa773a202ed0a70dda33a871c6b08cf161244e28b4815fb2",
+  "status": 200
+ },
+ "products/status?nowHour=16": {
+  "bytes": 2572,
+  "sha256": "f3e75dbe7f3d10e9cee97bd8d22a1416a7ac2eafc4729a3196e2358280548dc7",
+  "status": 200
+ },
+ "sales/categories?days=65": {
+  "bytes": 163509,
+  "sha256": "1c27e039d8c49524171acda0df72d81b5b31304a8c41736b4a91e5c62b4f7308",
+  "status": 200
+ },
+ "targets": {
+  "bytes": 11486,
+  "sha256": "aad4c2e31370f4edfc4eff83849b4080d29b5b622fedc427489d8976dee7abdc",
+  "status": 200
+ },
+ "trading/day?grain=channel": {
+  "bytes": 393855,
+  "sha256": "89694ac75fb3fddde2132b61b8906b1079c165e41761d71f3469283128d43d61",
+  "status": 200
+ },
+ "trading/day?grain=network": {
+  "bytes": 200918,
+  "sha256": "6b590ccf565fd51ec354331335c5d0f7ab7876dcbae4c3336efa39fd2880645d",
+  "status": 200
+ },
+ "trading/day?grain=store": {
+  "bytes": 2296327,
+  "sha256": "a9731ecfc200b03e13b787829ac714b5a7643b56e500722033d1401c5a429883",
+  "status": 200
+ },
+ "trading/hour": {
+  "bytes": 1093,
+  "sha256": "681460173a1eaa790e3702067ad19e0971d6a054fb4b22c885039ca9b4ca6b79",
+  "status": 200
+ },
+ "web-flow/journeys": {
+  "bytes": 5234,
+  "sha256": "1b3840c2cb56272bb409ebcdd3dd879c24ea885615dbb73afb78de8937dde14d",
+  "status": 200
+ },
+ "web-flow/journeys?days=14": {
+  "bytes": 5268,
+  "sha256": "e08d136c29ee331ce5f16253a6d4fccb9697d29db6d48accb4815d084bfce082",
+  "status": 200
+ },
+ "web-flow/journeys?days=28": {
+  "bytes": 5273,
+  "sha256": "3a6ef5a5f5cf04b2d148197254eea9307f902a057ee2004fcccb28fa8c95a760",
+  "status": 200
+ },
+ "web-flow/journeys?days=7": {
+  "bytes": 5234,
+  "sha256": "1b3840c2cb56272bb409ebcdd3dd879c24ea885615dbb73afb78de8937dde14d",
+  "status": 200
+ },
+ "web-flow/mobile-experience": {
+  "bytes": 972,
+  "sha256": "c11e3f3e287a39b49cc9abe84fff75405c0cb492d25c9b73fda7264046be6e3b",
+  "status": 200
+ },
+ "web-flow/payment-funnel": {
+  "bytes": 1913,
+  "sha256": "8c69e23e45f512dc3a41aaa2d2b6f939577e361117a1899c19ad61ee041c1f85",
+  "status": 200
+ },
+ "web-flow/product-opportunities": {
+  "bytes": 10651,
+  "sha256": "18d4224301cffc5a822318c78a0f30a4b361c1fba96daff520523f8bde05dab0",
+  "status": 200
+ },
+ "web-flow/product-opportunities?days=1": {
+  "bytes": 22519,
+  "sha256": "c45c66932c4f2d4eec946118e5ad3cb2b620e37eec84a10470742e33938d9245",
+  "status": 200
+ },
+ "web-flow/product-opportunities?days=30": {
+  "bytes": 10651,
+  "sha256": "18d4224301cffc5a822318c78a0f30a4b361c1fba96daff520523f8bde05dab0",
+  "status": 200
+ },
+ "web-flow/product-opportunities?days=7": {
+  "bytes": 12979,
+  "sha256": "3bf6412603350b188f3f6ae59f61a1ada85357c2e217f33bf4ef2663df9f0623",
+  "status": 200
+ },
+ "web-flow/rca": {
+  "bytes": 2179,
+  "sha256": "e7f506cfb3552db2efbc0a4f0d9c895163ed10e53cb48f2c4ee37045237b24ea",
+  "status": 200
+ },
+ "web-flow/search": {
+  "bytes": 3513,
+  "sha256": "3b73eeb11469186f3595178962d81d2ece101d51b2067df02c4ac171474ea6d6",
+  "status": 200
+ },
+ "web-flow/site-health": {
+  "bytes": 505,
+  "sha256": "16f7dd14b0661781bdb0db25929d46d9fcb964616aff3fcd4743d31253c5f56c",
+  "status": 200
+ },
+ "web-flow/stat-band": {
+  "bytes": 473,
+  "sha256": "b97418541899285d7af688250a78877ab319488287d599b3eedf6234604e0218",
+  "status": 200
+ },
+ "web-flow/summary": {
+  "bytes": 876,
+  "sha256": "a1c77467fc9d56ec25ca30698422e19bf72a5087a17f78970ea3c61b9771b97a",
+  "status": 200
+ }
+}

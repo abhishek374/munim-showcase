@@ -1,0 +1,14 @@
+# Exact pins (11-Nov-2026): a rebuild on 1-Nov pulled duckdb 2.0, which rejects `x -> ...` SQL lambdas,
+# and every sync failed until 11-Nov. Upgrade on purpose, with the data-service tests, never by a rebuild.
+fastapi==0.143.0
+uvicorn==0.54.0
+duckdb==1.5.6
+httpx==0.28.1
+pytest==9.1.1
+tzdata==2026.5
+pandas==3.0.6
+# pandas reads and writes Parquet through pyarrow; Munim's build_derived.py (the derived tables
+# and the forecast, run by the exporter) needs it too.
+pyarrow==25.0.1
+openpyxl==3.1.5
+google-genai==2.29.0

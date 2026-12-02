@@ -1,0 +1,2522 @@
+{
+ "version": 1,
+ "metrics": {
+  "business_targets.target_value": {
+   "kind": "simple",
+   "tables": [
+    "business_targets"
+   ],
+   "columns": [
+    "business_targets.value"
+   ]
+  },
+  "business_targets.target_value_high": {
+   "kind": "simple",
+   "tables": [
+    "business_targets"
+   ],
+   "columns": [
+    "business_targets.value_high"
+   ]
+  },
+  "campaigns.campaign_match_rate": {
+   "kind": "not_computable",
+   "tables": [],
+   "columns": [],
+   "reason": "comms_send is keyed on identified customers — every recipient is matched by construction, so there is no unmatched-recipient count to measure (reporting 100% would be a fabrication)"
+  },
+  "campaigns.cost_per_incremental_rupee": {
+   "kind": "ratio",
+   "tables": [
+    "agg_campaign"
+   ],
+   "columns": [
+    "agg_campaign.cost_inr",
+    "agg_campaign.incremental_revenue_inr"
+   ]
+  },
+  "campaigns.delivery_rate": {
+   "kind": "ratio",
+   "tables": [
+    "campaign_send"
+   ],
+   "columns": [
+    "campaign_send.customer_id",
+    "campaign_send.delivered"
+   ]
+  },
+  "campaigns.holdout_avg_basket": {
+   "kind": "ratio",
+   "tables": [
+    "campaign_send"
+   ],
+   "columns": [
+    "campaign_send.converted",
+    "campaign_send.revenue_30d_inr"
+   ]
+  },
+  "campaigns.holdout_purchase_rate": {
+   "kind": "ratio",
+   "tables": [
+    "campaign_send"
+   ],
+   "columns": [
+    "campaign_send.converted",
+    "campaign_send.customer_id"
+   ]
+  },
+  "campaigns.incremental_lift_pp": {
+   "kind": "simple",
+   "tables": [
+    "agg_campaign"
+   ],
+   "columns": [
+    "agg_campaign.lift_pp"
+   ]
+  },
+  "campaigns.incremental_revenue": {
+   "kind": "simple",
+   "tables": [
+    "agg_campaign"
+   ],
+   "columns": [
+    "agg_campaign.incremental_revenue_inr"
+   ]
+  },
+  "campaigns.open_rate": {
+   "kind": "ratio",
+   "tables": [
+    "campaign_send"
+   ],
+   "columns": [
+    "campaign_send.delivered",
+    "campaign_send.opened"
+   ]
+  },
+  "campaigns.revenue_per_1000_sent": {
+   "kind": "ratio",
+   "tables": [
+    "campaign_send"
+   ],
+   "columns": [
+    "campaign_send.customer_id",
+    "campaign_send.revenue_30d_inr"
+   ]
+  },
+  "campaigns.roi": {
+   "kind": "ratio",
+   "tables": [
+    "agg_campaign"
+   ],
+   "columns": [
+    "agg_campaign.cost_inr",
+    "agg_campaign.incremental_revenue_inr"
+   ]
+  },
+  "campaigns.treated_avg_basket": {
+   "kind": "ratio",
+   "tables": [
+    "campaign_send"
+   ],
+   "columns": [
+    "campaign_send.converted",
+    "campaign_send.revenue_30d_inr"
+   ]
+  },
+  "campaigns.treated_purchase_rate": {
+   "kind": "ratio",
+   "tables": [
+    "campaign_send"
+   ],
+   "columns": [
+    "campaign_send.converted",
+    "campaign_send.customer_id"
+   ]
+  },
+  "customer_cohorts.active_loyalty_base": {
+   "kind": "simple",
+   "tables": [
+    "agg_customer_week"
+   ],
+   "columns": [
+    "agg_customer_week.active_loyalty_base"
+   ]
+  },
+  "customer_cohorts.diwali_only_cohort": {
+   "kind": "simple",
+   "tables": [
+    "agg_customer_week"
+   ],
+   "columns": [
+    "agg_customer_week.diwali_only_cohort"
+   ]
+  },
+  "customer_cohorts.lapsed_customers": {
+   "kind": "simple",
+   "tables": [
+    "agg_customer_week"
+   ],
+   "columns": [
+    "agg_customer_week.lapsed_customers"
+   ]
+  },
+  "customer_cohorts.multi_occasion_cohort": {
+   "kind": "simple",
+   "tables": [
+    "agg_customer_week"
+   ],
+   "columns": [
+    "agg_customer_week.multi_occasion_cohort"
+   ]
+  },
+  "customer_cohorts.new_customers": {
+   "kind": "simple",
+   "tables": [
+    "agg_customer_week"
+   ],
+   "columns": [
+    "agg_customer_week.new_customers"
+   ]
+  },
+  "customer_cohorts.rakhi_only_cohort": {
+   "kind": "simple",
+   "tables": [
+    "agg_customer_week"
+   ],
+   "columns": [
+    "agg_customer_week.rakhi_only_cohort"
+   ]
+  },
+  "customer_cohorts.reactivated_customers": {
+   "kind": "simple",
+   "tables": [
+    "agg_customer_week"
+   ],
+   "columns": [
+    "agg_customer_week.reactivated_customers"
+   ]
+  },
+  "customer_cohorts.repeat_customers": {
+   "kind": "simple",
+   "tables": [
+    "agg_customer_week"
+   ],
+   "columns": [
+    "agg_customer_week.repeat_customers"
+   ]
+  },
+  "customer_facts.customer_count": {
+   "kind": "simple",
+   "tables": [
+    "customer_facts"
+   ],
+   "columns": [
+    "customer_facts.customer_id"
+   ]
+  },
+  "customer_facts.median_days_to_second_order": {
+   "kind": "simple",
+   "tables": [
+    "customer_facts"
+   ],
+   "columns": [
+    "customer_facts.second_order_gap_days"
+   ]
+  },
+  "customer_facts.repeat_order_unit_share": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "fact_order_line",
+    "sales_line"
+   ],
+   "columns": [],
+   "fn": "repeat_order_unit_share"
+  },
+  "customer_facts.repeat_rate": {
+   "kind": "ratio",
+   "tables": [
+    "customer_facts"
+   ],
+   "columns": [
+    "customer_facts.customer_id"
+   ]
+  },
+  "customer_facts.repeat_rate_180d": {
+   "kind": "ratio",
+   "tables": [
+    "customer_facts"
+   ],
+   "columns": [
+    "customer_facts.repeat_within_180d"
+   ]
+  },
+  "customer_facts.repeat_rate_30d": {
+   "kind": "ratio",
+   "tables": [
+    "customer_facts"
+   ],
+   "columns": [
+    "customer_facts.repeat_within_30d"
+   ]
+  },
+  "customer_facts.repeat_rate_60d": {
+   "kind": "ratio",
+   "tables": [
+    "customer_facts"
+   ],
+   "columns": [
+    "customer_facts.repeat_within_60d"
+   ]
+  },
+  "customer_facts.repeat_rate_90d": {
+   "kind": "ratio",
+   "tables": [
+    "customer_facts"
+   ],
+   "columns": [
+    "customer_facts.repeat_within_90d"
+   ]
+  },
+  "customer_facts.repeat_rate_by_first_product": {
+   "kind": "registry",
+   "tables": [
+    "customer_facts",
+    "dim_sku",
+    "fact_order_line",
+    "sales_line"
+   ],
+   "columns": [],
+   "fn": "repeat_rate_by_first_product"
+  },
+  "customer_facts.spend_per_customer_60d": {
+   "kind": "registry",
+   "tables": [
+    "customer_facts",
+    "fact_order_line",
+    "sales_line"
+   ],
+   "columns": [],
+   "fn": "spend_per_customer_60d"
+  },
+  "drop_sellthrough.sell_through_by_drop": {
+   "kind": "ratio",
+   "tables": [
+    "drop_sellthrough"
+   ],
+   "columns": [
+    "drop_sellthrough.units_received",
+    "drop_sellthrough.units_sold"
+   ]
+  },
+  "drops.days_into_cycle": {
+   "kind": "simple",
+   "tables": [
+    "agg_drop_status"
+   ],
+   "columns": [
+    "agg_drop_status.days_live"
+   ]
+  },
+  "fact_order.aov": {
+   "kind": "ratio",
+   "tables": [
+    "fact_order"
+   ],
+   "columns": [
+    "fact_order.net_sales_inr",
+    "fact_order.order_id"
+   ]
+  },
+  "fact_order.discounts": {
+   "kind": "registry",
+   "tables": [
+    "fact_order",
+    "fact_returns"
+   ],
+   "columns": [],
+   "fn": "shopify_discounts"
+  },
+  "fact_order.first_time_customers": {
+   "kind": "registry",
+   "tables": [
+    "fact_order"
+   ],
+   "columns": [],
+   "fn": "shopify_first_time_customers"
+  },
+  "fact_order.free_shipping_order_share": {
+   "kind": "ratio",
+   "tables": [
+    "fact_order"
+   ],
+   "columns": [
+    "fact_order.order_id"
+   ]
+  },
+  "fact_order.gross_sales": {
+   "kind": "registry",
+   "tables": [
+    "fact_order",
+    "fact_returns"
+   ],
+   "columns": [],
+   "fn": "shopify_gross_sales"
+  },
+  "fact_order.net_sales": {
+   "kind": "registry",
+   "tables": [
+    "fact_order",
+    "fact_returns"
+   ],
+   "columns": [],
+   "fn": "shopify_net_sales"
+  },
+  "fact_order.order_net_sales": {
+   "kind": "simple",
+   "tables": [
+    "fact_order"
+   ],
+   "columns": [
+    "fact_order.net_sales_inr"
+   ]
+  },
+  "fact_order.order_return_rate": {
+   "kind": "registry",
+   "tables": [
+    "fact_order",
+    "fact_returns"
+   ],
+   "columns": [],
+   "fn": "shopify_order_return_rate"
+  },
+  "fact_order.order_share": {
+   "kind": "registry",
+   "tables": [
+    "fact_order"
+   ],
+   "columns": [],
+   "fn": "shopify_order_share"
+  },
+  "fact_order.orders": {
+   "kind": "simple",
+   "tables": [
+    "fact_order"
+   ],
+   "columns": [
+    "fact_order.order_id"
+   ]
+  },
+  "fact_order.returning_customer_rate": {
+   "kind": "registry",
+   "tables": [
+    "fact_order"
+   ],
+   "columns": [],
+   "fn": "shopify_returning_customer_rate"
+  },
+  "fact_order.returning_customers": {
+   "kind": "registry",
+   "tables": [
+    "fact_order"
+   ],
+   "columns": [],
+   "fn": "shopify_returning_customers"
+  },
+  "fact_order.returns": {
+   "kind": "registry",
+   "tables": [
+    "fact_order",
+    "fact_returns"
+   ],
+   "columns": [],
+   "fn": "shopify_returns"
+  },
+  "fact_order.sales_breakdown": {
+   "kind": "registry",
+   "tables": [
+    "fact_order",
+    "fact_returns"
+   ],
+   "columns": [],
+   "fn": "shopify_sales_breakdown"
+  },
+  "fact_order.shipping_charges": {
+   "kind": "registry",
+   "tables": [
+    "fact_order",
+    "fact_returns"
+   ],
+   "columns": [],
+   "fn": "shopify_shipping_charges"
+  },
+  "fact_order.taxes": {
+   "kind": "registry",
+   "tables": [
+    "fact_order",
+    "fact_returns"
+   ],
+   "columns": [],
+   "fn": "shopify_taxes"
+  },
+  "fact_order.total_sales": {
+   "kind": "registry",
+   "tables": [
+    "fact_order",
+    "fact_returns"
+   ],
+   "columns": [],
+   "fn": "shopify_total_sales"
+  },
+  "fact_order_discount.codes_used": {
+   "kind": "simple",
+   "tables": [
+    "fact_order_discount"
+   ],
+   "columns": [
+    "fact_order_discount.code_key"
+   ]
+  },
+  "fact_order_discount.discount_orders": {
+   "kind": "simple",
+   "tables": [
+    "fact_order_discount"
+   ],
+   "columns": [
+    "fact_order_discount.order_id"
+   ]
+  },
+  "fact_order_discount.discount_value": {
+   "kind": "simple",
+   "tables": [
+    "fact_order_discount"
+   ],
+   "columns": [
+    "fact_order_discount.allocated_ex_tax_inr"
+   ]
+  },
+  "fact_order_discount.new_codes": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_discount"
+   ],
+   "columns": [],
+   "fn": "shopify_new_discount_codes"
+  },
+  "fact_order_line.cost_coverage": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_line"
+   ],
+   "columns": [],
+   "fn": "shopify_cost_coverage"
+  },
+  "fact_order_line.net_sales_gap_contribution": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_line",
+    "native_session_funnel_daily",
+    "native_session_funnel_hourly"
+   ],
+   "columns": [],
+   "fn": "shopify_net_sales_gap_contribution"
+  },
+  "fact_order_line.net_sales_identity": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_line",
+    "native_session_funnel_daily",
+    "native_session_funnel_hourly"
+   ],
+   "columns": [],
+   "fn": "shopify_net_sales_identity"
+  },
+  "fact_order_line.net_sales_with_cost": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_line"
+   ],
+   "columns": [],
+   "fn": "shopify_net_sales_with_cost"
+  },
+  "fact_order_line.net_sales_without_cost": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_line"
+   ],
+   "columns": [],
+   "fn": "shopify_net_sales_without_cost"
+  },
+  "fact_order_line.online_aov": {
+   "kind": "ratio",
+   "tables": [
+    "fact_order_line"
+   ],
+   "columns": [
+    "fact_order_line.net_sales_inr",
+    "fact_order_line.order_id"
+   ]
+  },
+  "fact_order_line.online_net_sales": {
+   "kind": "simple",
+   "tables": [
+    "fact_order_line"
+   ],
+   "columns": [
+    "fact_order_line.net_sales_inr"
+   ]
+  },
+  "fact_order_line.online_units": {
+   "kind": "simple",
+   "tables": [
+    "fact_order_line"
+   ],
+   "columns": [
+    "fact_order_line.ordered_quantity"
+   ]
+  },
+  "fact_order_line.orders": {
+   "kind": "simple",
+   "tables": [
+    "fact_order_line"
+   ],
+   "columns": [
+    "fact_order_line.order_id"
+   ]
+  },
+  "fact_order_line.sku_net_sales": {
+   "kind": "simple",
+   "tables": [
+    "fact_order_line"
+   ],
+   "columns": [
+    "fact_order_line.net_sales_inr"
+   ]
+  },
+  "fact_order_line.web_conversion_window": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_line",
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "web_conversion_window"
+  },
+  "fact_order_line.web_kpi_baseline": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_line",
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "web_kpi_baseline"
+  },
+  "fact_order_line.web_kpi_today_cumulative": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_line",
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "web_kpi_today_cumulative"
+  },
+  "fact_price_change.days_since_last_price_change": {
+   "kind": "registry",
+   "tables": [
+    "fact_price_change",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "days_since_last_price_change"
+  },
+  "fact_price_change.effective_discount_pct": {
+   "kind": "simple",
+   "tables": [
+    "fact_price_change"
+   ],
+   "columns": [
+    "fact_price_change.markdown_depth_pct"
+   ]
+  },
+  "fact_price_change.markdown_depth": {
+   "kind": "simple",
+   "tables": [
+    "fact_price_change"
+   ],
+   "columns": [
+    "fact_price_change.markdown_depth_pct"
+   ]
+  },
+  "fact_price_change.price_change_frequency": {
+   "kind": "ratio",
+   "tables": [
+    "fact_price_change"
+   ],
+   "columns": [
+    "fact_price_change.price_change_id",
+    "fact_price_change.sku_id"
+   ]
+  },
+  "fact_returns.product_unit_return_rate": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "fact_order_line",
+    "fact_returns"
+   ],
+   "columns": [],
+   "fn": "shopify_product_unit_return_rate"
+  },
+  "fact_returns.restock_rate": {
+   "kind": "ratio",
+   "tables": [
+    "fact_returns"
+   ],
+   "columns": [
+    "fact_returns.qty"
+   ]
+  },
+  "fact_returns.return_count": {
+   "kind": "simple",
+   "tables": [
+    "fact_returns"
+   ],
+   "columns": [
+    "fact_returns.return_id"
+   ]
+  },
+  "fact_returns.return_exposure_value": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "fact_order_line",
+    "fact_returns",
+    "inventory_snapshot"
+   ],
+   "columns": [],
+   "fn": "return_exposure_value"
+  },
+  "fact_returns.return_rate": {
+   "kind": "ratio",
+   "tables": [
+    "fact_order_line",
+    "fact_returns"
+   ],
+   "columns": [
+    "fact_order_line.order_id",
+    "fact_returns.order_id"
+   ]
+  },
+  "fact_returns.return_value_inr": {
+   "kind": "simple",
+   "tables": [
+    "fact_returns"
+   ],
+   "columns": [
+    "fact_returns.refund_value_inr"
+   ]
+  },
+  "fact_returns.returned_units": {
+   "kind": "simple",
+   "tables": [
+    "fact_returns"
+   ],
+   "columns": [
+    "fact_returns.qty"
+   ]
+  },
+  "fact_site_probe_minute.avg_response_time_ms": {
+   "kind": "simple",
+   "tables": [
+    "fact_site_probe_minute"
+   ],
+   "columns": [
+    "fact_site_probe_minute.response_time_ms"
+   ]
+  },
+  "fact_site_probe_minute.site_health_now": {
+   "kind": "registry",
+   "tables": [
+    "fact_site_probe_minute"
+   ],
+   "columns": [],
+   "fn": "site_health_now"
+  },
+  "fact_site_probe_minute.site_probe_percentile": {
+   "kind": "registry",
+   "tables": [
+    "fact_site_probe_minute"
+   ],
+   "columns": [],
+   "fn": "site_probe_percentile"
+  },
+  "fact_site_probe_minute.site_probe_uptime": {
+   "kind": "registry",
+   "tables": [
+    "fact_site_probe_minute"
+   ],
+   "columns": [],
+   "fn": "site_probe_uptime"
+  },
+  "fact_site_probe_minute.site_uptime_pct": {
+   "kind": "ratio",
+   "tables": [
+    "fact_site_probe_minute"
+   ],
+   "columns": [
+    "fact_site_probe_minute.is_available",
+    "fact_site_probe_minute.observed_at"
+   ]
+  },
+  "fact_web_event.cart_sessions": {
+   "kind": "registry",
+   "tables": [
+    "native_session_funnel_daily",
+    "native_session_funnel_hourly"
+   ],
+   "columns": [],
+   "fn": "shopify_cart_sessions"
+  },
+  "fact_web_event.cart_to_checkout_rate": {
+   "kind": "ratio",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [
+    "fact_web_event.munim_session_id"
+   ]
+  },
+  "fact_web_event.cart_to_purchase_rate": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_line",
+    "native_session_funnel_daily",
+    "native_session_funnel_hourly"
+   ],
+   "columns": [],
+   "fn": "shopify_cart_to_purchase_rate"
+  },
+  "fact_web_event.checkout_sessions": {
+   "kind": "registry",
+   "tables": [
+    "native_session_funnel_daily",
+    "native_session_funnel_hourly"
+   ],
+   "columns": [],
+   "fn": "shopify_checkout_sessions"
+  },
+  "fact_web_event.checkout_to_payment_rate": {
+   "kind": "ratio",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [
+    "fact_web_event.munim_session_id"
+   ]
+  },
+  "fact_web_event.checkout_to_purchase_rate": {
+   "kind": "ratio",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [
+    "fact_web_event.munim_session_id"
+   ]
+  },
+  "fact_web_event.checkout_to_purchase_rate_by_period": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "checkout_to_purchase_rate_by_period"
+  },
+  "fact_web_event.funnel_revenue_exposure": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_line",
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "funnel_revenue_exposure"
+  },
+  "fact_web_event.funnel_stage_table": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_line",
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "funnel_stage_table"
+  },
+  "fact_web_event.journey_event_purchase_rate": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_line",
+    "native_session_flags_daily"
+   ],
+   "columns": [],
+   "fn": "shopify_journey_event_purchase_rate"
+  },
+  "fact_web_event.journey_event_reach": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_line",
+    "native_session_flags_daily"
+   ],
+   "columns": [],
+   "fn": "shopify_journey_event_reach"
+  },
+  "fact_web_event.journey_path_sessions": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "journey_path_sessions"
+  },
+  "fact_web_event.journey_stage_transitions": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "journey_stage_transitions"
+  },
+  "fact_web_event.mobile_conversion_loss": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "mobile_conversion_loss"
+  },
+  "fact_web_event.mobile_conversion_loss_by_period": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "mobile_conversion_loss_by_period"
+  },
+  "fact_web_event.mobile_error_segment_conversion_rate": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "mobile_error_segment_conversion_rate"
+  },
+  "fact_web_event.mobile_error_session_rate": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "mobile_error_session_rate"
+  },
+  "fact_web_event.mobile_error_session_rate_by_period": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "mobile_error_session_rate_by_period"
+  },
+  "fact_web_event.mobile_interaction_latency_median_by_period": {
+   "kind": "registry",
+   "tables": [
+    "native_web_vitals_daily"
+   ],
+   "columns": [],
+   "fn": "shopify_mobile_interaction_latency_median_by_period"
+  },
+  "fact_web_event.mobile_interaction_latency_percentile": {
+   "kind": "registry",
+   "tables": [
+    "native_web_vitals_daily"
+   ],
+   "columns": [],
+   "fn": "shopify_mobile_interaction_latency_percentile"
+  },
+  "fact_web_event.mobile_page_load_p75_by_period": {
+   "kind": "registry",
+   "tables": [
+    "native_web_vitals_daily"
+   ],
+   "columns": [],
+   "fn": "shopify_mobile_page_load_p75_by_period"
+  },
+  "fact_web_event.mobile_page_load_percentile": {
+   "kind": "registry",
+   "tables": [
+    "native_web_vitals_daily"
+   ],
+   "columns": [],
+   "fn": "shopify_mobile_page_load_percentile"
+  },
+  "fact_web_event.orders_per_purchasing_session": {
+   "kind": "ratio",
+   "tables": [
+    "fact_order_line",
+    "fact_web_event"
+   ],
+   "columns": [
+    "fact_order_line.order_id",
+    "fact_web_event.munim_session_id"
+   ]
+  },
+  "fact_web_event.payment_attempt_sessions": {
+   "kind": "simple",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [
+    "fact_web_event.munim_session_id"
+   ]
+  },
+  "fact_web_event.payment_attempt_to_purchase_rate_by_period": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "payment_attempt_to_purchase_rate_by_period"
+  },
+  "fact_web_event.payment_failed_sessions": {
+   "kind": "simple",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [
+    "fact_web_event.munim_session_id"
+   ]
+  },
+  "fact_web_event.payment_failure_rate": {
+   "kind": "ratio",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [
+    "fact_web_event.munim_session_id"
+   ]
+  },
+  "fact_web_event.payment_failure_rate_by_period": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "payment_failure_rate_by_period"
+  },
+  "fact_web_event.payment_failure_rate_by_segment": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "payment_failure_rate_by_segment"
+  },
+  "fact_web_event.payment_funnel_stage_baseline_rate": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "payment_funnel_stage_baseline_rate"
+  },
+  "fact_web_event.payment_funnel_stage_gap": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "payment_funnel_stage_gap"
+  },
+  "fact_web_event.payment_funnel_stage_rate": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "payment_funnel_stage_rate"
+  },
+  "fact_web_event.payment_funnel_stage_sessions": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "payment_funnel_stage_sessions"
+  },
+  "fact_web_event.payment_retry_sessions": {
+   "kind": "simple",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [
+    "fact_web_event.munim_session_id"
+   ]
+  },
+  "fact_web_event.payment_revenue_exposure": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_line",
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "payment_revenue_exposure"
+  },
+  "fact_web_event.payment_success_rate": {
+   "kind": "ratio",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [
+    "fact_web_event.munim_session_id"
+   ]
+  },
+  "fact_web_event.purchase_sessions": {
+   "kind": "simple",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [
+    "fact_web_event.munim_session_id"
+   ]
+  },
+  "fact_web_event.search_post_search_view_rate": {
+   "kind": "registry",
+   "tables": [
+    "native_search_funnel_daily"
+   ],
+   "columns": [],
+   "fn": "shopify_search_post_search_view_rate"
+  },
+  "fact_web_event.search_query_diagnosis": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "search_query_diagnosis"
+  },
+  "fact_web_event.search_query_sessions": {
+   "kind": "registry",
+   "tables": [
+    "native_session_flags_daily"
+   ],
+   "columns": [],
+   "fn": "shopify_search_query_sessions"
+  },
+  "fact_web_event.search_revenue_exposure": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_line",
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "search_revenue_exposure"
+  },
+  "fact_web_event.search_suggestion_ctr": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event"
+   ],
+   "columns": [],
+   "fn": "search_suggestion_ctr"
+  },
+  "fact_web_event.search_to_cart_rate": {
+   "kind": "registry",
+   "tables": [
+    "native_session_flags_daily"
+   ],
+   "columns": [],
+   "fn": "shopify_search_to_cart_rate"
+  },
+  "fact_web_event.search_to_purchase_rate": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_line",
+    "native_session_flags_daily"
+   ],
+   "columns": [],
+   "fn": "shopify_search_to_purchase_rate"
+  },
+  "fact_web_event.session_to_cart_rate": {
+   "kind": "registry",
+   "tables": [
+    "native_session_funnel_daily",
+    "native_session_funnel_hourly"
+   ],
+   "columns": [],
+   "fn": "shopify_session_to_cart_rate"
+  },
+  "fact_web_event.session_to_view_rate": {
+   "kind": "registry",
+   "tables": [
+    "native_session_flags_daily"
+   ],
+   "columns": [],
+   "fn": "shopify_session_to_view_rate"
+  },
+  "fact_web_event.sessions": {
+   "kind": "registry",
+   "tables": [
+    "native_session_funnel_daily",
+    "native_session_funnel_hourly"
+   ],
+   "columns": [],
+   "fn": "shopify_sessions"
+  },
+  "fact_web_event.unique_clients": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_line",
+    "native_visitors"
+   ],
+   "columns": [],
+   "fn": "shopify_unique_clients"
+  },
+  "fact_web_event.view_to_cart_rate": {
+   "kind": "registry",
+   "tables": [
+    "native_session_flags_daily"
+   ],
+   "columns": [],
+   "fn": "shopify_view_to_cart_rate"
+  },
+  "fact_web_event.viewing_sessions": {
+   "kind": "registry",
+   "tables": [
+    "native_session_flags_daily"
+   ],
+   "columns": [],
+   "fn": "shopify_viewing_sessions"
+  },
+  "fact_web_event.website_conversion_rate": {
+   "kind": "registry",
+   "tables": [
+    "fact_order_line",
+    "native_session_funnel_daily",
+    "native_session_funnel_hourly"
+   ],
+   "columns": [],
+   "fn": "shopify_website_conversion_rate"
+  },
+  "fact_web_event_item.product_journey_role": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event",
+    "fact_web_event_item"
+   ],
+   "columns": [],
+   "fn": "product_journey_role"
+  },
+  "fact_web_event_item.product_opportunity_score": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "fact_order_line",
+    "fact_web_event",
+    "fact_web_event_item",
+    "inventory_snapshot"
+   ],
+   "columns": [],
+   "fn": "product_opportunity_score"
+  },
+  "fact_web_event_item.product_stock_context": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event",
+    "fact_web_event_item",
+    "inventory_snapshot"
+   ],
+   "columns": [],
+   "fn": "product_stock_context"
+  },
+  "fact_web_event_item.sku_add_to_carts": {
+   "kind": "simple",
+   "tables": [
+    "fact_web_event_item"
+   ],
+   "columns": [
+    "fact_web_event_item.sku_id"
+   ]
+  },
+  "fact_web_event_item.sku_cart_to_purchase_rate": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event",
+    "fact_web_event_item"
+   ],
+   "columns": [],
+   "fn": "sku_cart_to_purchase_rate"
+  },
+  "fact_web_event_item.sku_entry_sessions": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "fact_web_event",
+    "fact_web_event_item"
+   ],
+   "columns": [],
+   "fn": "sku_entry_sessions"
+  },
+  "fact_web_event_item.sku_purchase_rate_vs_category_gap": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "fact_web_event",
+    "fact_web_event_item"
+   ],
+   "columns": [],
+   "fn": "sku_purchase_rate_vs_category_gap"
+  },
+  "fact_web_event_item.sku_purchase_sessions": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "fact_web_event",
+    "fact_web_event_item"
+   ],
+   "columns": [],
+   "fn": "sku_purchase_sessions"
+  },
+  "fact_web_event_item.sku_view_sessions": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "fact_web_event",
+    "fact_web_event_item"
+   ],
+   "columns": [],
+   "fn": "sku_view_sessions"
+  },
+  "fact_web_event_item.sku_view_to_cart_rate": {
+   "kind": "registry",
+   "tables": [
+    "fact_web_event",
+    "fact_web_event_item"
+   ],
+   "columns": [],
+   "fn": "sku_view_to_cart_rate"
+  },
+  "fact_web_event_item.sku_views": {
+   "kind": "simple",
+   "tables": [
+    "fact_web_event_item"
+   ],
+   "columns": [
+    "fact_web_event_item.sku_id"
+   ]
+  },
+  "forecast_accuracy.forecast_band_coverage": {
+   "kind": "registry",
+   "tables": [
+    "forecast_network_day",
+    "forecast_store_day",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "forecast_band_coverage"
+  },
+  "forecast_accuracy.forecast_bias": {
+   "kind": "registry",
+   "tables": [
+    "forecast_network_day",
+    "forecast_store_day",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "forecast_bias"
+  },
+  "forecast_accuracy.forecast_mape": {
+   "kind": "registry",
+   "tables": [
+    "forecast_network_day",
+    "forecast_store_day",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "forecast_mape"
+  },
+  "forecast_accuracy.forecast_orders_band_coverage": {
+   "kind": "registry",
+   "tables": [
+    "agg_trading_day",
+    "forecast_network_day",
+    "forecast_store_day"
+   ],
+   "columns": [],
+   "fn": "forecast_orders_band_coverage"
+  },
+  "forecast_accuracy.forecast_orders_bias": {
+   "kind": "registry",
+   "tables": [
+    "agg_trading_day",
+    "forecast_network_day",
+    "forecast_store_day"
+   ],
+   "columns": [],
+   "fn": "forecast_orders_bias"
+  },
+  "forecast_accuracy.forecast_orders_wape": {
+   "kind": "registry",
+   "tables": [
+    "agg_trading_day",
+    "forecast_network_day",
+    "forecast_store_day"
+   ],
+   "columns": [],
+   "fn": "forecast_orders_wape"
+  },
+  "forecast_accuracy.forecast_sku_wape_median": {
+   "kind": "registry",
+   "tables": [
+    "forecast_sku_day",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "forecast_sku_wape_median"
+  },
+  "forecast_accuracy.forecast_sku_wape_p25": {
+   "kind": "registry",
+   "tables": [
+    "forecast_sku_day",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "forecast_sku_wape_p25"
+  },
+  "forecast_accuracy.forecast_sku_wape_p75": {
+   "kind": "registry",
+   "tables": [
+    "forecast_sku_day",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "forecast_sku_wape_p75"
+  },
+  "forecast_accuracy.forecast_sku_wape_p90": {
+   "kind": "registry",
+   "tables": [
+    "forecast_sku_day",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "forecast_sku_wape_p90"
+  },
+  "forecast_accuracy.forecast_wape": {
+   "kind": "registry",
+   "tables": [
+    "forecast_network_day",
+    "forecast_store_day",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "forecast_wape"
+  },
+  "forecast_accuracy.naive_forecast_wape": {
+   "kind": "registry",
+   "tables": [
+    "forecast_network_day",
+    "forecast_store_day",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "naive_forecast_wape"
+  },
+  "forecast_accuracy.naive_orders_wape": {
+   "kind": "registry",
+   "tables": [
+    "agg_trading_day",
+    "forecast_network_day",
+    "forecast_store_day"
+   ],
+   "columns": [],
+   "fn": "naive_orders_wape"
+  },
+  "forecast_lead_accuracy.forecast_horizon_band_coverage": {
+   "kind": "registry",
+   "tables": [
+    "forecast_network_horizon",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "forecast_horizon_band_coverage"
+  },
+  "forecast_lead_accuracy.forecast_horizon_bias": {
+   "kind": "registry",
+   "tables": [
+    "forecast_network_horizon",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "forecast_horizon_bias"
+  },
+  "forecast_lead_accuracy.forecast_horizon_wape": {
+   "kind": "registry",
+   "tables": [
+    "forecast_network_horizon",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "forecast_horizon_wape"
+  },
+  "forecast_lead_accuracy.forecast_live_band_coverage": {
+   "kind": "registry",
+   "tables": [
+    "forecast_vintage",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "forecast_live_band_coverage"
+  },
+  "forecast_lead_accuracy.forecast_live_scored_days": {
+   "kind": "registry",
+   "tables": [
+    "forecast_vintage",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "forecast_live_scored_days"
+  },
+  "forecast_lead_accuracy.forecast_live_wape": {
+   "kind": "registry",
+   "tables": [
+    "forecast_vintage",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "forecast_live_wape"
+  },
+  "forecast_lead_accuracy.forecast_orders_horizon_band_coverage": {
+   "kind": "registry",
+   "tables": [
+    "agg_trading_day",
+    "forecast_network_horizon"
+   ],
+   "columns": [],
+   "fn": "forecast_orders_horizon_band_coverage"
+  },
+  "forecast_lead_accuracy.forecast_orders_horizon_bias": {
+   "kind": "registry",
+   "tables": [
+    "agg_trading_day",
+    "forecast_network_horizon"
+   ],
+   "columns": [],
+   "fn": "forecast_orders_horizon_bias"
+  },
+  "forecast_lead_accuracy.forecast_orders_horizon_wape": {
+   "kind": "registry",
+   "tables": [
+    "agg_trading_day",
+    "forecast_network_horizon"
+   ],
+   "columns": [],
+   "fn": "forecast_orders_horizon_wape"
+  },
+  "forecast_lead_accuracy.forecast_orders_live_wape": {
+   "kind": "registry",
+   "tables": [
+    "agg_trading_day",
+    "forecast_vintage"
+   ],
+   "columns": [],
+   "fn": "forecast_orders_live_wape"
+  },
+  "forecast_lead_accuracy.naive_horizon_wape": {
+   "kind": "registry",
+   "tables": [
+    "forecast_network_horizon",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "naive_horizon_wape"
+  },
+  "forecast_lead_accuracy.naive_orders_horizon_wape": {
+   "kind": "registry",
+   "tables": [
+    "agg_trading_day",
+    "forecast_network_horizon"
+   ],
+   "columns": [],
+   "fn": "naive_orders_horizon_wape"
+  },
+  "forecast_outlook.forecast_aov": {
+   "kind": "registry",
+   "tables": [
+    "forecast_network_day"
+   ],
+   "columns": [],
+   "fn": "forecast_aov"
+  },
+  "forecast_outlook.forecast_month_backtest_wape": {
+   "kind": "registry",
+   "tables": [
+    "forecast_month_backtest"
+   ],
+   "columns": [],
+   "fn": "forecast_month_backtest_wape"
+  },
+  "forecast_outlook.forecast_month_lower_80": {
+   "kind": "registry",
+   "tables": [
+    "forecast_month"
+   ],
+   "columns": [],
+   "fn": "forecast_month_lower_80"
+  },
+  "forecast_outlook.forecast_month_net_sales": {
+   "kind": "registry",
+   "tables": [
+    "forecast_month"
+   ],
+   "columns": [],
+   "fn": "forecast_month_net_sales"
+  },
+  "forecast_outlook.forecast_month_orders": {
+   "kind": "registry",
+   "tables": [
+    "forecast_month"
+   ],
+   "columns": [],
+   "fn": "forecast_month_orders"
+  },
+  "forecast_outlook.forecast_month_upper_80": {
+   "kind": "registry",
+   "tables": [
+    "forecast_month"
+   ],
+   "columns": [],
+   "fn": "forecast_month_upper_80"
+  },
+  "forecast_outlook.forecast_orders": {
+   "kind": "registry",
+   "tables": [
+    "forecast_network_day",
+    "forecast_store_day"
+   ],
+   "columns": [],
+   "fn": "forecast_orders"
+  },
+  "forecast_outlook.forecast_year_net_sales": {
+   "kind": "registry",
+   "tables": [
+    "forecast_month"
+   ],
+   "columns": [],
+   "fn": "forecast_year_net_sales"
+  },
+  "hourly_billing.billing_gap": {
+   "kind": "registry",
+   "tables": [
+    "agg_trading_day",
+    "agg_trading_hour",
+    "dim_store",
+    "forecast_store_day"
+   ],
+   "columns": [],
+   "fn": "billing_gap"
+  },
+  "hourly_billing.hourly_pacing": {
+   "kind": "registry",
+   "tables": [
+    "agg_trading_day",
+    "agg_trading_hour",
+    "dim_store",
+    "forecast_store_day"
+   ],
+   "columns": [],
+   "fn": "hourly_pacing"
+  },
+  "hourly_billing.hourly_revenue": {
+   "kind": "simple",
+   "tables": [
+    "agg_trading_hour"
+   ],
+   "columns": [
+    "agg_trading_hour.net_sales_inr"
+   ]
+  },
+  "meta_ads.meta_adset_days_below_breakeven": {
+   "kind": "registry",
+   "tables": [
+    "bridge_order_meta_ad",
+    "business_targets",
+    "dim_meta_ad",
+    "fact_meta_ad_day",
+    "fact_order_line"
+   ],
+   "columns": [],
+   "fn": "meta_adset_days_below_breakeven"
+  },
+  "meta_ads.meta_attributed_net_sales": {
+   "kind": "simple",
+   "tables": [
+    "agg_meta_ad_day"
+   ],
+   "columns": [
+    "agg_meta_ad_day.attributed_net_sales_inr"
+   ]
+  },
+  "meta_ads.meta_attributed_orders": {
+   "kind": "simple",
+   "tables": [
+    "agg_meta_ad_day"
+   ],
+   "columns": [
+    "agg_meta_ad_day.attributed_orders"
+   ]
+  },
+  "meta_ads.meta_cost_per_order": {
+   "kind": "ratio",
+   "tables": [
+    "agg_meta_ad_day"
+   ],
+   "columns": [
+    "agg_meta_ad_day.attributed_orders",
+    "agg_meta_ad_day.spend_inr"
+   ]
+  },
+  "meta_ads.meta_reported_purchases": {
+   "kind": "simple",
+   "tables": [
+    "agg_meta_ad_day"
+   ],
+   "columns": [
+    "agg_meta_ad_day.meta_purchases"
+   ]
+  },
+  "meta_ads.meta_reported_roas": {
+   "kind": "ratio",
+   "tables": [
+    "agg_meta_ad_day"
+   ],
+   "columns": [
+    "agg_meta_ad_day.meta_purchase_value_inr",
+    "agg_meta_ad_day.spend_inr"
+   ]
+  },
+  "meta_ads.meta_spend": {
+   "kind": "simple",
+   "tables": [
+    "agg_meta_ad_day"
+   ],
+   "columns": [
+    "agg_meta_ad_day.spend_inr"
+   ]
+  },
+  "meta_ads.meta_spend_below_breakeven": {
+   "kind": "registry",
+   "tables": [
+    "bridge_order_meta_ad",
+    "business_targets",
+    "dim_meta_ad",
+    "fact_meta_ad_day",
+    "fact_order_line"
+   ],
+   "columns": [],
+   "fn": "meta_spend_below_breakeven"
+  },
+  "meta_ads.roas": {
+   "kind": "ratio",
+   "tables": [
+    "agg_meta_ad_day"
+   ],
+   "columns": [
+    "agg_meta_ad_day.attributed_net_sales_inr",
+    "agg_meta_ad_day.spend_inr"
+   ]
+  },
+  "native_search_daily.searches": {
+   "kind": "simple",
+   "tables": [
+    "native_search_daily"
+   ],
+   "columns": [
+    "native_search_daily.searches"
+   ]
+  },
+  "native_search_daily.zero_result_search_rate": {
+   "kind": "ratio",
+   "tables": [
+    "native_search_daily"
+   ],
+   "columns": [
+    "native_search_daily.searches",
+    "native_search_daily.zero_result_searches"
+   ]
+  },
+  "native_search_daily.zero_result_searches": {
+   "kind": "simple",
+   "tables": [
+    "native_search_daily"
+   ],
+   "columns": [
+    "native_search_daily.zero_result_searches"
+   ]
+  },
+  "order_facts.avg_order_value": {
+   "kind": "simple",
+   "tables": [
+    "order_facts"
+   ],
+   "columns": [
+    "order_facts.net_sales_inr"
+   ]
+  },
+  "order_facts.discount_code_order_share": {
+   "kind": "ratio",
+   "tables": [
+    "order_facts"
+   ],
+   "columns": [
+    "order_facts.order_has_discount_code"
+   ]
+  },
+  "order_facts.order_count": {
+   "kind": "simple",
+   "tables": [
+    "order_facts"
+   ],
+   "columns": [
+    "order_facts.order_id"
+   ]
+  },
+  "order_lines.aov_basket_mix": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "sales_line"
+   ],
+   "columns": [],
+   "fn": "aov_basket_mix"
+  },
+  "order_lines.aov_with_category": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "sales_line"
+   ],
+   "columns": [],
+   "fn": "aov_with_category"
+  },
+  "order_lines.attach_rate": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "sales_line"
+   ],
+   "columns": [],
+   "fn": "attach_rate"
+  },
+  "order_lines.category_co_occurrence": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "sales_line"
+   ],
+   "columns": [],
+   "fn": "category_co_occurrence"
+  },
+  "order_lines.category_sales": {
+   "kind": "simple",
+   "tables": [
+    "sales_category_day"
+   ],
+   "columns": [
+    "sales_category_day.net_sales_inr"
+   ]
+  },
+  "product_facts.days_to_n_units": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "product_facts",
+    "sales_line"
+   ],
+   "columns": [],
+   "fn": "days_to_n_units"
+  },
+  "product_facts.dormant_products": {
+   "kind": "simple",
+   "tables": [
+    "product_facts"
+   ],
+   "columns": [
+    "product_facts.is_dormant"
+   ]
+  },
+  "product_facts.launch_dud_rate": {
+   "kind": "ratio",
+   "tables": [
+    "product_facts"
+   ],
+   "columns": [
+    "product_facts.is_launch_dud"
+   ]
+  },
+  "product_facts.launch_hit_rate": {
+   "kind": "ratio",
+   "tables": [
+    "product_facts"
+   ],
+   "columns": [
+    "product_facts.is_launch_hit"
+   ]
+  },
+  "product_facts.launch_net_sales_30d": {
+   "kind": "simple",
+   "tables": [
+    "product_facts"
+   ],
+   "columns": [
+    "product_facts.product_net_sales_first_30d"
+   ]
+  },
+  "product_facts.launch_units_14d": {
+   "kind": "simple",
+   "tables": [
+    "product_facts"
+   ],
+   "columns": [
+    "product_facts.product_units_first_14d"
+   ]
+  },
+  "product_facts.launch_units_30d": {
+   "kind": "simple",
+   "tables": [
+    "product_facts"
+   ],
+   "columns": [
+    "product_facts.product_units_first_30d"
+   ]
+  },
+  "product_facts.launches_scored": {
+   "kind": "simple",
+   "tables": [
+    "product_facts"
+   ],
+   "columns": [
+    "product_facts.is_launch_hit"
+   ]
+  },
+  "product_facts.products_launched": {
+   "kind": "simple",
+   "tables": [
+    "product_facts"
+   ],
+   "columns": [
+    "product_facts.product_id"
+   ]
+  },
+  "product_facts.typical_launch_net_sales_30d": {
+   "kind": "simple",
+   "tables": [
+    "product_facts"
+   ],
+   "columns": [
+    "product_facts.product_net_sales_first_30d"
+   ]
+  },
+  "product_facts.typical_launch_units_14d": {
+   "kind": "simple",
+   "tables": [
+    "product_facts"
+   ],
+   "columns": [
+    "product_facts.product_units_first_14d"
+   ]
+  },
+  "product_facts.typical_launch_units_30d": {
+   "kind": "simple",
+   "tables": [
+    "product_facts"
+   ],
+   "columns": [
+    "product_facts.product_units_first_30d"
+   ]
+  },
+  "sales_line.avg_bill_value": {
+   "kind": "simple",
+   "tables": [
+    "sales_line"
+   ],
+   "columns": [
+    "sales_line.net_sales_inr"
+   ]
+  },
+  "sales_line.bill_count": {
+   "kind": "simple",
+   "tables": [
+    "sales_line"
+   ],
+   "columns": [
+    "sales_line.txn_id"
+   ]
+  },
+  "sales_line.line_net_sales": {
+   "kind": "simple",
+   "tables": [
+    "sales_line"
+   ],
+   "columns": [
+    "sales_line.net_sales_inr"
+   ]
+  },
+  "sales_line.lines_per_bill": {
+   "kind": "simple",
+   "tables": [
+    "sales_line"
+   ],
+   "columns": [
+    "sales_line.line_id"
+   ]
+  },
+  "sales_line.median_bill_value": {
+   "kind": "simple",
+   "tables": [
+    "sales_line"
+   ],
+   "columns": [
+    "sales_line.net_sales_inr"
+   ]
+  },
+  "sales_line.units_per_bill": {
+   "kind": "simple",
+   "tables": [
+    "sales_line"
+   ],
+   "columns": [
+    "sales_line.qty"
+   ]
+  },
+  "sales_sku_day.abc_net_sales": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "shopify_abc_net_sales"
+  },
+  "sales_sku_day.abc_sku_count": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "shopify_abc_sku_count"
+  },
+  "sales_sku_day.sku_avg_selling_price": {
+   "kind": "ratio",
+   "tables": [
+    "sales_sku_day"
+   ],
+   "columns": [
+    "sales_sku_day.net_sales_inr",
+    "sales_sku_day.units"
+   ]
+  },
+  "sales_sku_day.sku_cogs": {
+   "kind": "simple",
+   "tables": [
+    "sales_sku_day"
+   ],
+   "columns": [
+    "sales_sku_day.cogs_inr"
+   ]
+  },
+  "sales_sku_day.sku_discount": {
+   "kind": "simple",
+   "tables": [
+    "sales_sku_day"
+   ],
+   "columns": [
+    "sales_sku_day.discount_inr"
+   ]
+  },
+  "sales_sku_day.sku_discount_rate_pct": {
+   "kind": "ratio",
+   "tables": [
+    "sales_sku_day"
+   ],
+   "columns": [
+    "sales_sku_day.discount_inr",
+    "sales_sku_day.gross_sales_inr"
+   ]
+  },
+  "sales_sku_day.sku_gross_sales": {
+   "kind": "simple",
+   "tables": [
+    "sales_sku_day"
+   ],
+   "columns": [
+    "sales_sku_day.gross_sales_inr"
+   ]
+  },
+  "sales_sku_day.sku_net_sales": {
+   "kind": "simple",
+   "tables": [
+    "sales_sku_day"
+   ],
+   "columns": [
+    "sales_sku_day.net_sales_inr"
+   ]
+  },
+  "sales_sku_day.sku_units": {
+   "kind": "simple",
+   "tables": [
+    "sales_sku_day"
+   ],
+   "columns": [
+    "sales_sku_day.units"
+   ]
+  },
+  "sku_weekly_sales.sku_units_sold": {
+   "kind": "simple",
+   "tables": [
+    "sku_weekly_sales"
+   ],
+   "columns": [
+    "sku_weekly_sales.units_sold"
+   ]
+  },
+  "stores.sales_per_sqft": {
+   "kind": "ratio",
+   "tables": [
+    "agg_trading_day"
+   ],
+   "columns": [
+    "agg_trading_day.net_sales_inr"
+   ]
+  },
+  "targets.target": {
+   "kind": "registry",
+   "tables": [
+    "agg_trading_day",
+    "targets"
+   ],
+   "columns": [],
+   "fn": "target_v4"
+  },
+  "targets.vs_target": {
+   "kind": "registry",
+   "tables": [
+    "agg_trading_day",
+    "targets"
+   ],
+   "columns": [],
+   "fn": "vs_target"
+  },
+  "v4_customer_day.customers_came_back": {
+   "kind": "registry",
+   "tables": [
+    "fact_customer_visit"
+   ],
+   "columns": [],
+   "fn": "customers_came_back"
+  },
+  "v4_customer_day.identified_customers": {
+   "kind": "simple",
+   "tables": [
+    "customer_visits"
+   ],
+   "columns": [
+    "customer_visits.customer_id"
+   ]
+  },
+  "v4_customer_day.identified_sales": {
+   "kind": "simple",
+   "tables": [
+    "customer_visits"
+   ],
+   "columns": [
+    "customer_visits.sales"
+   ]
+  },
+  "v4_customer_day.identified_spend_per_customer": {
+   "kind": "ratio",
+   "tables": [
+    "customer_visits"
+   ],
+   "columns": [
+    "customer_visits.customer_id",
+    "customer_visits.sales"
+   ]
+  },
+  "v4_customer_day.identified_visits": {
+   "kind": "simple",
+   "tables": [
+    "customer_visits"
+   ],
+   "columns": [
+    "customer_visits.customer_id"
+   ]
+  },
+  "v4_customer_day.repeat_customer_count_share": {
+   "kind": "registry",
+   "tables": [
+    "fact_customer_visit"
+   ],
+   "columns": [],
+   "fn": "repeat_customer_count_share"
+  },
+  "v4_input_metrics.avg_bill_value": {
+   "kind": "registry",
+   "tables": [
+    "agg_trading_day"
+   ],
+   "columns": [],
+   "fn": "avg_bill_value_v4"
+  },
+  "v4_input_metrics.conversion_rate": {
+   "kind": "registry",
+   "tables": [
+    "agg_trading_day",
+    "footfall"
+   ],
+   "columns": [],
+   "fn": "conversion_rate"
+  },
+  "v4_input_metrics.footfall": {
+   "kind": "registry",
+   "tables": [
+    "footfall"
+   ],
+   "columns": [],
+   "fn": "footfall"
+  },
+  "v4_input_metrics.in_stock_rate": {
+   "kind": "registry",
+   "tables": [
+    "agg_stockout_day"
+   ],
+   "columns": [],
+   "fn": "in_stock_rate"
+  },
+  "v4_input_metrics.items_per_bill": {
+   "kind": "registry",
+   "tables": [
+    "agg_trading_day"
+   ],
+   "columns": [],
+   "fn": "items_per_bill"
+  },
+  "v4_input_metrics.new_sku_share": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "new_sku_share_v4"
+  },
+  "v4_input_metrics.repeat_customer_share": {
+   "kind": "registry",
+   "tables": [
+    "customer_visits"
+   ],
+   "columns": [],
+   "fn": "repeat_customer_share"
+  },
+  "v4_inventory_current.aged_stock_value": {
+   "kind": "simple",
+   "tables": [
+    "agg_inventory_day"
+   ],
+   "columns": [
+    "agg_inventory_day.stock_value_inr"
+   ]
+  },
+  "v4_inventory_current.capital_in_stock": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "dim_store",
+    "inventory_snapshot"
+   ],
+   "columns": [],
+   "fn": "capital_in_stock"
+  },
+  "v4_inventory_snapshot.aged_pct": {
+   "kind": "registry",
+   "tables": [
+    "inventory_snapshot"
+   ],
+   "columns": [],
+   "fn": "aged_pct"
+  },
+  "v4_inventory_snapshot.avg_stock_age_days": {
+   "kind": "registry",
+   "tables": [
+    "inventory_snapshot"
+   ],
+   "columns": [],
+   "fn": "avg_stock_age_days"
+  },
+  "v4_inventory_snapshot.days_of_cover": {
+   "kind": "registry",
+   "tables": [
+    "inventory_snapshot",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "days_of_cover"
+  },
+  "v4_inventory_snapshot.dead_stock_value": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "inventory_snapshot",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "dead_stock_value"
+  },
+  "v4_inventory_snapshot.frozen_capital": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "dim_store",
+    "inventory_snapshot"
+   ],
+   "columns": [],
+   "fn": "frozen_capital"
+  },
+  "v4_inventory_snapshot.gmroi": {
+   "kind": "registry",
+   "tables": [
+    "inventory_snapshot",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "gmroi"
+  },
+  "v4_inventory_snapshot.inventory_to_sales_index": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "inventory_snapshot",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "inventory_to_sales_index"
+  },
+  "v4_inventory_snapshot.stockout_lost_sales": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "dim_store",
+    "inventory_snapshot",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "stockout_lost_sales"
+  },
+  "v4_inventory_snapshot.stockout_rate": {
+   "kind": "registry",
+   "tables": [
+    "inventory_snapshot",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "stockout_rate"
+  },
+  "v4_inventory_snapshot.stockout_risk_per_day": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "inventory_snapshot",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "stockout_risk_per_day"
+  },
+  "v4_inventory_snapshot.stockouts_on_sellers": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "inventory_snapshot",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "stockouts_on_sellers"
+  },
+  "v4_inventory_snapshot.transfer_freeable": {
+   "kind": "registry",
+   "tables": [
+    "dim_sku",
+    "inventory_snapshot",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "transfer_freeable"
+  },
+  "v4_inventory_snapshot.turns": {
+   "kind": "registry",
+   "tables": [
+    "inventory_snapshot",
+    "sales_sku_day"
+   ],
+   "columns": [],
+   "fn": "turns"
+  },
+  "v4_stock_movement.receipts_vs_expected": {
+   "kind": "registry",
+   "tables": [
+    "sales_sku_day",
+    "stock_movement"
+   ],
+   "columns": [],
+   "fn": "receipts_vs_expected"
+  },
+  "v4_stock_movement.transfer_volume": {
+   "kind": "registry",
+   "tables": [
+    "stock_movement"
+   ],
+   "columns": [],
+   "fn": "transfer_volume"
+  },
+  "v4_stock_movement.writeoff_rate": {
+   "kind": "registry",
+   "tables": [
+    "sales_sku_day",
+    "stock_movement"
+   ],
+   "columns": [],
+   "fn": "writeoff_rate"
+  },
+  "v4_stock_movement.writeoff_value_inr": {
+   "kind": "registry",
+   "tables": [
+    "stock_movement"
+   ],
+   "columns": [],
+   "fn": "writeoff_value_inr"
+  },
+  "v4_trading_day.avg_bill_value": {
+   "kind": "ratio",
+   "tables": [
+    "agg_trading_day"
+   ],
+   "columns": [
+    "agg_trading_day.bills",
+    "agg_trading_day.net_sales_inr"
+   ]
+  },
+  "v4_trading_day.baseline": {
+   "kind": "simple",
+   "tables": [
+    "agg_trading_day"
+   ],
+   "columns": [
+    "agg_trading_day.baseline_inr"
+   ]
+  },
+  "v4_trading_day.baseline_profit": {
+   "kind": "simple",
+   "tables": [
+    "agg_trading_day"
+   ],
+   "columns": [
+    "agg_trading_day.baseline_profit_inr"
+   ]
+  },
+  "v4_trading_day.bills": {
+   "kind": "simple",
+   "tables": [
+    "agg_trading_day"
+   ],
+   "columns": [
+    "agg_trading_day.bills"
+   ]
+  },
+  "v4_trading_day.forecast_net_sales": {
+   "kind": "simple",
+   "tables": [
+    "agg_trading_day"
+   ],
+   "columns": [
+    "agg_trading_day.forecast_net_sales_inr"
+   ]
+  },
+  "v4_trading_day.gross_margin_pct": {
+   "kind": "ratio",
+   "tables": [
+    "agg_trading_day"
+   ],
+   "columns": [
+    "agg_trading_day.gross_profit_inr",
+    "agg_trading_day.net_sales_inr"
+   ]
+  },
+  "v4_trading_day.gross_profit": {
+   "kind": "simple",
+   "tables": [
+    "agg_trading_day"
+   ],
+   "columns": [
+    "agg_trading_day.gross_profit_inr"
+   ]
+  },
+  "v4_trading_day.gross_sales": {
+   "kind": "simple",
+   "tables": [
+    "agg_trading_day"
+   ],
+   "columns": [
+    "agg_trading_day.gross_sales_inr"
+   ]
+  },
+  "v4_trading_day.mtd_pace": {
+   "kind": "registry",
+   "tables": [
+    "agg_trading_day",
+    "targets"
+   ],
+   "columns": [],
+   "fn": "mtd_pace_v4"
+  },
+  "v4_trading_day.mtd_sales": {
+   "kind": "simple",
+   "tables": [
+    "agg_trading_day"
+   ],
+   "columns": [
+    "agg_trading_day.net_sales_inr"
+   ]
+  },
+  "v4_trading_day.net_sales": {
+   "kind": "simple",
+   "tables": [
+    "agg_trading_day"
+   ],
+   "columns": [
+    "agg_trading_day.net_sales_inr"
+   ]
+  },
+  "v4_trading_day.peak_week": {
+   "kind": "registry",
+   "tables": [
+    "agg_trading_day"
+   ],
+   "columns": [],
+   "fn": "peak_week"
+  },
+  "v4_trading_day.units_sold": {
+   "kind": "simple",
+   "tables": [
+    "agg_trading_day"
+   ],
+   "columns": [
+    "agg_trading_day.units"
+   ]
+  }
+ }
+}

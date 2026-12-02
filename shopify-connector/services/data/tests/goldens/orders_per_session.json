@@ -1,0 +1,159 @@
+{
+ "value": 1.02,
+ "window": {
+  "start": "2026-08-22",
+  "end": "2026-09-20"
+ },
+ "rows": [
+  {
+   "day": "2026-08-22",
+   "value": 0.95,
+   "provisional": false
+  },
+  {
+   "day": "2026-08-23",
+   "value": 0.96,
+   "provisional": false
+  },
+  {
+   "day": "2026-08-24",
+   "value": 0.91,
+   "provisional": false
+  },
+  {
+   "day": "2026-08-25",
+   "value": 0.99,
+   "provisional": false
+  },
+  {
+   "day": "2026-08-26",
+   "value": 0.97,
+   "provisional": false
+  },
+  {
+   "day": "2026-08-27",
+   "value": 0.95,
+   "provisional": false
+  },
+  {
+   "day": "2026-08-28",
+   "value": 1.29,
+   "provisional": false
+  },
+  {
+   "day": "2026-08-29",
+   "value": 1.22,
+   "provisional": false
+  },
+  {
+   "day": "2026-08-30",
+   "value": 1.09,
+   "provisional": false
+  },
+  {
+   "day": "2026-08-31",
+   "value": 1.17,
+   "provisional": false
+  },
+  {
+   "day": "2026-09-01",
+   "value": 1.11,
+   "provisional": false
+  },
+  {
+   "day": "2026-09-02",
+   "value": 1.01,
+   "provisional": false
+  },
+  {
+   "day": "2026-09-03",
+   "value": 0.87,
+   "provisional": false
+  },
+  {
+   "day": "2026-09-04",
+   "value": 1.03,
+   "provisional": false
+  },
+  {
+   "day": "2026-09-05",
+   "value": 1.01,
+   "provisional": false
+  },
+  {
+   "day": "2026-09-06",
+   "value": 1.0,
+   "provisional": false
+  },
+  {
+   "day": "2026-09-07",
+   "value": 1.04,
+   "provisional": true
+  },
+  {
+   "day": "2026-09-08",
+   "value": 0.89,
+   "provisional": true
+  },
+  {
+   "day": "2026-09-09",
+   "value": 1.03,
+   "provisional": true
+  },
+  {
+   "day": "2026-09-10",
+   "value": 1.16,
+   "provisional": true
+  },
+  {
+   "day": "2026-09-11",
+   "value": 1.16,
+   "provisional": true
+  },
+  {
+   "day": "2026-09-12",
+   "value": 1.09,
+   "provisional": true
+  },
+  {
+   "day": "2026-09-13",
+   "value": 0.93,
+   "provisional": true
+  },
+  {
+   "day": "2026-09-14",
+   "value": 0.96,
+   "provisional": true
+  },
+  {
+   "day": "2026-09-15",
+   "value": 1.0,
+   "provisional": true
+  },
+  {
+   "day": "2026-09-16",
+   "value": 1.22,
+   "provisional": true
+  },
+  {
+   "day": "2026-09-17",
+   "value": 0.98,
+   "provisional": true
+  },
+  {
+   "day": "2026-09-18",
+   "value": 1.08,
+   "provisional": true
+  },
+  {
+   "day": "2026-09-19",
+   "value": 0.84,
+   "provisional": true
+  },
+  {
+   "day": "2026-09-20",
+   "value": 1.06,
+   "provisional": true
+  }
+ ]
+}

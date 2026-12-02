@@ -1,0 +1,248 @@
+{
+  "answer": "Over the last 7 days, Meta ad spend totaled ₹11.5L, down by ₹5.65L (-33.0%) from ₹17.2L in the prior 7 days (26 Jul – 01 Aug). Return on ad spend (ROAS) also slipped from 2.17× to 2.01×, a decline of 0.16 (-7.3%). Check campaign and adset-level performance to see which sets drove the drop in efficiency.",
+  "confidence": "high",
+  "sourceFunction": "agg_meta_ad_day(grain=network-period)",
+  "grain": "network-period",
+  "supportingData": "Prior 7-day spend was ₹17.2L with a 2.17× ROAS.",
+  "followUps": [
+    "Which adsets drove the drop in ROAS last week?",
+    "What was the cost per joined order last week?"
+  ],
+  "intent": "question",
+  "matchedRegistryId": null,
+  "matchedReportType": null,
+  "matchedReportName": null,
+  "multiEntity": false,
+  "entityDimension": null,
+  "entityCount": 0,
+  "subQuestions": [],
+  "answerType": "table",
+  "chartType": null,
+  "tableData": [
+    {
+      "Period": "Last 7 days (02 Aug – 08 Aug)",
+      "Ad Spend": "₹11.5L",
+      "ROAS": "2.01×"
+    },
+    {
+      "Period": "Prior 7 days (26 Jul – 01 Aug)",
+      "Ad Spend": "₹17.2L",
+      "ROAS": "2.17×"
+    },
+    {
+      "Period": "Change",
+      "Ad Spend": "-₹5.65L (-33.0%)",
+      "ROAS": "-0.16 (-7.3%)"
+    }
+  ],
+  "chartData": null,
+  "contract": {
+    "items": [
+      "Meta ad spend for the last 7 days",
+      "Return on ad spend (ROAS) for the last 7 days",
+      "Meta ad spend for the prior 7 days",
+      "ROAS for the prior 7 days",
+      "Change in spend and ROAS between the two periods"
+    ],
+    "coverage": [
+      {
+        "item": "Meta ad spend for the last 7 days",
+        "status": "covered",
+        "evidence": "d0 (₹11.5L)"
+      },
+      {
+        "item": "Return on ad spend (ROAS) for the last 7 days",
+        "status": "covered",
+        "evidence": "d1 (2.01×)"
+      },
+      {
+        "item": "Meta ad spend for the prior 7 days",
+        "status": "covered",
+        "evidence": "d2 (₹17.2L)"
+      },
+      {
+        "item": "ROAS for the prior 7 days",
+        "status": "covered",
+        "evidence": "d3 (2.17×)"
+      },
+      {
+        "item": "Change in spend and ROAS between the two periods",
+        "status": "covered",
+        "evidence": "d0, d1 (-33.0% spend, -0.16 ROAS)"
+      }
+    ],
+    "source": "answer"
+  },
+  "working": {
+    "metricName": "Meta Spend (₹), Return on Ad Spend (×)",
+    "dateRange": "Last 7 days · 2026-07-26 → 2026-08-01, 7 days earlier",
+    "filters": "No filter — every row in the window was returned",
+    "joinPath": "n/a"
+  },
+  "spec": {
+    "name": "Weekly Meta Ads Efficiency",
+    "shortDescription": "Meta ad spend and attributed ROAS compared to the previous week.",
+    "grain": "network-week",
+    "scheduleDescription": "Weekly on Mondays at 8:00 am",
+    "triggerRule": "scheduled",
+    "fireCondition": "true",
+    "cadence": "weekly",
+    "vizType": "table",
+    "metrics": [
+      {
+        "table": "meta_ads",
+        "metricName": "meta_spend",
+        "displayLabel": "Ad Spend"
+      },
+      {
+        "table": "meta_ads",
+        "metricName": "roas",
+        "displayLabel": "ROAS"
+      }
+    ]
+  },
+  "iterations": {
+    "passes": 2,
+    "corrected": false,
+    "deepDived": false,
+    "findings": [],
+    "residualFindings": []
+  },
+  "review": {
+    "planAttempts": 1,
+    "passes": 2,
+    "validatorFindings": [],
+    "residualFindings": [],
+    "designFindings": [
+      "The claim that 2.0x is 'the chain's breakeven threshold' is unsupported by any provided data in GATHERED or TABLE."
+    ]
+  },
+  "lastMetricCalls": [
+    {
+      "table": "meta_ads",
+      "metric": "meta_spend",
+      "dateRange": {
+        "lastNDays": 7
+      }
+    },
+    {
+      "table": "meta_ads",
+      "metric": "roas",
+      "dateRange": {
+        "lastNDays": 7
+      }
+    },
+    {
+      "table": "meta_ads",
+      "metric": "meta_spend",
+      "dateRange": {
+        "lastNDays": 7,
+        "offsetDays": 7
+      }
+    },
+    {
+      "table": "meta_ads",
+      "metric": "roas",
+      "dateRange": {
+        "lastNDays": 7,
+        "offsetDays": 7
+      }
+    }
+  ],
+  "workingDetail": [
+    {
+      "metric": "Meta Spend (₹)",
+      "definition": "SUM(spend_inr) from agg_meta_ad_day",
+      "table": "meta_ads",
+      "conditions": "No filter — every row in the window was returned",
+      "window": "Last 7 days",
+      "result": "2 rows across 2 queries"
+    },
+    {
+      "metric": "Return on Ad Spend (×)",
+      "definition": "SUM(attributed_net_sales_inr) / SUM(spend_inr) from agg_meta_ad_day — on joined orders, not Meta's own count",
+      "table": "meta_ads",
+      "conditions": "No filter — every row in the window was returned",
+      "window": "Last 7 days",
+      "result": "2 rows across 2 queries"
+    }
+  ],
+  "card": {
+    "title": "Weekly Meta Ads Efficiency",
+    "headline": "Over the last 7 days, Meta ad spend totaled ₹11.5L, down by ₹5.65L (-33.0%) from ₹17.2L in the prior 7 days (26 Jul – 01 Aug).",
+    "baseline": null,
+    "suggestions": [
+      {
+        "kind": "question",
+        "text": "Which adsets drove the drop in ROAS last week?"
+      },
+      {
+        "kind": "question",
+        "text": "What was the cost per joined order last week?"
+      }
+    ]
+  },
+  "boardCard": {
+    "attachable": false,
+    "errors": [
+      "design review: 1 issue(s) found — not shipping into an attachable card",
+      "The claim that 2.0x is 'the chain's breakeven threshold' is unsupported by any provided data in GATHERED or TABLE."
+    ]
+  },
+  "trace": [
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "meta_ads.meta_spend (last 7d)",
+      "ms": 58,
+      "ok": true,
+      "evidence": "d0",
+      "engine": "graph"
+    },
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "meta_ads.roas (last 7d)",
+      "ms": 58,
+      "ok": true,
+      "evidence": "d1",
+      "engine": "graph"
+    },
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "meta_ads.meta_spend (2026-07-26 → 2026-08-01, 7 days earlier)",
+      "ms": 58,
+      "ok": true,
+      "evidence": "d2",
+      "engine": "graph"
+    },
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "meta_ads.roas (2026-07-26 → 2026-08-01, 7 days earlier)",
+      "ms": 58,
+      "ok": true,
+      "evidence": "d3",
+      "engine": "graph"
+    }
+  ],
+  "standingContext": {
+    "dataSnapshot": "DATA AS OF: 2026-08-08 (the most recent complete trading day; \"yesterday\" means this date).\n\nNETWORK — MOST RECENT DAY (v4 — the same numbers the Sales board shows; includes online)\n- Total sales: ₹91.1L (+18.2% vs the weekday-matched baseline)\n- Total bills: 6,144 | Avg bill: ₹1.5K\n- Top store: Koramangala | Bottom store: Yelahanka\n- Physical stores above their weekday-matched baseline: 11 | below: 0 | reporting: 11 of 11\n\nNETWORK DAILY SALES (most recent last)\n- 2026-07-26: ₹1.07Cr\n- 2026-07-27: ₹81.2L\n- 2026-07-28: ₹85.9L\n- 2026-07-29: ₹94.2L\n- 2026-07-30: ₹1.18Cr\n- 2026-07-31: ₹1.53Cr\n- 2026-08-01: ₹2.21Cr\n- 2026-08-02: ₹2.76Cr\n- 2026-08-03: ₹19.9L\n- 2026-08-04: ₹33.3L\n- 2026-08-05: ₹34.3L\n- 2026-08-06: ₹35.8L\n- 2026-08-07: ₹44.7L\n- 2026-08-08: ₹91.1L\nSTORE COMPARISON (category: Candles & Fragrance)\n- Jayanagar: ₹2.2K/sqft | sell-through 98.7% | avg bill ₹1.4K | attach null%\n- Koramangala: ₹4.0K/sqft | sell-through 99.5% | avg bill ₹1.4K | attach null%\n- Indiranagar: ₹3.6K/sqft | sell-through 98.8% | avg bill ₹1.5K | attach null%\n- HSR Layout: ₹2.2K/sqft | sell-through 97.1% | avg bill ₹1.4K | attach null%\n- Whitefield: ₹1.7K/sqft | sell-through 97.9% | avg bill ₹1.4K | attach null%\n- Malleshwaram: ₹2.4K/sqft | sell-through 97.7% | avg bill ₹1.4K | attach null%\n- JP Nagar: ₹2.6K/sqft | sell-through 97.8% | avg bill ₹1.5K | attach null%\n- Sadashivanagar: ₹2.4K/sqft | sell-through 98.2% | avg bill ₹1.5K | attach null%\n- Banashankari: ₹2.4K/sqft | sell-through 97.7% | avg bill ₹1.4K | attach null%\n- Yelahanka: ₹1.5K/sqft | sell-through 94.9% | avg bill ₹1.4K | attach null%\n- Electronic City: ₹2.0K/sqft | sell-through 96.7% | avg bill ₹1.5K | attach null%\n- Read: Koramangala leads Candles & Fragrance at ₹4042.8/sqft — 2.7× Yelahanka's ₹1501.9/sqft.\n\nINVENTORY (v4 — the same numbers the Inventory board shows; latest snapshot)\n- Frozen capital (stock past its ageing floor): ₹1.02Cr\n- Capital in stock: ₹20.52Cr\n- Freeable by stock transfer (no new spend): ₹6.8L\n- Selling SKUs out of stock: 2\n- Most frozen capital by store: Yelahanka ₹22.0L | HSR Layout ₹14.8L | Banashankari ₹12.8L | JP Nagar ₹12.6L | Sadashivanagar ₹8.9L\n\nPRODUCT DROPS\n- Rakhi Gifting Range 2026 (active): day 6, 26 SKUs\n- Monsoon Gifting Range (closed): day 49, 32 SKUs\n- Ugadi Festive Edit 2026 (closed): day 166, 33 SKUs\n- Sankranti & New Year 2026 (closed): day 228, 33 SKUs\n- Winter Warmth 2025 (closed): day 254, 35 SKUs\n- Diwali Luxe 2025 (closed): day 322, 40 SKUs\n- Ganesh Utsav Collection (closed): day 368, 37 SKUs\n- Rakhi Gifting Range 2025 (closed): day 390, 37 SKUs\n- Summer Refresh 2025 (closed): day 464, 37 SKUs\n- Ugadi Festive Edit 2025 (closed): day 520, 33 SKUs",
+    "storeList": "  (Each store's figure below is its FLAT planning baseline — an all-days planning number. For any above/below-baseline performance claim, use the weekday-matched v4_trading_day.baseline metric instead, and label which baseline any shown figure is. store_id is the EXACT value to use in any store_id filter — never guess one from the store name (a fresh question about \"Malleshwaram\" with no store_id in prior context has no other way to know it's \"s6\", not \"malleshwaram\").)\n  Jayanagar (store_id: s1; South, 1200 sqft, 6 staff) — flat planning baseline ₹145K/day\n  Koramangala (store_id: s2; South, 1400 sqft, 7 staff) — flat planning baseline ₹178K/day\n  Indiranagar (store_id: s3; East, 1100 sqft, 6 staff) — flat planning baseline ₹162K/day\n  HSR Layout (store_id: s4; South, 900 sqft, 5 staff) — flat planning baseline ₹112K/day\n  Whitefield (store_id: s5; East, 1750 sqft, 8 staff) — flat planning baseline ₹134K/day\n  Malleshwaram (store_id: s6; North, 1050 sqft, 5 staff) — flat planning baseline ₹98K/day\n  JP Nagar (store_id: s7; South, 980 sqft, 5 staff) — flat planning baseline ₹105K/day\n  Sadashivanagar (store_id: s8; North, 1150 sqft, 6 staff) — flat planning baseline ₹125K/day\n  Banashankari (store_id: s9; South, 870 sqft, 4 staff) — flat planning baseline ₹88K/day\n  Yelahanka (store_id: s10; North, 820 sqft, 4 staff) — flat planning baseline ₹79K/day\n  Electronic City (store_id: s11; South, 1000 sqft, 5 staff) — flat planning baseline ₹96K/day"
+  },
+  "timing": {
+    "engine": "graph",
+    "totalMs": 46180,
+    "stages": {
+      "loadContext": 130,
+      "planQuestion": 15749,
+      "executeMetrics": 232,
+      "answer": 13766,
+      "validate": 5,
+      "designReview": 1650,
+      "revise": 14648,
+      "finalize": 0
+    }
+  }
+}

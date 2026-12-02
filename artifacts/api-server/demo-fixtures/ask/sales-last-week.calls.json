@@ -1,0 +1,44 @@
+[
+  {
+    "call": "{\"dateRange\":{\"lastNDays\":7},\"dimension\":[\"channel\"],\"metric\":\"net_sales\",\"table\":\"v4_trading_day\"}",
+    "label": "v4_trading_day.net_sales by channel (last 7d)",
+    "status": "ok",
+    "rows": [
+      {
+        "channel": "STORES",
+        "value": 46504777
+      },
+      {
+        "channel": "web",
+        "value": 7002505
+      }
+    ]
+  },
+  {
+    "call": "{\"dateRange\":{\"lastNDays\":7,\"offsetDays\":7},\"dimension\":[\"channel\"],\"metric\":\"net_sales\",\"table\":\"v4_trading_day\"}",
+    "label": "v4_trading_day.net_sales by channel (2026-07-26 → 2026-08-01, 7 days earlier)",
+    "status": "ok",
+    "rows": [
+      {
+        "channel": "STORES",
+        "value": 74632261
+      },
+      {
+        "channel": "web",
+        "value": 11349939
+      }
+    ]
+  },
+  {
+    "call": "{\"dateRange\":{\"lastNDays\":7},\"metric\":\"net_sales\",\"table\":\"v4_trading_day\"}",
+    "label": "v4_trading_day.net_sales (last 7d)",
+    "status": "ok",
+    "value": 53507282
+  },
+  {
+    "call": "{\"dateRange\":{\"lastNDays\":7,\"offsetDays\":7},\"metric\":\"net_sales\",\"table\":\"v4_trading_day\"}",
+    "label": "v4_trading_day.net_sales (2026-07-26 → 2026-08-01, 7 days earlier)",
+    "status": "ok",
+    "value": 85982200
+  }
+]

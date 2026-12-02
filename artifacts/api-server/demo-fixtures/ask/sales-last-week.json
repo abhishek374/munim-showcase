@@ -1,0 +1,253 @@
+{
+  "answer": "Across both channels, net sales fell 37.8% week-over-week to ₹5.35Cr (last 7 days) from ₹8.60Cr in the prior week. Retail stores dropped 37.7% to ₹4.65Cr (down from ₹7.46Cr), while the website declined 38.3% to ₹70.0L (down from ₹1.13Cr).",
+  "confidence": "high",
+  "sourceFunction": "v4_trading_day.net_sales(grain=channel-week)",
+  "grain": "channel-week",
+  "supportingData": "Stores contributed 86.9% of total net sales over the last 7 days, with web contributing 13.1%.",
+  "followUps": [
+    "Which stores saw the largest drop week-over-week?",
+    "What were daily website sales over the last 7 days?"
+  ],
+  "intent": "question",
+  "matchedRegistryId": null,
+  "matchedReportType": null,
+  "matchedReportName": null,
+  "multiEntity": false,
+  "entityDimension": null,
+  "entityCount": 0,
+  "subQuestions": [],
+  "answerType": "table",
+  "chartType": null,
+  "tableData": [
+    {
+      "Channel": "Stores",
+      "Last Week (₹)": "₹4.65Cr",
+      "Prior Week (₹)": "₹7.46Cr",
+      "Change (₹)": "-₹2.81Cr",
+      "Change (%)": "-37.7%"
+    },
+    {
+      "Channel": "Website",
+      "Last Week (₹)": "₹70.0L",
+      "Prior Week (₹)": "₹1.13Cr",
+      "Change (₹)": "-₹43.5L",
+      "Change (%)": "-38.3%"
+    },
+    {
+      "Channel": "Total",
+      "Last Week (₹)": "₹5.35Cr",
+      "Prior Week (₹)": "₹8.60Cr",
+      "Change (₹)": "-₹3.25Cr",
+      "Change (%)": "-37.8%"
+    }
+  ],
+  "chartData": null,
+  "contract": {
+    "items": [
+      "retail (stores) net sales for last week",
+      "retail (stores) net sales for the week before",
+      "website net sales for last week",
+      "website net sales for the week before",
+      "week-over-week change in net sales for retail and website",
+      "total net sales across both channels for both weeks"
+    ],
+    "coverage": [
+      {
+        "item": "retail (stores) net sales for last week",
+        "status": "covered",
+        "evidence": "[d0] STORES: ₹4.65Cr (46,504,777)"
+      },
+      {
+        "item": "retail (stores) net sales for the week before",
+        "status": "covered",
+        "evidence": "[d1] STORES: ₹7.46Cr (74,632,261)"
+      },
+      {
+        "item": "website net sales for last week",
+        "status": "covered",
+        "evidence": "[d0] web: ₹70.0L (7,002,505)"
+      },
+      {
+        "item": "website net sales for the week before",
+        "status": "covered",
+        "evidence": "[d1] web: ₹1.13Cr (11,349,939)"
+      },
+      {
+        "item": "week-over-week change in net sales for retail and website",
+        "status": "covered",
+        "evidence": "Retail: -37.7% (-₹2.81Cr); Web: -38.3% (-₹43.5L)"
+      },
+      {
+        "item": "total net sales across both channels for both weeks",
+        "status": "covered",
+        "evidence": "[d2] Last week total ₹5.35Cr; [d3] Prior week total ₹8.60Cr (-37.8%)"
+      }
+    ],
+    "source": "answer"
+  },
+  "working": {
+    "metricName": "Net Sales (₹)",
+    "dateRange": "Last 7 days · 2026-07-26 → 2026-08-01, 7 days earlier",
+    "filters": "grouped by channel · no filter — every row was returned",
+    "joinPath": "n/a"
+  },
+  "spec": {
+    "name": "Weekly Channel Net Sales Comparison",
+    "shortDescription": "Retail vs Web net sales comparison against the preceding 7-day period.",
+    "grain": "channel-week",
+    "scheduleDescription": "Weekly on Mondays at 8:00 am",
+    "triggerRule": "on_schedule",
+    "fireCondition": "true",
+    "cadence": "weekly",
+    "vizType": "table",
+    "metrics": [
+      {
+        "table": "v4_trading_day",
+        "metricName": "net_sales",
+        "displayLabel": "Net Sales"
+      }
+    ]
+  },
+  "iterations": {
+    "passes": 2,
+    "corrected": false,
+    "deepDived": false,
+    "findings": [],
+    "residualFindings": []
+  },
+  "review": {
+    "planAttempts": 1,
+    "passes": 2,
+    "validatorFindings": [],
+    "residualFindings": [],
+    "designFindings": [
+      "The claim that the pullback was 'following the festival peak' attributes the sales decline to a specific external cause (festival peak) that is not supported or analyzed in the GATHERED data or INVESTIGATION."
+    ]
+  },
+  "lastMetricCalls": [
+    {
+      "table": "v4_trading_day",
+      "metric": "net_sales",
+      "dimension": [
+        "channel"
+      ],
+      "dateRange": {
+        "lastNDays": 7
+      }
+    },
+    {
+      "table": "v4_trading_day",
+      "metric": "net_sales",
+      "dimension": [
+        "channel"
+      ],
+      "dateRange": {
+        "lastNDays": 7,
+        "offsetDays": 7
+      }
+    },
+    {
+      "table": "v4_trading_day",
+      "metric": "net_sales",
+      "dateRange": {
+        "lastNDays": 7
+      }
+    },
+    {
+      "table": "v4_trading_day",
+      "metric": "net_sales",
+      "dateRange": {
+        "lastNDays": 7,
+        "offsetDays": 7
+      }
+    }
+  ],
+  "workingDetail": [
+    {
+      "metric": "Net Sales (₹)",
+      "definition": "SUM(net_sales_inr) over store-grain rows. Group by store_id for per-store; omit for the network total. Filter date for a window.",
+      "table": "v4_trading_day",
+      "conditions": "grouped by channel · no filter — every row was returned",
+      "window": "Last 7 days",
+      "result": "6 rows across 4 queries"
+    }
+  ],
+  "card": {
+    "title": "Weekly Channel Net Sales Comparison",
+    "headline": "Across both channels, net sales fell 37.8% week-over-week to ₹5.35Cr (last 7 days) from ₹8.60Cr in the prior week.",
+    "baseline": null,
+    "suggestions": [
+      {
+        "kind": "question",
+        "text": "Which stores saw the largest drop week-over-week?"
+      },
+      {
+        "kind": "question",
+        "text": "What were daily website sales over the last 7 days?"
+      }
+    ]
+  },
+  "boardCard": {
+    "attachable": false,
+    "errors": [
+      "design review: 1 issue(s) found — not shipping into an attachable card",
+      "The claim that the pullback was 'following the festival peak' attributes the sales decline to a specific external cause (festival peak) that is not supported or analyzed in the GATHERED data or INVESTIGATION."
+    ]
+  },
+  "trace": [
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "v4_trading_day.net_sales by channel (last 7d)",
+      "ms": 6,
+      "ok": true,
+      "evidence": "d0",
+      "engine": "graph"
+    },
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "v4_trading_day.net_sales by channel (2026-07-26 → 2026-08-01, 7 days earlier)",
+      "ms": 6,
+      "ok": true,
+      "evidence": "d1",
+      "engine": "graph"
+    },
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "v4_trading_day.net_sales (last 7d)",
+      "ms": 6,
+      "ok": true,
+      "evidence": "d2",
+      "engine": "graph"
+    },
+    {
+      "step": 0,
+      "tool": "run_metric",
+      "args": "v4_trading_day.net_sales (2026-07-26 → 2026-08-01, 7 days earlier)",
+      "ms": 6,
+      "ok": true,
+      "evidence": "d3",
+      "engine": "graph"
+    }
+  ],
+  "standingContext": {
+    "dataSnapshot": "DATA AS OF: 2026-08-08 (the most recent complete trading day; \"yesterday\" means this date).\n\nNETWORK — MOST RECENT DAY (v4 — the same numbers the Sales board shows; includes online)\n- Total sales: ₹91.1L (+18.2% vs the weekday-matched baseline)\n- Total bills: 6,144 | Avg bill: ₹1.5K\n- Top store: Koramangala | Bottom store: Yelahanka\n- Physical stores above their weekday-matched baseline: 11 | below: 0 | reporting: 11 of 11\n\nNETWORK DAILY SALES (most recent last)\n- 2026-07-26: ₹1.07Cr\n- 2026-07-27: ₹81.2L\n- 2026-07-28: ₹85.9L\n- 2026-07-29: ₹94.2L\n- 2026-07-30: ₹1.18Cr\n- 2026-07-31: ₹1.53Cr\n- 2026-08-01: ₹2.21Cr\n- 2026-08-02: ₹2.76Cr\n- 2026-08-03: ₹19.9L\n- 2026-08-04: ₹33.3L\n- 2026-08-05: ₹34.3L\n- 2026-08-06: ₹35.8L\n- 2026-08-07: ₹44.7L\n- 2026-08-08: ₹91.1L\nSTORE COMPARISON (category: Candles & Fragrance)\n- Jayanagar: ₹2.2K/sqft | sell-through 98.7% | avg bill ₹1.4K | attach null%\n- Koramangala: ₹4.0K/sqft | sell-through 99.5% | avg bill ₹1.4K | attach null%\n- Indiranagar: ₹3.6K/sqft | sell-through 98.8% | avg bill ₹1.5K | attach null%\n- HSR Layout: ₹2.2K/sqft | sell-through 97.1% | avg bill ₹1.4K | attach null%\n- Whitefield: ₹1.7K/sqft | sell-through 97.9% | avg bill ₹1.4K | attach null%\n- Malleshwaram: ₹2.4K/sqft | sell-through 97.7% | avg bill ₹1.4K | attach null%\n- JP Nagar: ₹2.6K/sqft | sell-through 97.8% | avg bill ₹1.5K | attach null%\n- Sadashivanagar: ₹2.4K/sqft | sell-through 98.2% | avg bill ₹1.5K | attach null%\n- Banashankari: ₹2.4K/sqft | sell-through 97.7% | avg bill ₹1.4K | attach null%\n- Yelahanka: ₹1.5K/sqft | sell-through 94.9% | avg bill ₹1.4K | attach null%\n- Electronic City: ₹2.0K/sqft | sell-through 96.7% | avg bill ₹1.5K | attach null%\n- Read: Koramangala leads Candles & Fragrance at ₹4042.8/sqft — 2.7× Yelahanka's ₹1501.9/sqft.\n\nINVENTORY (v4 — the same numbers the Inventory board shows; latest snapshot)\n- Frozen capital (stock past its ageing floor): ₹1.02Cr\n- Capital in stock: ₹20.52Cr\n- Freeable by stock transfer (no new spend): ₹6.8L\n- Selling SKUs out of stock: 2\n- Most frozen capital by store: Yelahanka ₹22.0L | HSR Layout ₹14.8L | Banashankari ₹12.8L | JP Nagar ₹12.6L | Sadashivanagar ₹8.9L\n\nPRODUCT DROPS\n- Rakhi Gifting Range 2026 (active): day 6, 26 SKUs\n- Monsoon Gifting Range (closed): day 49, 32 SKUs\n- Ugadi Festive Edit 2026 (closed): day 166, 33 SKUs\n- Sankranti & New Year 2026 (closed): day 228, 33 SKUs\n- Winter Warmth 2025 (closed): day 254, 35 SKUs\n- Diwali Luxe 2025 (closed): day 322, 40 SKUs\n- Ganesh Utsav Collection (closed): day 368, 37 SKUs\n- Rakhi Gifting Range 2025 (closed): day 390, 37 SKUs\n- Summer Refresh 2025 (closed): day 464, 37 SKUs\n- Ugadi Festive Edit 2025 (closed): day 520, 33 SKUs",
+    "storeList": "  (Each store's figure below is its FLAT planning baseline — an all-days planning number. For any above/below-baseline performance claim, use the weekday-matched v4_trading_day.baseline metric instead, and label which baseline any shown figure is. store_id is the EXACT value to use in any store_id filter — never guess one from the store name (a fresh question about \"Malleshwaram\" with no store_id in prior context has no other way to know it's \"s6\", not \"malleshwaram\").)\n  Jayanagar (store_id: s1; South, 1200 sqft, 6 staff) — flat planning baseline ₹145K/day\n  Koramangala (store_id: s2; South, 1400 sqft, 7 staff) — flat planning baseline ₹178K/day\n  Indiranagar (store_id: s3; East, 1100 sqft, 6 staff) — flat planning baseline ₹162K/day\n  HSR Layout (store_id: s4; South, 900 sqft, 5 staff) — flat planning baseline ₹112K/day\n  Whitefield (store_id: s5; East, 1750 sqft, 8 staff) — flat planning baseline ₹134K/day\n  Malleshwaram (store_id: s6; North, 1050 sqft, 5 staff) — flat planning baseline ₹98K/day\n  JP Nagar (store_id: s7; South, 980 sqft, 5 staff) — flat planning baseline ₹105K/day\n  Sadashivanagar (store_id: s8; North, 1150 sqft, 6 staff) — flat planning baseline ₹125K/day\n  Banashankari (store_id: s9; South, 870 sqft, 4 staff) — flat planning baseline ₹88K/day\n  Yelahanka (store_id: s10; North, 820 sqft, 4 staff) — flat planning baseline ₹79K/day\n  Electronic City (store_id: s11; South, 1000 sqft, 5 staff) — flat planning baseline ₹96K/day"
+  },
+  "timing": {
+    "engine": "graph",
+    "totalMs": 39968,
+    "stages": {
+      "loadContext": 120,
+      "planQuestion": 13947,
+      "executeMetrics": 24,
+      "answer": 10551,
+      "validate": 4,
+      "designReview": 1922,
+      "revise": 13399,
+      "finalize": 1
+    }
+  }
+}

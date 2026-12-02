@@ -1,0 +1,4 @@
+{"id": "grain-01", "category": "grain", "question": "How much stock value are we holding in Marvel products?", "ctx": null, "followUpDepth": 0, "notes": "brand lives on dim_sku; needs a SKU-grain fact + join. Does the planner pick inventory_snapshot over agg_inventory_day?"}
+{"id": "grain-02", "category": "grain", "question": "Break down our inventory value by character IP.", "ctx": null, "followUpDepth": 0, "notes": "same, as a dimension rather than a filter"}
+{"id": "grain-03", "category": "grain", "question": "Which price band has the most cash tied up in stock?", "ctx": null, "followUpDepth": 0, "notes": "price_band also only on dim_sku"}
+{"id": "grain-04", "category": "grain", "question": "What is our total capital in stock by age bucket?", "ctx": null, "followUpDepth": 0, "notes": "control — age_bucket IS on the aggregate table, should be easy"}

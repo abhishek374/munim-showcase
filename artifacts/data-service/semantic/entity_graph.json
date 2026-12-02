@@ -1,0 +1,3102 @@
+{
+ "version": 1,
+ "entities": {
+  "campaign": {
+   "table": "dim_campaign",
+   "key": "campaign_id",
+   "aliases": [
+    "campaign_id"
+   ]
+  },
+  "customer": {
+   "table": "customer_facts",
+   "key": "customer_id",
+   "aliases": [
+    "customer_id"
+   ]
+  },
+  "day": {
+   "table": "dim_date",
+   "key": "date",
+   "aliases": [
+    "date",
+    "order_date",
+    "first_purchase_date",
+    "event_date",
+    "snapshot_date",
+    "sent_date",
+    "return_date",
+    "as_of_date"
+   ]
+  },
+  "drop": {
+   "table": "dim_drop",
+   "key": "drop_id",
+   "aliases": [
+    "drop_id"
+   ]
+  },
+  "meta_ad": {
+   "table": "dim_meta_ad",
+   "key": "ad_id",
+   "aliases": [
+    "ad_id"
+   ]
+  },
+  "occasion": {
+   "table": "dim_occasion",
+   "key": "occasion_sk",
+   "aliases": [
+    "occasion_sk"
+   ]
+  },
+  "order": {
+   "table": "order_facts",
+   "key": "order_id",
+   "aliases": [
+    "order_id",
+    "txn_id",
+    "first_order_id"
+   ]
+  },
+  "order_line": {
+   "table": "sales_line",
+   "key": "line_id",
+   "aliases": [
+    "line_id",
+    "line_item_id"
+   ]
+  },
+  "product": {
+   "table": "product_facts",
+   "key": "product_id",
+   "aliases": [
+    "product_id"
+   ]
+  },
+  "return": {
+   "table": "fact_returns",
+   "key": "return_id",
+   "aliases": [
+    "return_id"
+   ]
+  },
+  "sku": {
+   "table": "dim_sku",
+   "key": "sku_id",
+   "aliases": [
+    "sku_id"
+   ]
+  },
+  "store": {
+   "table": "dim_store",
+   "key": "store_id",
+   "aliases": [
+    "store_id",
+    "first_order_store_id",
+    "home_store_id",
+    "counterparty_store_id"
+   ]
+  },
+  "vendor": {
+   "table": "dim_vendor",
+   "key": "vendor_id",
+   "aliases": [
+    "vendor_id"
+   ]
+  },
+  "web_event": {
+   "table": "fact_web_event",
+   "key": "event_id",
+   "aliases": [
+    "event_id"
+   ]
+  }
+ },
+ "tables": {
+  "agg_attribute_day": {
+   "table": "agg_attribute_day",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "attribute_day",
+    "key": [
+     "date",
+     "attribute_code",
+     "value_text"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "agg_campaign": {
+   "table": "agg_campaign",
+   "semanticNames": [
+    "campaigns"
+   ],
+   "layer": "aggregate",
+   "grain": {
+    "entity": "campaign",
+    "key": [
+     "campaign_id"
+    ]
+   },
+   "primaryKey": [
+    "campaign_id"
+   ],
+   "keys": [
+    {
+     "column": "campaign_id",
+     "entity": "campaign",
+     "role": "primary"
+    }
+   ],
+   "dateColumn": "sent_date",
+   "metrics": [
+    "campaigns.incremental_revenue",
+    "campaigns.roi",
+    "campaigns.incremental_lift_pp",
+    "campaigns.campaign_match_rate",
+    "campaigns.treated_purchase_rate",
+    "campaigns.holdout_purchase_rate",
+    "campaigns.treated_avg_basket",
+    "campaigns.holdout_avg_basket",
+    "campaigns.delivery_rate",
+    "campaigns.open_rate",
+    "campaigns.revenue_per_1000_sent",
+    "campaigns.cost_per_incremental_rupee"
+   ]
+  },
+  "agg_customer_week": {
+   "table": "agg_customer_week",
+   "semanticNames": [
+    "customer_cohorts"
+   ],
+   "layer": "aggregate",
+   "grain": {
+    "entity": "week",
+    "key": [
+     "week_ending"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [],
+   "dateColumn": "week_ending",
+   "metrics": [
+    "customer_cohorts.active_loyalty_base",
+    "customer_cohorts.repeat_customers",
+    "customer_cohorts.new_customers",
+    "customer_cohorts.lapsed_customers",
+    "customer_cohorts.reactivated_customers",
+    "customer_cohorts.diwali_only_cohort",
+    "customer_cohorts.rakhi_only_cohort",
+    "customer_cohorts.multi_occasion_cohort"
+   ]
+  },
+  "agg_drop_status": {
+   "table": "agg_drop_status",
+   "semanticNames": [
+    "drops"
+   ],
+   "layer": "aggregate",
+   "grain": {
+    "entity": "drop",
+    "key": [
+     "drop_id"
+    ]
+   },
+   "primaryKey": [
+    "drop_id"
+   ],
+   "keys": [
+    {
+     "column": "drop_id",
+     "entity": "drop",
+     "role": "primary"
+    }
+   ],
+   "dateColumn": "launch_date",
+   "metrics": [
+    "drops.days_into_cycle"
+   ]
+  },
+  "agg_inventory_day": {
+   "table": "agg_inventory_day",
+   "semanticNames": [
+    "v4_inventory_current"
+   ],
+   "layer": "aggregate",
+   "grain": {
+    "entity": "store_age_bucket",
+    "key": [
+     "store_id",
+     "age_bucket",
+     "is_perishable",
+     "grain_level"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [],
+   "dateColumn": null,
+   "metrics": [
+    "v4_inventory_current.capital_in_stock",
+    "v4_inventory_current.aged_stock_value"
+   ]
+  },
+  "agg_meta_ad_day": {
+   "table": "agg_meta_ad_day",
+   "semanticNames": [
+    "meta_ads"
+   ],
+   "layer": "aggregate",
+   "grain": {
+    "entity": "ad_day",
+    "key": [
+     "date",
+     "ad_id"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "ad_id",
+     "entity": "meta_ad",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": "date",
+   "metrics": [
+    "meta_ads.meta_spend",
+    "meta_ads.meta_attributed_net_sales",
+    "meta_ads.meta_attributed_orders",
+    "meta_ads.meta_reported_purchases",
+    "meta_ads.roas",
+    "meta_ads.meta_reported_roas",
+    "meta_ads.meta_cost_per_order",
+    "meta_ads.meta_spend_below_breakeven",
+    "meta_ads.meta_adset_days_below_breakeven"
+   ]
+  },
+  "agg_stockout_day": {
+   "table": "agg_stockout_day",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "store_day",
+    "key": [
+     "date",
+     "store_id"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "agg_store_league_day": {
+   "table": "agg_store_league_day",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "store_day",
+    "key": [
+     "date",
+     "store_id",
+     "grain_level"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "agg_trading_day": {
+   "table": "agg_trading_day",
+   "semanticNames": [
+    "v4_trading_day"
+   ],
+   "layer": "aggregate",
+   "grain": {
+    "entity": "store_day",
+    "key": [
+     "date",
+     "store_id",
+     "grain_level"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [],
+   "dateColumn": "date",
+   "metrics": [
+    "v4_trading_day.net_sales",
+    "v4_trading_day.gross_sales",
+    "v4_trading_day.forecast_net_sales",
+    "v4_trading_day.units_sold",
+    "v4_trading_day.bills",
+    "v4_trading_day.baseline",
+    "v4_trading_day.gross_profit",
+    "v4_trading_day.baseline_profit",
+    "v4_trading_day.gross_margin_pct",
+    "v4_trading_day.mtd_sales",
+    "v4_trading_day.avg_bill_value",
+    "v4_trading_day.mtd_pace"
+   ]
+  },
+  "agg_trading_hour": {
+   "table": "agg_trading_hour",
+   "semanticNames": [
+    "hourly_billing"
+   ],
+   "layer": "aggregate",
+   "grain": {
+    "entity": "store_day_hour",
+    "key": [
+     "date",
+     "hour",
+     "store_id",
+     "grain_level"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [],
+   "dateColumn": "date",
+   "metrics": [
+    "hourly_billing.hourly_revenue",
+    "hourly_billing.hourly_pacing",
+    "hourly_billing.billing_gap"
+   ]
+  },
+  "agg_trading_period": {
+   "table": "agg_trading_period",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "store_period",
+    "key": [
+     "period",
+     "store_id",
+     "grain_level"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "bridge_client_customer": {
+   "table": "bridge_client_customer",
+   "semanticNames": [
+    "bridge_client_customer"
+   ],
+   "layer": "dimension",
+   "grain": {
+    "entity": "client_link",
+    "key": [
+     "client_id",
+     "customer_id"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "customer_id",
+     "entity": "customer",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": "first_linked_at",
+   "metrics": []
+  },
+  "bridge_drop_sku": {
+   "table": "bridge_drop_sku",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "drop_sku",
+    "key": [
+     "drop_id",
+     "sku_id"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "drop_id",
+     "entity": "drop",
+     "role": "foreign"
+    },
+    {
+     "column": "sku_id",
+     "entity": "sku",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "bridge_order_meta_ad": {
+   "table": "bridge_order_meta_ad",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "order",
+    "key": [
+     "order_id"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "ad_id",
+     "entity": "meta_ad",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "business_targets": {
+   "table": "business_targets",
+   "semanticNames": [
+    "business_targets"
+   ],
+   "layer": "dimension",
+   "grain": {
+    "entity": "target",
+    "key": [
+     "target_key"
+    ]
+   },
+   "primaryKey": [
+    "target_key"
+   ],
+   "keys": [
+    {
+     "column": "target_key",
+     "entity": "target",
+     "role": "primary"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": [
+    "business_targets.target_value",
+    "business_targets.target_value_high"
+   ]
+  },
+  "campaign_send": {
+   "table": "campaign_send",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "campaign_send",
+    "key": []
+   },
+   "primaryKey": [],
+   "keys": [],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "comms_send": {
+   "table": "comms_send",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "send",
+    "key": [
+     "campaign_id",
+     "customer_id"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "campaign_id",
+     "entity": "campaign",
+     "role": "foreign"
+    },
+    {
+     "column": "customer_id",
+     "entity": "customer",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "customer_facts": {
+   "table": "customer_facts",
+   "semanticNames": [
+    "customer_facts"
+   ],
+   "layer": "dimension",
+   "grain": {
+    "entity": "customer",
+    "key": [
+     "customer_id"
+    ]
+   },
+   "primaryKey": [
+    "customer_id"
+   ],
+   "keys": [
+    {
+     "column": "customer_id",
+     "entity": "customer",
+     "role": "primary"
+    },
+    {
+     "column": "first_order_id",
+     "entity": "order",
+     "role": "foreign",
+     "as": "first_order"
+    },
+    {
+     "column": "first_order_store_id",
+     "entity": "store",
+     "role": "foreign",
+     "as": "first_order_store"
+    },
+    {
+     "column": "first_purchase_date",
+     "entity": "day",
+     "role": "foreign",
+     "as": "first_purchase_day"
+    }
+   ],
+   "dateColumn": "first_purchase_date",
+   "metrics": [
+    "customer_facts.customer_count",
+    "customer_facts.repeat_rate",
+    "customer_facts.repeat_rate_30d",
+    "customer_facts.repeat_rate_60d",
+    "customer_facts.repeat_rate_90d",
+    "customer_facts.repeat_rate_180d",
+    "customer_facts.median_days_to_second_order"
+   ]
+  },
+  "dim_campaign": {
+   "table": "dim_campaign",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "campaign",
+    "key": [
+     "campaign_id"
+    ]
+   },
+   "primaryKey": [
+    "campaign_id"
+   ],
+   "keys": [
+    {
+     "column": "campaign_id",
+     "entity": "campaign",
+     "role": "primary"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "dim_customer": {
+   "table": "dim_customer",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "customer",
+    "key": [
+     "customer_id"
+    ]
+   },
+   "primaryKey": [
+    "customer_id"
+   ],
+   "keys": [
+    {
+     "column": "customer_id",
+     "entity": "customer",
+     "role": "primary"
+    },
+    {
+     "column": "home_store_id",
+     "entity": "store",
+     "role": "foreign",
+     "as": "home_store"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "dim_date": {
+   "table": "dim_date",
+   "semanticNames": [
+    "calendar"
+   ],
+   "layer": "dimension",
+   "grain": {
+    "entity": "day",
+    "key": [
+     "date"
+    ]
+   },
+   "primaryKey": [
+    "date"
+   ],
+   "keys": [
+    {
+     "column": "date",
+     "entity": "day",
+     "role": "primary"
+    },
+    {
+     "column": "occasion_sk",
+     "entity": "occasion",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": "date",
+   "metrics": []
+  },
+  "dim_drop": {
+   "table": "dim_drop",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "drop",
+    "key": [
+     "drop_id"
+    ]
+   },
+   "primaryKey": [
+    "drop_id"
+   ],
+   "keys": [
+    {
+     "column": "drop_id",
+     "entity": "drop",
+     "role": "primary"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "dim_meta_ad": {
+   "table": "dim_meta_ad",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "meta_ad",
+    "key": [
+     "ad_id"
+    ]
+   },
+   "primaryKey": [
+    "ad_id"
+   ],
+   "keys": [
+    {
+     "column": "ad_id",
+     "entity": "meta_ad",
+     "role": "primary"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "dim_occasion": {
+   "table": "dim_occasion",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "occasion",
+    "key": [
+     "occasion_sk"
+    ]
+   },
+   "primaryKey": [
+    "occasion_sk"
+   ],
+   "keys": [
+    {
+     "column": "occasion_sk",
+     "entity": "occasion",
+     "role": "primary"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "dim_sku": {
+   "table": "dim_sku",
+   "semanticNames": [
+    "products"
+   ],
+   "layer": "dimension",
+   "grain": {
+    "entity": "sku",
+    "key": [
+     "sku_id"
+    ]
+   },
+   "primaryKey": [
+    "sku_id"
+   ],
+   "keys": [
+    {
+     "column": "sku_id",
+     "entity": "sku",
+     "role": "primary"
+    },
+    {
+     "column": "product_id",
+     "entity": "product",
+     "role": "foreign"
+    },
+    {
+     "column": "vendor_id",
+     "entity": "vendor",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": null,
+   "uniqueWhere": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ],
+   "metrics": []
+  },
+  "dim_store": {
+   "table": "dim_store",
+   "semanticNames": [
+    "stores"
+   ],
+   "layer": "dimension",
+   "grain": {
+    "entity": "store",
+    "key": [
+     "store_id"
+    ]
+   },
+   "primaryKey": [
+    "store_id"
+   ],
+   "keys": [
+    {
+     "column": "store_id",
+     "entity": "store",
+     "role": "primary"
+    }
+   ],
+   "dateColumn": null,
+   "uniqueWhere": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ],
+   "metrics": [
+    "stores.sales_per_sqft"
+   ]
+  },
+  "dim_vendor": {
+   "table": "dim_vendor",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "vendor",
+    "key": [
+     "vendor_id"
+    ]
+   },
+   "primaryKey": [
+    "vendor_id"
+   ],
+   "keys": [
+    {
+     "column": "vendor_id",
+     "entity": "vendor",
+     "role": "primary"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "drop_daily": {
+   "table": "drop_daily",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "drop_sku_store_day",
+    "key": [
+     "as_of_date",
+     "drop_id",
+     "sku_id",
+     "store_id"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "drop_id",
+     "entity": "drop",
+     "role": "foreign"
+    },
+    {
+     "column": "sku_id",
+     "entity": "sku",
+     "role": "foreign"
+    },
+    {
+     "column": "store_id",
+     "entity": "store",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "drop_sellthrough": {
+   "table": "drop_sellthrough",
+   "semanticNames": [
+    "drop_sellthrough"
+   ],
+   "layer": "aggregate",
+   "grain": {
+    "entity": "drop_sku_store",
+    "key": [
+     "drop_id",
+     "store_id",
+     "sku_id"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "drop_id",
+     "entity": "drop",
+     "role": "foreign"
+    },
+    {
+     "column": "sku_id",
+     "entity": "sku",
+     "role": "foreign"
+    },
+    {
+     "column": "store_id",
+     "entity": "store",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": [
+    "drop_sellthrough.sell_through_by_drop"
+   ]
+  },
+  "fact_customer_visit": {
+   "table": "fact_customer_visit",
+   "semanticNames": [
+    "v4_customer_day"
+   ],
+   "layer": "intermediate",
+   "grain": {
+    "entity": "customer_day",
+    "key": [
+     "customer_id",
+     "date"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "customer_id",
+     "entity": "customer",
+     "role": "foreign"
+    },
+    {
+     "column": "date",
+     "entity": "day",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": "date",
+   "metrics": [
+    "v4_customer_day.identified_sales",
+    "v4_customer_day.identified_customers",
+    "v4_customer_day.identified_visits",
+    "v4_customer_day.identified_spend_per_customer"
+   ]
+  },
+  "fact_meta_ad_day": {
+   "table": "fact_meta_ad_day",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "ad_day",
+    "key": [
+     "date",
+     "ad_id"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "ad_id",
+     "entity": "meta_ad",
+     "role": "foreign"
+    },
+    {
+     "column": "date",
+     "entity": "day",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "fact_order_line": {
+   "table": "fact_order_line",
+   "semanticNames": [
+    "fact_order_line"
+   ],
+   "layer": "raw",
+   "grain": {
+    "entity": "source_order_line",
+    "key": [
+     "line_item_id"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "order_id",
+     "entity": "order",
+     "role": "foreign"
+    },
+    {
+     "column": "customer_id",
+     "entity": "customer",
+     "role": "foreign"
+    },
+    {
+     "column": "sku_id",
+     "entity": "sku",
+     "role": "foreign"
+    },
+    {
+     "column": "order_date",
+     "entity": "day",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": "order_date",
+   "metrics": [
+    "fact_order_line.orders",
+    "fact_order_line.online_net_sales",
+    "fact_order_line.sku_net_sales",
+    "fact_order_line.online_units",
+    "fact_order_line.online_aov",
+    "fact_order_line.web_kpi_baseline",
+    "fact_order_line.web_conversion_window",
+    "fact_order_line.web_kpi_today_cumulative",
+    "fact_order_line.net_sales_gap_contribution",
+    "fact_order_line.net_sales_identity"
+   ]
+  },
+  "fact_price_change": {
+   "table": "fact_price_change",
+   "semanticNames": [
+    "fact_price_change"
+   ],
+   "layer": "raw",
+   "grain": {
+    "entity": "price_change",
+    "key": [
+     "price_change_id"
+    ]
+   },
+   "primaryKey": [
+    "price_change_id"
+   ],
+   "keys": [
+    {
+     "column": "price_change_id",
+     "entity": "price_change",
+     "role": "primary"
+    },
+    {
+     "column": "sku_id",
+     "entity": "sku",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": "changed_at",
+   "metrics": [
+    "fact_price_change.markdown_depth",
+    "fact_price_change.effective_discount_pct",
+    "fact_price_change.price_change_frequency",
+    "fact_price_change.days_since_last_price_change"
+   ]
+  },
+  "fact_returns": {
+   "table": "fact_returns",
+   "semanticNames": [
+    "fact_returns"
+   ],
+   "layer": "raw",
+   "grain": {
+    "entity": "return",
+    "key": [
+     "return_id"
+    ]
+   },
+   "primaryKey": [
+    "return_id"
+   ],
+   "keys": [
+    {
+     "column": "return_id",
+     "entity": "return",
+     "role": "primary"
+    },
+    {
+     "column": "order_id",
+     "entity": "order",
+     "role": "foreign"
+    },
+    {
+     "column": "sku_id",
+     "entity": "sku",
+     "role": "foreign"
+    },
+    {
+     "column": "store_id",
+     "entity": "store",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": "return_date",
+   "metrics": [
+    "fact_returns.return_rate",
+    "fact_returns.return_value_inr",
+    "fact_returns.return_count",
+    "fact_returns.restock_rate",
+    "fact_returns.return_exposure_value"
+   ]
+  },
+  "fact_site_probe_minute": {
+   "table": "fact_site_probe_minute",
+   "semanticNames": [
+    "fact_site_probe_minute"
+   ],
+   "layer": "raw",
+   "grain": {
+    "entity": "probe_minute",
+    "key": [
+     "observed_at",
+     "probe_type",
+     "probe_url"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [],
+   "dateColumn": "observed_at",
+   "metrics": [
+    "fact_site_probe_minute.site_uptime_pct",
+    "fact_site_probe_minute.avg_response_time_ms",
+    "fact_site_probe_minute.site_probe_percentile",
+    "fact_site_probe_minute.site_probe_uptime",
+    "fact_site_probe_minute.site_health_now"
+   ]
+  },
+  "fact_web_event": {
+   "table": "fact_web_event",
+   "semanticNames": [
+    "fact_web_event"
+   ],
+   "layer": "raw",
+   "grain": {
+    "entity": "web_event",
+    "key": [
+     "event_id"
+    ]
+   },
+   "primaryKey": [
+    "event_id"
+   ],
+   "keys": [
+    {
+     "column": "event_id",
+     "entity": "web_event",
+     "role": "primary"
+    },
+    {
+     "column": "customer_id",
+     "entity": "customer",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": "event_date",
+   "metrics": [
+    "fact_web_event.sessions",
+    "fact_web_event.unique_clients",
+    "fact_web_event.viewing_sessions",
+    "fact_web_event.cart_sessions",
+    "fact_web_event.checkout_sessions",
+    "fact_web_event.purchase_sessions",
+    "fact_web_event.website_conversion_rate",
+    "fact_web_event.cart_to_purchase_rate",
+    "fact_web_event.session_to_view_rate",
+    "fact_web_event.view_to_cart_rate",
+    "fact_web_event.session_to_cart_rate",
+    "fact_web_event.cart_to_checkout_rate",
+    "fact_web_event.checkout_to_purchase_rate",
+    "fact_web_event.orders_per_purchasing_session",
+    "fact_web_event.funnel_revenue_exposure",
+    "fact_web_event.funnel_stage_table",
+    "fact_web_event.journey_path_sessions",
+    "fact_web_event.journey_stage_transitions",
+    "fact_web_event.journey_event_purchase_rate",
+    "fact_web_event.journey_event_reach",
+    "fact_web_event.search_query_sessions",
+    "fact_web_event.search_post_search_view_rate",
+    "fact_web_event.search_to_cart_rate",
+    "fact_web_event.search_to_purchase_rate",
+    "fact_web_event.search_revenue_exposure",
+    "fact_web_event.search_suggestion_ctr",
+    "fact_web_event.search_query_diagnosis",
+    "fact_web_event.mobile_page_load_percentile",
+    "fact_web_event.mobile_interaction_latency_percentile",
+    "fact_web_event.mobile_error_session_rate",
+    "fact_web_event.mobile_error_segment_conversion_rate",
+    "fact_web_event.mobile_conversion_loss",
+    "fact_web_event.mobile_error_session_rate_by_period",
+    "fact_web_event.mobile_page_load_p75_by_period",
+    "fact_web_event.mobile_interaction_latency_median_by_period",
+    "fact_web_event.mobile_conversion_loss_by_period",
+    "fact_web_event.payment_attempt_sessions",
+    "fact_web_event.payment_failed_sessions",
+    "fact_web_event.payment_retry_sessions",
+    "fact_web_event.checkout_to_payment_rate",
+    "fact_web_event.payment_success_rate",
+    "fact_web_event.payment_failure_rate",
+    "fact_web_event.payment_failure_rate_by_segment",
+    "fact_web_event.payment_revenue_exposure",
+    "fact_web_event.payment_failure_rate_by_period",
+    "fact_web_event.payment_attempt_to_purchase_rate_by_period",
+    "fact_web_event.checkout_to_purchase_rate_by_period",
+    "fact_web_event.payment_funnel_stage_sessions",
+    "fact_web_event.payment_funnel_stage_rate",
+    "fact_web_event.payment_funnel_stage_baseline_rate",
+    "fact_web_event.payment_funnel_stage_gap"
+   ]
+  },
+  "fact_web_event_item": {
+   "table": "fact_web_event_item",
+   "semanticNames": [
+    "fact_web_event_item"
+   ],
+   "layer": "raw",
+   "grain": {
+    "entity": "web_event_item",
+    "key": [
+     "event_id",
+     "line_sequence"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "event_id",
+     "entity": "web_event",
+     "role": "foreign"
+    },
+    {
+     "column": "sku_id",
+     "entity": "sku",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": [
+    "fact_web_event_item.sku_views",
+    "fact_web_event_item.sku_add_to_carts",
+    "fact_web_event_item.product_journey_role",
+    "fact_web_event_item.product_stock_context",
+    "fact_web_event_item.sku_entry_sessions",
+    "fact_web_event_item.sku_view_to_cart_rate",
+    "fact_web_event_item.sku_cart_to_purchase_rate",
+    "fact_web_event_item.sku_purchase_rate_vs_category_gap",
+    "fact_web_event_item.sku_view_sessions",
+    "fact_web_event_item.sku_purchase_sessions",
+    "fact_web_event_item.product_opportunity_score"
+   ]
+  },
+  "footfall": {
+   "table": "footfall",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "store_day_hour",
+    "key": [
+     "date",
+     "store_id",
+     "hour"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "store_id",
+     "entity": "store",
+     "role": "foreign"
+    },
+    {
+     "column": "date",
+     "entity": "day",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "forecast_network_day": {
+   "table": "forecast_network_day",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "day_horizon",
+    "key": [
+     "date",
+     "horizon"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "forecast_sku_day": {
+   "table": "forecast_sku_day",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "sku_store_day_horizon",
+    "key": [
+     "date",
+     "store_id",
+     "sku_id",
+     "horizon"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "sku_id",
+     "entity": "sku",
+     "role": "foreign"
+    },
+    {
+     "column": "store_id",
+     "entity": "store",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "forecast_store_day": {
+   "table": "forecast_store_day",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "store_day_horizon",
+    "key": [
+     "date",
+     "store_id",
+     "horizon"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "inventory_snapshot": {
+   "table": "inventory_snapshot",
+   "semanticNames": [
+    "v4_inventory_snapshot"
+   ],
+   "layer": "raw",
+   "grain": {
+    "entity": "sku_store_day",
+    "key": [
+     "snapshot_date",
+     "store_id",
+     "sku_id"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "sku_id",
+     "entity": "sku",
+     "role": "foreign"
+    },
+    {
+     "column": "store_id",
+     "entity": "store",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": "snapshot_date",
+   "metrics": [
+    "v4_inventory_snapshot.frozen_capital",
+    "v4_inventory_snapshot.transfer_freeable",
+    "v4_inventory_snapshot.stockouts_on_sellers",
+    "v4_inventory_snapshot.stockout_risk_per_day",
+    "v4_inventory_snapshot.stockout_lost_sales",
+    "v4_inventory_snapshot.days_of_cover",
+    "v4_inventory_snapshot.dead_stock_value",
+    "v4_inventory_snapshot.inventory_to_sales_index",
+    "v4_inventory_snapshot.gmroi",
+    "v4_inventory_snapshot.turns",
+    "v4_inventory_snapshot.aged_pct",
+    "v4_inventory_snapshot.avg_stock_age_days",
+    "v4_inventory_snapshot.stockout_rate"
+   ]
+  },
+  "inventory_targets": {
+   "table": "inventory_targets",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "target",
+    "key": [
+     "metric"
+    ]
+   },
+   "primaryKey": [
+    "metric"
+   ],
+   "keys": [
+    {
+     "column": "metric",
+     "entity": "target",
+     "role": "primary"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "native_sales_hourly": {
+   "table": "native_sales_hourly",
+   "semanticNames": [
+    "native_sales_hourly"
+   ],
+   "layer": "intermediate",
+   "grain": {
+    "entity": "hour_channel",
+    "key": [
+     "period_start",
+     "sales_channel"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [],
+   "dateColumn": "period_start",
+   "metrics": []
+  },
+  "native_search_daily": {
+   "table": "native_search_daily",
+   "semanticNames": [
+    "native_search_daily"
+   ],
+   "layer": "intermediate",
+   "grain": {
+    "entity": "day_query",
+    "key": [
+     "date",
+     "search_query"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [],
+   "dateColumn": "date",
+   "metrics": [
+    "native_search_daily.searches",
+    "native_search_daily.zero_result_searches",
+    "native_search_daily.zero_result_search_rate"
+   ]
+  },
+  "native_session_funnel_hourly": {
+   "table": "native_session_funnel_hourly",
+   "semanticNames": [
+    "native_session_funnel_hourly"
+   ],
+   "layer": "intermediate",
+   "grain": {
+    "entity": "hour_segment",
+    "key": [
+     "period_start",
+     "segment_type",
+     "segment_value"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [],
+   "dateColumn": "period_start",
+   "metrics": []
+  },
+  "order_facts": {
+   "table": "order_facts",
+   "semanticNames": [
+    "order_facts"
+   ],
+   "layer": "intermediate",
+   "grain": {
+    "entity": "order",
+    "key": [
+     "order_id"
+    ]
+   },
+   "primaryKey": [
+    "order_id"
+   ],
+   "keys": [
+    {
+     "column": "order_id",
+     "entity": "order",
+     "role": "primary"
+    },
+    {
+     "column": "txn_id",
+     "entity": "order",
+     "role": "primary"
+    },
+    {
+     "column": "customer_id",
+     "entity": "customer",
+     "role": "foreign"
+    },
+    {
+     "column": "store_id",
+     "entity": "store",
+     "role": "foreign"
+    },
+    {
+     "column": "order_date",
+     "entity": "day",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": "order_date",
+   "metrics": [
+    "order_facts.order_count",
+    "order_facts.avg_order_value",
+    "order_facts.discount_code_order_share"
+   ]
+  },
+  "product_facts": {
+   "table": "product_facts",
+   "semanticNames": [
+    "product_facts"
+   ],
+   "layer": "dimension",
+   "grain": {
+    "entity": "product",
+    "key": [
+     "product_id"
+    ]
+   },
+   "primaryKey": [
+    "product_id"
+   ],
+   "keys": [
+    {
+     "column": "product_id",
+     "entity": "product",
+     "role": "primary"
+    }
+   ],
+   "dateColumn": "product_launch_date",
+   "metrics": [
+    "product_facts.products_launched",
+    "product_facts.launch_units_30d",
+    "product_facts.typical_launch_units_30d",
+    "product_facts.launch_net_sales_30d",
+    "product_facts.typical_launch_net_sales_30d",
+    "product_facts.launches_scored",
+    "product_facts.launch_hit_rate",
+    "product_facts.launch_dud_rate",
+    "product_facts.launch_units_14d",
+    "product_facts.typical_launch_units_14d",
+    "product_facts.dormant_products"
+   ]
+  },
+  "sales_category_day": {
+   "table": "sales_category_day",
+   "semanticNames": [
+    "order_lines"
+   ],
+   "layer": "aggregate",
+   "grain": {
+    "entity": "category_store_day",
+    "key": [
+     "date",
+     "store_id",
+     "category"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [],
+   "dateColumn": "date",
+   "metrics": [
+    "order_lines.category_sales",
+    "order_lines.attach_rate",
+    "order_lines.category_co_occurrence",
+    "order_lines.aov_with_category"
+   ]
+  },
+  "sales_line": {
+   "table": "sales_line",
+   "semanticNames": [
+    "sales_line"
+   ],
+   "layer": "raw",
+   "grain": {
+    "entity": "order_line",
+    "key": [
+     "line_id"
+    ]
+   },
+   "primaryKey": [
+    "line_id"
+   ],
+   "keys": [
+    {
+     "column": "line_id",
+     "entity": "order_line",
+     "role": "primary"
+    },
+    {
+     "column": "txn_id",
+     "entity": "order",
+     "role": "foreign"
+    },
+    {
+     "column": "customer_id",
+     "entity": "customer",
+     "role": "foreign"
+    },
+    {
+     "column": "sku_id",
+     "entity": "sku",
+     "role": "foreign"
+    },
+    {
+     "column": "store_id",
+     "entity": "store",
+     "role": "foreign"
+    },
+    {
+     "column": "date",
+     "entity": "day",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": "date",
+   "metrics": [
+    "sales_line.median_bill_value",
+    "sales_line.avg_bill_value",
+    "sales_line.bill_count",
+    "sales_line.units_per_bill",
+    "sales_line.lines_per_bill",
+    "sales_line.line_net_sales"
+   ]
+  },
+  "sales_sku_day": {
+   "table": "sales_sku_day",
+   "semanticNames": [
+    "sales_sku_day"
+   ],
+   "layer": "intermediate",
+   "grain": {
+    "entity": "sku_store_day",
+    "key": [
+     "date",
+     "store_id",
+     "sku_id"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "sku_id",
+     "entity": "sku",
+     "role": "foreign"
+    },
+    {
+     "column": "store_id",
+     "entity": "store",
+     "role": "foreign"
+    },
+    {
+     "column": "date",
+     "entity": "day",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": "date",
+   "metrics": [
+    "sales_sku_day.sku_net_sales",
+    "sales_sku_day.sku_units",
+    "sales_sku_day.sku_gross_sales",
+    "sales_sku_day.sku_discount",
+    "sales_sku_day.sku_cogs",
+    "sales_sku_day.sku_discount_rate_pct",
+    "sales_sku_day.sku_avg_selling_price"
+   ]
+  },
+  "sku_attribute": {
+   "table": "sku_attribute",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "sku_attribute",
+    "key": [
+     "sku_id",
+     "attribute_code"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "sku_id",
+     "entity": "sku",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "sku_channel_availability": {
+   "table": "sku_channel_availability",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "sku_store",
+    "key": [
+     "sku_id",
+     "store_id"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "sku_id",
+     "entity": "sku",
+     "role": "foreign"
+    },
+    {
+     "column": "store_id",
+     "entity": "store",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "sku_cohort": {
+   "table": "sku_cohort",
+   "semanticNames": [],
+   "layer": null,
+   "grain": {
+    "entity": "sku",
+    "key": [
+     "sku_id"
+    ]
+   },
+   "primaryKey": [
+    "sku_id"
+   ],
+   "keys": [
+    {
+     "column": "sku_id",
+     "entity": "sku",
+     "role": "primary"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": []
+  },
+  "sku_weekly_sales": {
+   "table": "sku_weekly_sales",
+   "semanticNames": [
+    "sku_weekly_sales"
+   ],
+   "layer": "aggregate",
+   "grain": {
+    "entity": "sku_week",
+    "key": [
+     "week_ending",
+     "sku_id"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "sku_id",
+     "entity": "sku",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": "week_ending",
+   "metrics": [
+    "sku_weekly_sales.sku_units_sold"
+   ]
+  },
+  "stock_movement": {
+   "table": "stock_movement",
+   "semanticNames": [
+    "v4_stock_movement"
+   ],
+   "layer": "raw",
+   "grain": {
+    "entity": "stock_event",
+    "key": [
+     "event_id"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "sku_id",
+     "entity": "sku",
+     "role": "foreign"
+    },
+    {
+     "column": "store_id",
+     "entity": "store",
+     "role": "foreign"
+    },
+    {
+     "column": "counterparty_store_id",
+     "entity": "store",
+     "role": "foreign",
+     "as": "counterparty_store"
+    }
+   ],
+   "dateColumn": "event_date",
+   "metrics": [
+    "v4_stock_movement.transfer_volume",
+    "v4_stock_movement.writeoff_value_inr",
+    "v4_stock_movement.writeoff_rate",
+    "v4_stock_movement.receipts_vs_expected"
+   ]
+  },
+  "targets": {
+   "table": "targets",
+   "semanticNames": [
+    "targets"
+   ],
+   "layer": "dimension",
+   "grain": {
+    "entity": "store_month",
+    "key": [
+     "store_id",
+     "month"
+    ]
+   },
+   "primaryKey": [],
+   "keys": [
+    {
+     "column": "store_id",
+     "entity": "store",
+     "role": "foreign"
+    }
+   ],
+   "dateColumn": null,
+   "metrics": [
+    "targets.target",
+    "targets.vs_target"
+   ]
+  }
+ },
+ "edges": [
+  {
+   "id": "agg_campaign.campaign",
+   "from": "agg_campaign",
+   "to": "dim_campaign",
+   "name": "campaign",
+   "on": [
+    {
+     "left": "campaign_id",
+     "right": "campaign_id"
+    }
+   ],
+   "cardinality": "one_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "agg_drop_status.drop",
+   "from": "agg_drop_status",
+   "to": "dim_drop",
+   "name": "drop",
+   "on": [
+    {
+     "left": "drop_id",
+     "right": "drop_id"
+    }
+   ],
+   "cardinality": "one_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "agg_meta_ad_day.meta_ad",
+   "from": "agg_meta_ad_day",
+   "to": "dim_meta_ad",
+   "name": "meta_ad",
+   "on": [
+    {
+     "left": "ad_id",
+     "right": "ad_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "bridge_client_customer.customer",
+   "from": "bridge_client_customer",
+   "to": "customer_facts",
+   "name": "customer",
+   "on": [
+    {
+     "left": "customer_id",
+     "right": "customer_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "bridge_drop_sku.drop",
+   "from": "bridge_drop_sku",
+   "to": "dim_drop",
+   "name": "drop",
+   "on": [
+    {
+     "left": "drop_id",
+     "right": "drop_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "bridge_drop_sku.sku",
+   "from": "bridge_drop_sku",
+   "to": "dim_sku",
+   "name": "sku",
+   "on": [
+    {
+     "left": "sku_id",
+     "right": "sku_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "bridge_order_meta_ad.meta_ad",
+   "from": "bridge_order_meta_ad",
+   "to": "dim_meta_ad",
+   "name": "meta_ad",
+   "on": [
+    {
+     "left": "ad_id",
+     "right": "ad_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "comms_send.campaign",
+   "from": "comms_send",
+   "to": "dim_campaign",
+   "name": "campaign",
+   "on": [
+    {
+     "left": "campaign_id",
+     "right": "campaign_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "comms_send.customer",
+   "from": "comms_send",
+   "to": "customer_facts",
+   "name": "customer",
+   "on": [
+    {
+     "left": "customer_id",
+     "right": "customer_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "customer_facts.dim_customer",
+   "from": "customer_facts",
+   "to": "dim_customer",
+   "name": "dim_customer",
+   "on": [
+    {
+     "left": "customer_id",
+     "right": "customer_id"
+    }
+   ],
+   "cardinality": "one_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "customer_facts.first_order",
+   "from": "customer_facts",
+   "to": "order_facts",
+   "name": "first_order",
+   "on": [
+    {
+     "left": "first_order_id",
+     "right": "order_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "customer_facts.first_order_store",
+   "from": "customer_facts",
+   "to": "dim_store",
+   "name": "first_order_store",
+   "on": [
+    {
+     "left": "first_order_store_id",
+     "right": "store_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "customer_facts.first_purchase_day",
+   "from": "customer_facts",
+   "to": "dim_date",
+   "name": "first_purchase_day",
+   "on": [
+    {
+     "left": "first_purchase_date",
+     "right": "date"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "customer_facts.orders",
+   "from": "customer_facts",
+   "to": "order_facts",
+   "name": "orders",
+   "on": [
+    {
+     "left": "customer_id",
+     "right": "customer_id"
+    }
+   ],
+   "cardinality": "one_to_many",
+   "source": "entity",
+   "preferred": true
+  },
+  {
+   "id": "customer_facts.visits",
+   "from": "customer_facts",
+   "to": "fact_customer_visit",
+   "name": "visits",
+   "on": [
+    {
+     "left": "customer_id",
+     "right": "customer_id"
+    }
+   ],
+   "cardinality": "one_to_many",
+   "source": "entity"
+  },
+  {
+   "id": "dim_campaign.agg_campaign",
+   "from": "dim_campaign",
+   "to": "agg_campaign",
+   "name": "agg_campaign",
+   "on": [
+    {
+     "left": "campaign_id",
+     "right": "campaign_id"
+    }
+   ],
+   "cardinality": "one_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "dim_customer.customer",
+   "from": "dim_customer",
+   "to": "customer_facts",
+   "name": "customer",
+   "on": [
+    {
+     "left": "customer_id",
+     "right": "customer_id"
+    }
+   ],
+   "cardinality": "one_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "dim_customer.home_store",
+   "from": "dim_customer",
+   "to": "dim_store",
+   "name": "home_store",
+   "on": [
+    {
+     "left": "home_store_id",
+     "right": "store_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "dim_date.occasion",
+   "from": "dim_date",
+   "to": "dim_occasion",
+   "name": "occasion",
+   "on": [
+    {
+     "left": "occasion_sk",
+     "right": "occasion_sk"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "dim_drop.agg_drop_status",
+   "from": "dim_drop",
+   "to": "agg_drop_status",
+   "name": "agg_drop_status",
+   "on": [
+    {
+     "left": "drop_id",
+     "right": "drop_id"
+    }
+   ],
+   "cardinality": "one_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "dim_sku.product",
+   "from": "dim_sku",
+   "to": "product_facts",
+   "name": "product",
+   "on": [
+    {
+     "left": "product_id",
+     "right": "product_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "dim_sku.sku_cohort",
+   "from": "dim_sku",
+   "to": "sku_cohort",
+   "name": "sku_cohort",
+   "on": [
+    {
+     "left": "sku_id",
+     "right": "sku_id"
+    }
+   ],
+   "cardinality": "one_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "dim_sku.vendor",
+   "from": "dim_sku",
+   "to": "dim_vendor",
+   "name": "vendor",
+   "on": [
+    {
+     "left": "vendor_id",
+     "right": "vendor_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "drop_daily.drop",
+   "from": "drop_daily",
+   "to": "dim_drop",
+   "name": "drop",
+   "on": [
+    {
+     "left": "drop_id",
+     "right": "drop_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "drop_daily.sku",
+   "from": "drop_daily",
+   "to": "dim_sku",
+   "name": "sku",
+   "on": [
+    {
+     "left": "sku_id",
+     "right": "sku_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "drop_daily.store",
+   "from": "drop_daily",
+   "to": "dim_store",
+   "name": "store",
+   "on": [
+    {
+     "left": "store_id",
+     "right": "store_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "drop_sellthrough.drop",
+   "from": "drop_sellthrough",
+   "to": "dim_drop",
+   "name": "drop",
+   "on": [
+    {
+     "left": "drop_id",
+     "right": "drop_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "drop_sellthrough.sku",
+   "from": "drop_sellthrough",
+   "to": "dim_sku",
+   "name": "sku",
+   "on": [
+    {
+     "left": "sku_id",
+     "right": "sku_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "drop_sellthrough.store",
+   "from": "drop_sellthrough",
+   "to": "dim_store",
+   "name": "store",
+   "on": [
+    {
+     "left": "store_id",
+     "right": "store_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "fact_customer_visit.customer",
+   "from": "fact_customer_visit",
+   "to": "customer_facts",
+   "name": "customer",
+   "on": [
+    {
+     "left": "customer_id",
+     "right": "customer_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "fact_customer_visit.day",
+   "from": "fact_customer_visit",
+   "to": "dim_date",
+   "name": "day",
+   "on": [
+    {
+     "left": "date",
+     "right": "date"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "fact_meta_ad_day.day",
+   "from": "fact_meta_ad_day",
+   "to": "dim_date",
+   "name": "day",
+   "on": [
+    {
+     "left": "date",
+     "right": "date"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "fact_meta_ad_day.meta_ad",
+   "from": "fact_meta_ad_day",
+   "to": "dim_meta_ad",
+   "name": "meta_ad",
+   "on": [
+    {
+     "left": "ad_id",
+     "right": "ad_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "fact_order_line.customer",
+   "from": "fact_order_line",
+   "to": "customer_facts",
+   "name": "customer",
+   "on": [
+    {
+     "left": "customer_id",
+     "right": "customer_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "fact_order_line.day",
+   "from": "fact_order_line",
+   "to": "dim_date",
+   "name": "day",
+   "on": [
+    {
+     "left": "order_date",
+     "right": "date"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "fact_order_line.order",
+   "from": "fact_order_line",
+   "to": "order_facts",
+   "name": "order",
+   "on": [
+    {
+     "left": "order_id",
+     "right": "order_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "fact_order_line.sku",
+   "from": "fact_order_line",
+   "to": "dim_sku",
+   "name": "sku",
+   "on": [
+    {
+     "left": "sku_id",
+     "right": "sku_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "fact_price_change.sku",
+   "from": "fact_price_change",
+   "to": "dim_sku",
+   "name": "sku",
+   "on": [
+    {
+     "left": "sku_id",
+     "right": "sku_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "fact_returns.order",
+   "from": "fact_returns",
+   "to": "order_facts",
+   "name": "order",
+   "on": [
+    {
+     "left": "order_id",
+     "right": "order_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "fact_returns.sku",
+   "from": "fact_returns",
+   "to": "dim_sku",
+   "name": "sku",
+   "on": [
+    {
+     "left": "sku_id",
+     "right": "sku_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "fact_returns.store",
+   "from": "fact_returns",
+   "to": "dim_store",
+   "name": "store",
+   "on": [
+    {
+     "left": "store_id",
+     "right": "store_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "fact_web_event.customer",
+   "from": "fact_web_event",
+   "to": "customer_facts",
+   "name": "customer",
+   "on": [
+    {
+     "left": "customer_id",
+     "right": "customer_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "fact_web_event.items",
+   "from": "fact_web_event",
+   "to": "fact_web_event_item",
+   "name": "items",
+   "on": [
+    {
+     "left": "event_id",
+     "right": "event_id"
+    }
+   ],
+   "cardinality": "one_to_many",
+   "source": "entity"
+  },
+  {
+   "id": "fact_web_event_item.sku",
+   "from": "fact_web_event_item",
+   "to": "dim_sku",
+   "name": "sku",
+   "on": [
+    {
+     "left": "sku_id",
+     "right": "sku_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "fact_web_event_item.web_event",
+   "from": "fact_web_event_item",
+   "to": "fact_web_event",
+   "name": "web_event",
+   "on": [
+    {
+     "left": "event_id",
+     "right": "event_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "footfall.day",
+   "from": "footfall",
+   "to": "dim_date",
+   "name": "day",
+   "on": [
+    {
+     "left": "date",
+     "right": "date"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "footfall.store",
+   "from": "footfall",
+   "to": "dim_store",
+   "name": "store",
+   "on": [
+    {
+     "left": "store_id",
+     "right": "store_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "forecast_sku_day.sku",
+   "from": "forecast_sku_day",
+   "to": "dim_sku",
+   "name": "sku",
+   "on": [
+    {
+     "left": "sku_id",
+     "right": "sku_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "forecast_sku_day.store",
+   "from": "forecast_sku_day",
+   "to": "dim_store",
+   "name": "store",
+   "on": [
+    {
+     "left": "store_id",
+     "right": "store_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "inventory_snapshot.sku",
+   "from": "inventory_snapshot",
+   "to": "dim_sku",
+   "name": "sku",
+   "on": [
+    {
+     "left": "sku_id",
+     "right": "sku_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "inventory_snapshot.store",
+   "from": "inventory_snapshot",
+   "to": "dim_store",
+   "name": "store",
+   "on": [
+    {
+     "left": "store_id",
+     "right": "store_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "order_facts.customer",
+   "from": "order_facts",
+   "to": "customer_facts",
+   "name": "customer",
+   "on": [
+    {
+     "left": "customer_id",
+     "right": "customer_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "order_facts.day",
+   "from": "order_facts",
+   "to": "dim_date",
+   "name": "day",
+   "on": [
+    {
+     "left": "order_date",
+     "right": "date"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "order_facts.lines",
+   "from": "order_facts",
+   "to": "sales_line",
+   "name": "lines",
+   "on": [
+    {
+     "left": "order_id",
+     "right": "txn_id"
+    }
+   ],
+   "cardinality": "one_to_many",
+   "source": "entity",
+   "preferred": true
+  },
+  {
+   "id": "order_facts.returns",
+   "from": "order_facts",
+   "to": "fact_returns",
+   "name": "returns",
+   "on": [
+    {
+     "left": "order_id",
+     "right": "order_id"
+    }
+   ],
+   "cardinality": "one_to_many",
+   "source": "entity"
+  },
+  {
+   "id": "order_facts.source_lines",
+   "from": "order_facts",
+   "to": "fact_order_line",
+   "name": "source_lines",
+   "on": [
+    {
+     "left": "order_id",
+     "right": "order_id"
+    }
+   ],
+   "cardinality": "one_to_many",
+   "source": "entity"
+  },
+  {
+   "id": "order_facts.store",
+   "from": "order_facts",
+   "to": "dim_store",
+   "name": "store",
+   "on": [
+    {
+     "left": "store_id",
+     "right": "store_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "product_facts.skus",
+   "from": "product_facts",
+   "to": "dim_sku",
+   "name": "skus",
+   "on": [
+    {
+     "left": "product_id",
+     "right": "product_id"
+    }
+   ],
+   "cardinality": "one_to_many",
+   "source": "entity",
+   "preferred": true
+  },
+  {
+   "id": "sales_line.customer",
+   "from": "sales_line",
+   "to": "customer_facts",
+   "name": "customer",
+   "on": [
+    {
+     "left": "customer_id",
+     "right": "customer_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "sales_line.day",
+   "from": "sales_line",
+   "to": "dim_date",
+   "name": "day",
+   "on": [
+    {
+     "left": "date",
+     "right": "date"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "sales_line.order",
+   "from": "sales_line",
+   "to": "order_facts",
+   "name": "order",
+   "on": [
+    {
+     "left": "txn_id",
+     "right": "order_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "sales_line.sku",
+   "from": "sales_line",
+   "to": "dim_sku",
+   "name": "sku",
+   "on": [
+    {
+     "left": "sku_id",
+     "right": "sku_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "sales_line.store",
+   "from": "sales_line",
+   "to": "dim_store",
+   "name": "store",
+   "on": [
+    {
+     "left": "store_id",
+     "right": "store_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "sales_sku_day.day",
+   "from": "sales_sku_day",
+   "to": "dim_date",
+   "name": "day",
+   "on": [
+    {
+     "left": "date",
+     "right": "date"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity"
+  },
+  {
+   "id": "sales_sku_day.sku",
+   "from": "sales_sku_day",
+   "to": "dim_sku",
+   "name": "sku",
+   "on": [
+    {
+     "left": "sku_id",
+     "right": "sku_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "sales_sku_day.store",
+   "from": "sales_sku_day",
+   "to": "dim_store",
+   "name": "store",
+   "on": [
+    {
+     "left": "store_id",
+     "right": "store_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "sku_attribute.sku",
+   "from": "sku_attribute",
+   "to": "dim_sku",
+   "name": "sku",
+   "on": [
+    {
+     "left": "sku_id",
+     "right": "sku_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "sku_channel_availability.sku",
+   "from": "sku_channel_availability",
+   "to": "dim_sku",
+   "name": "sku",
+   "on": [
+    {
+     "left": "sku_id",
+     "right": "sku_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "sku_channel_availability.store",
+   "from": "sku_channel_availability",
+   "to": "dim_store",
+   "name": "store",
+   "on": [
+    {
+     "left": "store_id",
+     "right": "store_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "sku_cohort.sku",
+   "from": "sku_cohort",
+   "to": "dim_sku",
+   "name": "sku",
+   "on": [
+    {
+     "left": "sku_id",
+     "right": "sku_id"
+    }
+   ],
+   "cardinality": "one_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "sku_weekly_sales.sku",
+   "from": "sku_weekly_sales",
+   "to": "dim_sku",
+   "name": "sku",
+   "on": [
+    {
+     "left": "sku_id",
+     "right": "sku_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "stock_movement.counterparty_store",
+   "from": "stock_movement",
+   "to": "dim_store",
+   "name": "counterparty_store",
+   "on": [
+    {
+     "left": "counterparty_store_id",
+     "right": "store_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "stock_movement.sku",
+   "from": "stock_movement",
+   "to": "dim_sku",
+   "name": "sku",
+   "on": [
+    {
+     "left": "sku_id",
+     "right": "sku_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "stock_movement.store",
+   "from": "stock_movement",
+   "to": "dim_store",
+   "name": "store",
+   "on": [
+    {
+     "left": "store_id",
+     "right": "store_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "targets.store",
+   "from": "targets",
+   "to": "dim_store",
+   "name": "store",
+   "on": [
+    {
+     "left": "store_id",
+     "right": "store_id"
+    }
+   ],
+   "cardinality": "many_to_one",
+   "source": "entity",
+   "where": [
+    {
+     "column": "is_current",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  }
+ ]
+}

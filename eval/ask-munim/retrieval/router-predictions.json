@@ -1,0 +1,935 @@
+{
+ "Of customers whose first order was under ₹300, what share placed a second order within 60 days, compared with first orders over ₹600?": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "share of customers placing second order within days by first order net sales value tiers"
+ },
+ "Do people whose first purchase was below ₹300 come back for a second order within 60 days less often than those who first spent above ₹600?": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "repeat customers second order within days by first order net sales value"
+ },
+ "60-day repeat rate for small first baskets (under 300 rupees) vs big first baskets (over 600)": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "repeat rate within days by first order net sales tier small baskets versus big baskets"
+ },
+ "How long does a typical customer take to place a second order, and how does that differ by the category of their first purchase?": {
+  "functions": [
+   "customers",
+   "product"
+  ],
+  "searchTerms": "average time to second order by first purchase category"
+ },
+ "On average how many days pass before a shopper orders again, split by what category they first bought?": {
+  "functions": [
+   "customers",
+   "product"
+  ],
+  "searchTerms": "average days between first order and second order split by first product category"
+ },
+ "Gap between first and second purchase by first-order product type": {
+  "functions": [
+   "customers",
+   "product"
+  ],
+  "searchTerms": "average time between first and second order grouped by first order category"
+ },
+ "Which first-order product turns customers into repeat buyers most often (repeat rate by first product, minimum 30 customers)?": {
+  "functions": [
+   "customers",
+   "product"
+  ],
+  "searchTerms": "repeat rate by first product purchased with minimum customer threshold"
+ },
+ "Which products, when bought as someone's first order, lead to the most loyal customers? Only products with 30+ first-time buyers.": {
+  "functions": [
+   "product",
+   "customers"
+  ],
+  "searchTerms": "products bought in first order with highest repeat customers count minimum first time buyers"
+ },
+ "Repeat purchase rate grouped by the product in the customer's first order": {
+  "functions": [
+   "customers",
+   "product"
+  ],
+  "searchTerms": "repeat purchase rate grouped by product in customer first order"
+ },
+ "Do customers acquired in August come back more or less than those acquired in July, within their first 30 days?": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "compare repeat customer rate and second order within first thirty days for customers acquired in August versus July"
+ },
+ "Compare the July and August customer cohorts: what share came back within their first 30 days?": {
+  "functions": [
+   "customers"
+  ],
+  "searchTerms": "july and august customer cohorts second order share within thirty days"
+ },
+ "Did customers we acquired in August return within a month more than July's new customers?": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "August new customers second order within one month compared to July new customers"
+ },
+ "Which discount code brings customers who spend the most in their first 60 days in total, not just on the first order?": {
+  "functions": [
+   "finance",
+   "customers"
+  ],
+  "searchTerms": "discount code by total net sales per customer within first sixty days"
+ },
+ "Which coupon code acquires the customers with the highest total spend over their first 60 days?": {
+  "functions": [
+   "finance",
+   "customers"
+  ],
+  "searchTerms": "discount code by customer net sales over first sixty days"
+ },
+ "For each first-order discount code, the average 60-day spend per customer it brought in": {
+  "functions": [
+   "finance",
+   "customers"
+  ],
+  "searchTerms": "average net sales per customer within sixty days grouped by first order discount code"
+ },
+ "For customers from Instagram vs Google (first-order UTM), compare second-order rate and average spend per customer.": {
+  "functions": [
+   "customers",
+   "marketing"
+  ],
+  "searchTerms": "compare second order rate and average net sales per customer by first order utm source instagram versus google"
+ },
+ "Are customers acquired from Instagram more loyal and higher spending than those from Google?": {
+  "functions": [
+   "marketing",
+   "customers"
+  ],
+  "searchTerms": "repeat customer rate and net sales per customer by utm source instagram versus google"
+ },
+ "Second-order rate and spend per customer by first-order traffic source, Instagram vs Google": {
+  "functions": [
+   "customers",
+   "marketing"
+  ],
+  "searchTerms": "repeat customer rate and net sales per customer by first order utm source instagram versus google"
+ },
+ "Do customers who first bought with GG100 come back without a discount, or only with another code?": {
+  "functions": [
+   "customers",
+   "finance"
+  ],
+  "searchTerms": "repeat customers acquired with discount code GG100 second order discount code usage"
+ },
+ "Customers whose first order used GG100 — do their later orders use a coupon again or pay full price?": {
+  "functions": [
+   "customers",
+   "finance"
+  ],
+  "searchTerms": "repeat orders discount coupon usage for customers with first order coupon code GG100"
+ },
+ "After a GG100 first purchase, how many repeat orders come without any discount code?": {
+  "functions": [
+   "customers",
+   "finance"
+  ],
+  "searchTerms": "repeat orders without discount code after first purchase with GG100"
+ },
+ "Which two products are most often bought together in one order?": {
+  "functions": [
+   "product"
+  ],
+  "searchTerms": "same order co-occurrence for top product pairs"
+ },
+ "What are the most common product pairs in the same basket?": {
+  "functions": [
+   "product"
+  ],
+  "searchTerms": "most frequent products in same order co-occurrence"
+ },
+ "Top combinations of two items that customers purchase together in a single order": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "top combinations of two products bought together in the same order"
+ },
+ "When a customer buys Socks, what is the most common other category in the same order, and how much more is that order worth?": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "products bought together with category socks and same order net sales"
+ },
+ "In orders with socks, which other product type shows up most, and what's the order value uplift?": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "net sales uplift for orders containing socks and another category by same order co-occurrence"
+ },
+ "Socks basket analysis: most frequent companion category and how much bigger those orders are": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "socks category same order co occurrence companion category and net sales basket size"
+ },
+ "What share of orders contain three or more different products, and what is their average order value compared with single-product orders?": {
+  "functions": [
+   "sales",
+   "product"
+  ],
+  "searchTerms": "share of orders with three or more products and average order value compared to single product orders"
+ },
+ "How many orders have 3+ different products, and how does their AOV compare to orders with one product?": {
+  "functions": [
+   "sales",
+   "product"
+  ],
+  "searchTerms": "orders with three or more products compared to single product order net sales average order value"
+ },
+ "Multi-product baskets (three or more distinct items) versus single-item orders: share and average value": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "share and average net sales of multi-product baskets with three or more distinct items versus single-item orders"
+ },
+ "Which products launched in the last 90 days reached 100 units fastest, and how many days did each take?": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "products launched in the last days reaching units fastest and days taken"
+ },
+ "Of the products we launched in the past 90 days, which hit 100 units sold quickest and in how many days?": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "products launched in date range time to reach one hundred units sold"
+ },
+ "Days to reach 100 units for each recent launch": {
+  "functions": [
+   "product",
+   "inventory"
+  ],
+  "searchTerms": "days to reach units for each recent product launch"
+ },
+ "Of products launched in July, which are still selling in September, and which have stopped?": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "products launched in july and their net sales in september"
+ },
+ "Which July launches are still selling in September and which have gone quiet?": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "product launches in July net sales in September active products versus quiet products"
+ },
+ "Products first sold in July: are they still moving units in September?": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "products first sold in July net sales units in September"
+ },
+ "Which products sell mostly to first-time customers, and which mostly to repeat customers?": {
+  "functions": [
+   "product",
+   "customers"
+  ],
+  "searchTerms": "products sold to first time customers versus repeat customers"
+ },
+ "Which items are bought mainly by new customers and which mainly by returning customers?": {
+  "functions": [
+   "product",
+   "customers"
+  ],
+  "searchTerms": "products purchased by new customers versus repeat customers by order count"
+ },
+ "Product mix of first-time buyers versus repeat buyers": {
+  "functions": [
+   "customers",
+   "product"
+  ],
+  "searchTerms": "product category breakdown by first order customers versus repeat customers"
+ },
+ "How many customers bought 3 or more times but have not ordered in the last 30 days, and what did they spend in total?": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "repeat customers with at least three orders and no order in the last thirty days net sales"
+ },
+ "How many customers with at least three orders have gone quiet for 30+ days, and what is their lifetime spend?": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "repeat customers with at least three orders lapsed for thirty plus days lifetime net sales"
+ },
+ "Lapsed loyal customers: 3 or more orders but nothing in the last month — count and total spend": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "lapsed repeat customers with three or more orders and zero net sales in the last month count and net sales"
+ },
+ "Which customers' second order was bigger than their first, and what share of repeat customers is that?": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "repeat customers whose second order net sales exceeded their first order net sales and share of repeat customers"
+ },
+ "What share of repeat customers spent more on their second order than on their first?": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "share of repeat customers net sales second order greater than first order"
+ },
+ "Customers whose second basket was larger than the first one": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "customers whose second order net sales was larger than the first order"
+ },
+ "What share of last month's revenue came from customers who first bought in the last 30 days?": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "net sales share by new customers first order date"
+ },
+ "How much of last month's revenue came from brand new customers acquired in the last 30 days?": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "net sales from new customers acquired in the last thirty days"
+ },
+ "Share of last month's sales from customers whose first purchase was within the past 30 days": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "share of net sales from repeat customers whose first order was within the past days"
+ },
+ "How did September sales compare with August? How much of the change came from new versus returning customers, and which products drove the returning part?": {
+  "functions": [
+   "sales",
+   "customers"
+  ],
+  "searchTerms": "net sales september compared to august by new versus returning customers and product performance for repeat customers"
+ },
+ "September vs August sales: split the change into new and returning customers, and name the products behind the returning customers' change": {
+  "functions": [
+   "sales",
+   "customers"
+  ],
+  "searchTerms": "net sales month over month difference split by new and repeat customers and products by returning customers"
+ },
+ "What drove the change in sales from August to September — new or repeat buyers, and which products for repeat buyers?": {
+  "functions": [
+   "sales",
+   "customers"
+  ],
+  "searchTerms": "net sales change by month new customers and repeat customers product breakdown for repeat buyers"
+ },
+ "Which product categories lose customers after the first order (the lowest repeat rate), and what should we do about them?": {
+  "functions": [
+   "customers",
+   "product"
+  ],
+  "searchTerms": "product categories by repeat purchase rate and customer retention after first order"
+ },
+ "Which first-purchase categories have the worst repeat rate, and what should we do?": {
+  "functions": [
+   "customers",
+   "product"
+  ],
+  "searchTerms": "first purchase category repeat rate by product type"
+ },
+ "Product types where customers never come back after their first order": {
+  "functions": [
+   "product",
+   "customers"
+  ],
+  "searchTerms": "category repeat customers zero second order"
+ },
+ "Average order value dropped this week; is it fewer items per order, cheaper items, or more first-time buyers?": {
+  "functions": [
+   "sales",
+   "customers"
+  ],
+  "searchTerms": "average order value items per order product price first time buyers this week"
+ },
+ "Why did our average order value fall this week — fewer items per basket, lower prices, or more first-time customers?": {
+  "functions": [
+   "sales",
+   "customers"
+  ],
+  "searchTerms": "average order value items per basket product prices first time customers weekly trend"
+ },
+ "AOV drop this week: decompose into units per order, price per unit and new-customer mix": {
+  "functions": [
+   "sales",
+   "customers"
+  ],
+  "searchTerms": "average order value drop decompose into units per order price per unit and new customer mix this week"
+ },
+ "Which discount code costs us the most in discount per repeat customer it creates?": {
+  "functions": [
+   "finance",
+   "customers"
+  ],
+  "searchTerms": "discount code total discount amount per repeat customer created"
+ },
+ "For each coupon, how much discount did we give per repeat customer it created? Which is the most expensive?": {
+  "functions": [
+   "finance",
+   "customers"
+  ],
+  "searchTerms": "discount code total discount amount per repeat customer for each coupon"
+ },
+ "Discount cost per returning customer by discount code": {
+  "functions": [
+   "finance",
+   "customers"
+  ],
+  "searchTerms": "discount cost per returning customer by discount code"
+ },
+ "What were our net sales in the last 30 days, and how does that compare with the 30 days before?": {
+  "functions": [
+   "sales"
+  ],
+  "searchTerms": "net sales compared to previous period"
+ },
+ "Net sales for the past 30 days versus the previous 30 days": {
+  "functions": [
+   "sales"
+  ],
+  "searchTerms": "net sales by date compared to previous period"
+ },
+ "How is revenue trending — last month's 30 days compared with the 30 before?": {
+  "functions": [
+   "sales"
+  ],
+  "searchTerms": "net sales trend comparing last thirty days with previous thirty days"
+ },
+ "What were our top 10 products by net sales last month?": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "top ten products by net sales last month"
+ },
+ "Best-selling 10 products by revenue in the previous month": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "top ten products by net sales in the previous month"
+ },
+ "Top ten items by net sales for September": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "top ten products by net sales for september"
+ },
+ "Which product types grew the most this month compared with last month, in rupees?": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "category net sales growth this month compared to last month in rupees"
+ },
+ "Which categories grew most in rupees month over month?": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "category net sales growth month over month in rupees"
+ },
+ "Product type sales growth this month vs last month": {
+  "functions": [
+   "sales",
+   "product"
+  ],
+  "searchTerms": "net sales growth by product category this month compared to last month"
+ },
+ "How much did we refund last month, and which products were refunded the most?": {
+  "functions": [
+   "finance",
+   "product"
+  ],
+  "searchTerms": "total refunded amount and top refunded products last month"
+ },
+ "Total refunds last month and the most refunded products": {
+  "functions": [
+   "finance",
+   "product"
+  ],
+  "searchTerms": "total refund amount and most refunded products last month"
+ },
+ "How much money went back to customers as refunds in September, by product?": {
+  "functions": [
+   "finance",
+   "product"
+  ],
+  "searchTerms": "refund amount by product for September"
+ },
+ "How many customers placed more than one order last month?": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "repeat customers with more than one order last month"
+ },
+ "Number of customers with two or more orders in the last month": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "repeat customers with two or more orders in the last month"
+ },
+ "How many shoppers ordered more than once last month?": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "repeat customers who placed more than one order last month"
+ },
+ "Which discount codes brought the most sales in the last 90 days?": {
+  "functions": [
+   "finance",
+   "sales"
+  ],
+  "searchTerms": "discount codes by net sales"
+ },
+ "Top coupon codes by sales over the past 90 days": {
+  "functions": [
+   "finance",
+   "sales"
+  ],
+  "searchTerms": "top discount codes by net sales"
+ },
+ "Which promo codes drove the most revenue in the last three months?": {
+  "functions": [
+   "finance",
+   "sales"
+  ],
+  "searchTerms": "discount codes by net sales last three months"
+ },
+ "Do customers whose first order used a discount code come back for a second order within 60 days more or less often than those who paid full price?": {
+  "functions": [
+   "customers",
+   "finance"
+  ],
+  "searchTerms": "repeat customers second order within days by first order discount code versus full price"
+ },
+ "Do discounted first orders lead to more or fewer second orders within 60 days than full-price first orders?": {
+  "functions": [
+   "customers",
+   "finance"
+  ],
+  "searchTerms": "second order repeat rate within days for discounted versus full price first orders"
+ },
+ "60-day repeat rate: first order with a coupon vs without": {
+  "functions": [
+   "customers",
+   "finance"
+  ],
+  "searchTerms": "sixty day repeat rate for first order with discount code versus without discount code"
+ },
+ "Which product type is most often the FIRST purchase of customers who later became repeat buyers?": {
+  "functions": [
+   "customers",
+   "product"
+  ],
+  "searchTerms": "category of the first purchase for repeat customers"
+ },
+ "What category do repeat buyers most often start with?": {
+  "functions": [
+   "customers",
+   "product"
+  ],
+  "searchTerms": "repeat customers first order product category"
+ },
+ "First-purchase product type of customers who went on to order again": {
+  "functions": [
+   "customers",
+   "product"
+  ],
+  "searchTerms": "category of first order for repeat customers"
+ },
+ "When an order contains a DIY kit, what else is usually in the basket, and how much bigger is that order than one without a DIY kit?": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "products bought together same order co-occurrence with diy kit and net sales order value comparison"
+ },
+ "What do people buy alongside DIY kits, and are orders with a DIY kit larger?": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "products bought together with DIY kits and net sales of orders containing DIY kits"
+ },
+ "DIY kit basket companions and the order value difference vs orders without one": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "orders with DIY kit product category and their same order co-occurrence compared to average net sales"
+ },
+ "Which traffic sources (UTM) bring customers with the highest repeat rate within 90 days?": {
+  "functions": [
+   "marketing",
+   "customers"
+  ],
+  "searchTerms": "utmsource repeat rate second order within ninety days by acquisition channel"
+ },
+ "Which acquisition channels (UTM source) have the best 90-day repeat rate?": {
+  "functions": [
+   "marketing",
+   "customers"
+  ],
+  "searchTerms": "repeat customer rate by utm source within ninety days"
+ },
+ "90-day returning rate of customers by the traffic source of their first order": {
+  "functions": [
+   "customers",
+   "marketing"
+  ],
+  "searchTerms": "repeat customer rate within ninety days grouped by utm source of first order"
+ },
+ "For products launched in the last 6 months, which are selling faster in their first 30 days than our typical launch?": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "products launched in the last six months selling faster in first thirty days than typical launch"
+ },
+ "Which new products from the past six months are outselling a typical launch in their first month?": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "new products launched within past six months net sales compared to typical first month launch"
+ },
+ "Recent launches' first 30 days of sales compared with our median launch": {
+  "functions": [
+   "sales",
+   "product"
+  ],
+  "searchTerms": "recent product launches first thirty days net sales compared with median launch"
+ },
+ "Define \"loyal revenue\" as net sales from a customer's 2nd or later order. What share of our net sales was loyal revenue in each of the last 6 months?": {
+  "functions": [
+   "sales",
+   "customers"
+  ],
+  "searchTerms": "share of net sales from repeat customers by month"
+ },
+ "What percentage of monthly net sales came from repeat orders (a customer's second order onward), for each of the last six months?": {
+  "functions": [
+   "sales",
+   "customers"
+  ],
+  "searchTerms": "monthly net sales percentage from repeat customers second order onward for each month"
+ },
+ "Monthly share of revenue from customers' 2nd+ orders over the past 6 months": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "monthly net sales share by repeat customers second order over the past six months"
+ },
+ "What is our refund rate by price band (refunded ₹ ÷ net sales), for items under ₹200, ₹200–₹499 and ₹500 and above?": {
+  "functions": [
+   "finance",
+   "product"
+  ],
+  "searchTerms": "refund rate by product price band and net sales"
+ },
+ "Refunds as a share of net sales by item price band: under 200, 200 to 499, 500+": {
+  "functions": [
+   "finance",
+   "product"
+  ],
+  "searchTerms": "refunds as a share of net sales by item price band"
+ },
+ "Do cheap or expensive items get refunded more, as refunded rupees over sales?": {
+  "functions": [
+   "finance",
+   "product"
+  ],
+  "searchTerms": "refunded amount over net sales by product price tier"
+ },
+ "What is our average discount depth (discount ₹ ÷ gross sales) by product type, and which types sell mainly on discount?": {
+  "functions": [
+   "finance",
+   "product"
+  ],
+  "searchTerms": "average discount depth discount amount divided by gross sales by category"
+ },
+ "Discount as a percentage of gross sales by category — which categories depend on discounts?": {
+  "functions": [
+   "finance",
+   "product"
+  ],
+  "searchTerms": "discount percentage of gross sales by product category"
+ },
+ "Average markdown depth per product type": {
+  "functions": [
+   "finance",
+   "product"
+  ],
+  "searchTerms": "average markdown depth per category and product"
+ },
+ "Why were sales lower last week than the week before, and what should we do about it this week?": {
+  "functions": [
+   "sales"
+  ],
+  "searchTerms": "net sales weekly comparison previous week drop"
+ },
+ "Sales dropped last week compared with the week before — why, and what should we do this week?": {
+  "functions": [
+   "sales"
+  ],
+  "searchTerms": "net sales week over week comparison and drivers"
+ },
+ "What caused last week's lower revenue versus the prior week?": {
+  "functions": [
+   "sales"
+  ],
+  "searchTerms": "net sales week over week comparison and trend analysis"
+ },
+ "Which products from last year's Diwali season should we stock up on now, and how many units did they sell then?": {
+  "functions": [
+   "inventory",
+   "product"
+  ],
+  "searchTerms": "products sold during diwali season last year units sold inventory stock up"
+ },
+ "Which products sold best during last year's Diwali season and how many units, so we can restock?": {
+  "functions": [
+   "product",
+   "inventory"
+  ],
+  "searchTerms": "best selling products units sold during diwali season last year"
+ },
+ "Diwali 2025 top sellers by units to plan stock now": {
+  "functions": [
+   "product",
+   "inventory"
+  ],
+  "searchTerms": "top selling products by units for Diwali period to plan inventory"
+ },
+ "Define 'gift intensity' as units per order on orders over ₹500. What was it last month by category?": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "units per order on orders over fifty currency units by category last month"
+ },
+ "Units per order for orders above ₹500, by category, last month": {
+  "functions": [
+   "sales",
+   "product"
+  ],
+  "searchTerms": "units per order for net sales above threshold by category last month"
+ },
+ "Items per basket on big orders (over 500 rupees) split by product category": {
+  "functions": [
+   "sales",
+   "product"
+  ],
+  "searchTerms": "average items per order for high value orders over five hundred by product category"
+ },
+ "What's our 'discount reliance' — net sales from lines that had a discount ÷ total net sales — by week for the last 8 weeks?": {
+  "functions": [
+   "finance",
+   "sales"
+  ],
+  "searchTerms": "discount reliance net sales from discounted lines divided by total net sales by week"
+ },
+ "Weekly share of net sales from discounted lines over the past 8 weeks": {
+  "functions": [
+   "finance",
+   "sales"
+  ],
+  "searchTerms": "weekly net sales share of discounted lines over the past weeks"
+ },
+ "How dependent are we on discounts week by week — net sales of discounted items over total": {
+  "functions": [
+   "finance",
+   "sales"
+  ],
+  "searchTerms": "net sales of discounted items over total net sales week by week"
+ },
+ "'Weekend lift' = average weekend-day net sales ÷ average weekday net sales. What was it by month for the last 6 months?": {
+  "functions": [
+   "sales"
+  ],
+  "searchTerms": "average weekend day net sales divided by average weekday net sales by month"
+ },
+ "Average weekend daily sales divided by average weekday daily sales, per month for 6 months": {
+  "functions": [
+   "sales"
+  ],
+  "searchTerms": "average weekend daily net sales divided by average weekday daily net sales per month"
+ },
+ "How much stronger are Saturdays and Sundays than weekdays each month?": {
+  "functions": [
+   "sales"
+  ],
+  "searchTerms": "net sales by day of week weekend versus weekday by month"
+ },
+ "Define 'basket depth' as the average number of distinct products per order. How has it moved month by month over the last 6 months?": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "average number of distinct products per order month by month over the last six months"
+ },
+ "Average distinct products per order by month for the last six months": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "average distinct products per order by month for the last six months"
+ },
+ "Monthly trend of how many different items each order contains": {
+  "functions": [
+   "sales",
+   "product"
+  ],
+  "searchTerms": "monthly trend of average number of different products per order"
+ },
+ "For customers whose first order contained a Jigsaw Puzzle, what share bought a DIY kit in a later order?": {
+  "functions": [
+   "customers",
+   "product"
+  ],
+  "searchTerms": "share of customers with first order containing jigsaw puzzle who bought diy kit in second order"
+ },
+ "Customers who started with a jigsaw puzzle — what share later bought a DIY kit?": {
+  "functions": [
+   "customers",
+   "product"
+  ],
+  "searchTerms": "share of customers starting with category jigsaw puzzle who later purchased category diy kit"
+ },
+ "Cross-sell from a first-order jigsaw puzzle to a later DIY kit purchase": {
+  "functions": [
+   "product",
+   "customers"
+  ],
+  "searchTerms": "first order jigsaw puzzle followed by second order diy kit repeat customer sequence"
+ },
+ "What is the average number of days between a customer's 1st and 2nd order, by the category of their first order?": {
+  "functions": [
+   "customers",
+   "product"
+  ],
+  "searchTerms": "average days between first order and second order by first order category"
+ },
+ "Days from first to second order, averaged, per first-order category": {
+  "functions": [
+   "customers",
+   "product"
+  ],
+  "searchTerms": "average days from first order to second order per first order category"
+ },
+ "How long until a customer's next order, by the category they first bought?": {
+  "functions": [
+   "customers",
+   "product"
+  ],
+  "searchTerms": "time between first order and second order grouped by first category"
+ },
+ "What were our total net sales from orders that contained both a Bottle and a Key holder?": {
+  "functions": [
+   "sales",
+   "product"
+  ],
+  "searchTerms": "total net sales for orders containing both bottle and key holder products"
+ },
+ "Net sales of orders that had both a bottle and a key holder in them": {
+  "functions": [
+   "sales",
+   "product"
+  ],
+  "searchTerms": "net sales of orders containing both a bottle and a key holder"
+ },
+ "Revenue from baskets combining Bottle and Key holder categories": {
+  "functions": [
+   "product",
+   "sales"
+  ],
+  "searchTerms": "net sales for orders containing both bottle and key holder categories"
+ },
+ "Over the last 90 days, how much bigger is the average order that contains a DIY kit than an order without one?": {
+  "functions": [
+   "sales",
+   "product"
+  ],
+  "searchTerms": "average order value comparison between orders containing a diy kit and orders without one"
+ },
+ "Last 90 days: average order value with a DIY kit vs without": {
+  "functions": [
+   "sales",
+   "product"
+  ],
+  "searchTerms": "average order value by orders containing a DIY kit compared to orders without"
+ },
+ "How much larger are orders containing a DIY kit than other orders over the past 3 months?": {
+  "functions": [
+   "sales",
+   "product"
+  ],
+  "searchTerms": "average net sales comparison for orders containing diy kit versus other orders"
+ },
+ "Which customers used to buy from us at least 3 times but have not ordered in the last 120 days, and how much did they spend with us in total?": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "repeat customers with at least three orders and no order in the last hundred twenty days total net sales"
+ },
+ "List customers with 3+ orders who have not bought in 120 days and their total spend": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "customers with three or more orders and no purchase in one hundred twenty days and net sales"
+ },
+ "Win-back list: frequent buyers silent for four months, with lifetime value": {
+  "functions": [
+   "customers",
+   "sales"
+  ],
+  "searchTerms": "repeat customers lapsed four months net sales lifetime value"
+ }
+}

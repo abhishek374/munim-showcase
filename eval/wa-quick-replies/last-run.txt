@@ -1,0 +1,61 @@
+messages 223  jev failures 0
+latency ms  p50 393  p90 537  max 1016
+cost  total 1.636¢  per message 0.0073¢
+
+shipped thresholds {"STATIC_MIN":0.6,"DQ_VETO":0.3,"STATUS_MIN":0.5,"CANCEL_MIN":0.6,"SAME_MIN":0.6,"CORRECTION_MIN":0.7}
+exact 220/223   REAL QUESTIONS CANNED: 0   WRONGLY MERGED AS CORRECTIONS: 0
+
+route                       n   precision  recall
+ask                         80     98%     100%
+cancel                       7    100%     100%
+correction                  22    100%      95%
+queue                       21     95%     100%
+repeat                      14    100%     100%
+static:are_you_bot           4    100%     100%
+static:complaint_wrong       5    100%      80%
+static:date_today            5    100%     100%
+static:goodbye               6    100%     100%
+static:greeting              6    100%     100%
+static:help_usage            4    100%     100%
+static:how_are_you           3    100%     100%
+static:human                 5    100%     100%
+static:ok_ack               10    100%     100%
+static:thanks                9    100%     100%
+static:what_do_you_do        4    100%      75%
+static:who_are_you           5    100%     100%
+status                      13    100%     100%
+
+misroutes:
+  m110 "what is this number for"  expected static:what_do_you_do got ask
+  m127 "these numbers look off"  expected static:complaint_wrong got ask
+  m201 "September ka dikhao" [pending]  expected correction got queue
+
+sweep (STATIC_MIN × DQ_VETO): exact / real-canned
+  static 0.4  dq0.3: 221/0   dq0.4: 221/1   dq0.5: 221/1   dq0.6: 221/1   dq0.7: 220/2
+  static 0.5  dq0.3: 221/0   dq0.4: 221/1   dq0.5: 221/1   dq0.6: 221/1   dq0.7: 220/2
+  static 0.6  dq0.3: 220/0   dq0.4: 220/1   dq0.5: 220/1   dq0.6: 220/1   dq0.7: 219/2
+  static 0.7  dq0.3: 220/0   dq0.4: 220/1   dq0.5: 220/1   dq0.6: 220/1   dq0.7: 220/1
+  static 0.8  dq0.3: 220/0   dq0.4: 220/1   dq0.5: 220/1   dq0.6: 220/1   dq0.7: 220/1
+
+sweep CORRECTION_MIN: correction precision / recall / wrongly merged
+  correction_min 0.5  precision 100%  recall  95%  merged 0  real-canned 0
+  correction_min 0.6  precision 100%  recall  95%  merged 0  real-canned 0
+  correction_min 0.7  precision 100%  recall  95%  merged 0  real-canned 0
+  correction_min 0.8  precision 100%  recall  91%  merged 0  real-canned 0
+  correction_min 0.9  precision 100%  recall  86%  merged 0  real-canned 0
+
+fallback probe (flash-lite):
+{"level":"info","msg":"gemini request policy","tier":"standard (none sent)","fallbackChain":["gemini-3.6-flash","gemini-3.7-flash","gemini-3.8-flash"],"demoKey":false}
+  m001 "sales yesterday?" expected ask got ask (1533 ms)
+  m010 "why did koramangala sales drop last week" expected ask got ask (872 ms)
+  m081 "thank you" expected static:thanks got static:thanks (906 ms)
+  m089 "ok" expected static:ok_ack got static:ok_ack (1126 ms)
+  m103 "aaj kya date hai" expected static:date_today got static:date_today (972 ms)
+  m146 "rehne do" expected cancel got cancel (926 ms)
+  m150 "??" expected status got status (946 ms)
+  m160 "yesterday's total sales pls" expected repeat got repeat (876 ms)
+  m163 "koramangala sales kyu gire" expected repeat got repeat (955 ms)
+  m175 "rehne do" expected cancel got cancel (853 ms)
+  m185 "only for socks" expected correction got correction (968 ms)
+  m206 "and what about refunds?" expected queue got queue (899 ms)
+  fallback cost 0.0437¢ a message

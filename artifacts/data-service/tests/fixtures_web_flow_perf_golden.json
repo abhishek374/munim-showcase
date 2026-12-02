@@ -1,0 +1,121 @@
+{
+  "payment_funnel_stage_sessions": [
+    {
+      "stage": "checkout_started",
+      "value": 5491.0
+    },
+    {
+      "stage": "first_attempt_failed_card_auth",
+      "value": 762.0
+    },
+    {
+      "stage": "first_attempt_failed_technical",
+      "value": 413.0
+    },
+    {
+      "stage": "first_attempt_succeeded",
+      "value": 3504.0
+    },
+    {
+      "stage": "payment_attempted",
+      "value": 4679.0
+    },
+    {
+      "stage": "purchase_completed",
+      "value": 4174.0
+    },
+    {
+      "stage": "recovered_via_retry",
+      "value": 670.0
+    }
+  ],
+  "payment_funnel_stage_rate": [
+    {
+      "stage": "checkout_started",
+      "value": 100.0
+    },
+    {
+      "stage": "first_attempt_failed_card_auth",
+      "value": 16.285531096388116
+    },
+    {
+      "stage": "first_attempt_failed_technical",
+      "value": 8.826672365890149
+    },
+    {
+      "stage": "first_attempt_succeeded",
+      "value": 74.88779653772174
+    },
+    {
+      "stage": "payment_attempted",
+      "value": 85.21216536150064
+    },
+    {
+      "stage": "purchase_completed",
+      "value": 89.2070955332336
+    },
+    {
+      "stage": "recovered_via_retry",
+      "value": 57.02127659574469
+    }
+  ],
+  "funnel_stage_table": {
+    "rows": [
+      {
+        "stage": "session_to_view",
+        "actualRatePct": 69.78438178616008,
+        "baselineRatePct": 69.791707955131,
+        "impactInr": -723.5516214364137
+      },
+      {
+        "stage": "view_to_cart",
+        "actualRatePct": 19.197784965206314,
+        "baselineRatePct": 18.814158538143715,
+        "impactInr": -0.0
+      },
+      {
+        "stage": "cart_to_checkout",
+        "actualRatePct": 70.08296107211231,
+        "baselineRatePct": 70.64372500188665,
+        "impactInr": -55824.34400696378
+      },
+      {
+        "stage": "checkout_to_purchase",
+        "actualRatePct": 76.01529775997086,
+        "baselineRatePct": 74.34568956308087,
+        "impactInr": -0.0
+      }
+    ]
+  },
+  "net_sales_identity": {
+    "totalActual": 7002505.0,
+    "totalBaseline": 5946984.5,
+    "gap": 1055520.5,
+    "rows": [
+      {
+        "term": "sessions",
+        "actual": 58483,
+        "baseline": 50458.0,
+        "contributionInr": 953518.5231239095
+      },
+      {
+        "term": "website_conversion_rate",
+        "actual": 0.071371167689756,
+        "baseline": 0.06896329620674621,
+        "contributionInr": 221717.33048656213
+      },
+      {
+        "term": "orders_per_purchasing_session",
+        "actual": 1.0,
+        "baseline": 1.0170270852791148,
+        "contributionInr": -109075.43432163767
+      },
+      {
+        "term": "online_aov",
+        "actual": 1677.648538572113,
+        "baseline": 1680.41381746256,
+        "contributionInr": -10639.91928883345
+      }
+    ]
+  }
+}

@@ -1,0 +1,120 @@
+[
+  {
+    "call": "{\"dimension\":[\"store_id\"],\"metric\":\"aged_stock_value\",\"table\":\"v4_inventory_current\"}",
+    "label": "v4_inventory_current.aged_stock_value by store_id",
+    "status": "ok",
+    "rows": [
+      {
+        "store_id": "s1",
+        "value": 287145
+      },
+      {
+        "store_id": "s10",
+        "value": 1999964
+      },
+      {
+        "store_id": "s11",
+        "value": 362501
+      },
+      {
+        "store_id": "s2",
+        "value": 657987
+      },
+      {
+        "store_id": "s3",
+        "value": 101596
+      },
+      {
+        "store_id": "s4",
+        "value": 1456448
+      },
+      {
+        "store_id": "s5",
+        "value": 482386
+      },
+      {
+        "store_id": "s6",
+        "value": 741799
+      },
+      {
+        "store_id": "s7",
+        "value": 1132282
+      },
+      {
+        "store_id": "s8",
+        "value": 398985
+      },
+      {
+        "store_id": "s9",
+        "value": 1264615
+      },
+      {
+        "store_id": "web",
+        "value": 219007
+      }
+    ]
+  },
+  {
+    "call": "{\"metric\":\"aged_stock_value\",\"table\":\"v4_inventory_current\"}",
+    "label": "v4_inventory_current.aged_stock_value",
+    "status": "ok",
+    "value": 9104715
+  },
+  {
+    "call": "{\"dimension\":[\"store_id\"],\"metric\":\"capital_in_stock\",\"table\":\"v4_inventory_current\"}",
+    "label": "v4_inventory_current.capital_in_stock by store_id",
+    "status": "ok",
+    "rows": [
+      {
+        "store_id": "s1",
+        "value": 16563772
+      },
+      {
+        "store_id": "s10",
+        "value": 12649066
+      },
+      {
+        "store_id": "s11",
+        "value": 13522060
+      },
+      {
+        "store_id": "s2",
+        "value": 34640805
+      },
+      {
+        "store_id": "s3",
+        "value": 28889429
+      },
+      {
+        "store_id": "s4",
+        "value": 14178078
+      },
+      {
+        "store_id": "s5",
+        "value": 21072128
+      },
+      {
+        "store_id": "s6",
+        "value": 13737196
+      },
+      {
+        "store_id": "s7",
+        "value": 17153703
+      },
+      {
+        "store_id": "s8",
+        "value": 20122764
+      },
+      {
+        "store_id": "s9",
+        "value": 12624588
+      }
+    ]
+  },
+  {
+    "call": "{\"metric\":\"capital_in_stock\",\"table\":\"v4_inventory_current\"}",
+    "label": "v4_inventory_current.capital_in_stock",
+    "status": "ok",
+    "value": 205153589
+  }
+]

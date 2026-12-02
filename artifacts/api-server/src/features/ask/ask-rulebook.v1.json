@@ -1,0 +1,1064 @@
+{
+  "version": "2026-10-07.1",
+  "about": "The Ask rulebook (ASK_RULEBOOK, rulebook.ts; founder design of 5-Oct-2026). ONE file feeds both the answer prompt (each rule's `rule`, `bad` and `good`, compactly, in the static part of the system prompt) and the TypeSafe Jev check after finalize (each rule's `check`: a yes/no question with criteria, plus a sentence pointer). Supersedes issue-check.v1.json: the 18 issue types of the d2c catalogue (Claude outputs/ask-issue-checker/catalogue.md) keep their check wording word for word, so the measured AUCs and thresholds carry over; six best-practice rules are added. route: answer = a whole-answer revision, accepted per rule, with one retry round (at most two revision calls); planner = the planner replans once for the missing piece, with code-built companion calls (answer+planner); log = recorded only (the issue is owned by code or Jev's signal is too weak to act on). Thresholds (founder, 5-Oct-2026): 0.5 by default; the F1-maximising cut-off on the 83 labelled answers where a rule has at least 5 positives (thresholds.py / thresholds.md beside the readout). modes: brand = a brand with capabilities.json; demo = the legacy / demo store; both. drop = a sentence flagged for this rule may simply be removed when the revision is rejected or skipped (issue-check.ts dropSafety). The data the brand lacks is never written here: it comes from capabilities.json at check time (brand_context).",
+  "pointerMin": 0.6,
+  "reviseEstimateCents": 0.6,
+  "replanEstimateCents": 2.5,
+  "deadlineMarginMs": {
+    "check": 5000,
+    "revise": 30000,
+    "replan": 60000
+  },
+  "maxRequestTokens": 56000,
+  "rules": [
+    {
+      "id": "answer_first",
+      "name": "answer first",
+      "rule": "The first sentence gives the figure (or names the items) the question asks for, with its period. Method notes, caveats and checks come after.",
+      "why": "The owner reads the first line; front-load the answer (GOV.UK, Analysis Function 'Writing about data').",
+      "good": "Net sales in September 2026 were ₹14.60L, down 1.7% from ₹14.85L in August.",
+      "bad": "Net Sales from bill lines (₹) overall over 2026-09-01 → 2026-09-30 was WITHIN its normal range.",
+      "check": {
+        "q": "Does the first sentence fail to give the figure (or name the items) the question asks for, with its period?",
+        "yes": "S1 is a preamble, a method note, a caveat, an anomaly-check verdict on a question that did not ask whether anything was normal, or a figure other than the one asked.",
+        "no": "S1 states the asked-for figure or names the asked-for items, with the period."
+      },
+      "fix": "Open with the asked-for figure or items and the period; move everything else after it.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, no labels)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B1",
+      "prompt": true
+    },
+    {
+      "id": "non_answer",
+      "catalogue": 8,
+      "name": "non-answer or missing breakdown",
+      "rule": "Give the figure or breakdown the question asks for, at the grain it asks. Never say a breakdown was 'not gathered'.",
+      "why": "A store total for 'which products are gaining' answers a different question.",
+      "good": "Super Hero gained most (+₹18.2K), then Marine Life (+₹9.1K) and Anime (+₹6.4K); the table lists all 65 products.",
+      "bad": "However, product-level sales were not gathered in this pass — only store-wide daily totals were fetched.",
+      "check": {
+        "q": "Does the answer fail to give the figure or breakdown the question asks for, even though the data could answer it?",
+        "yes": "e.g. a 'which products are gaining or losing' question answered with only a store total and 'product-level sales were not gathered'.",
+        "no": "The asked-for figure or breakdown is given (a correct refusal for data the brand truly lacks, such as margin with no costs, is no)."
+      },
+      "fix": "Lead with the asked-for figure or breakdown from the executed results.",
+      "missing": "the figure or breakdown the question asks for, at the grain it names (one call at that grain)",
+      "route": "planner",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (<5 positives)",
+        "positives": 2,
+        "n": 83
+      },
+      "modes": "both",
+      "practice": "B1",
+      "prompt": true
+    },
+    {
+      "id": "wrong_grain",
+      "catalogue": 11,
+      "name": "wrong grain, entity or measure",
+      "rule": "Measure the grain, entity and measure the question names: products when it says products (not SKU variants), the discount it asks about (not another one).",
+      "why": "A real figure at the wrong level answers a different question.",
+      "good": "Drivers = change in net sales by product, Aug → Sep: Super Hero +₹18.2K …",
+      "bad": "DIY Pixel Characters - Dog - Brown +₹4,600 (a SKU variant, when products were asked).",
+      "check": {
+        "q": "Does the answer measure a different grain, entity or measure from the one asked (e.g. SKU variants when products were asked, first-order discount when total discount was asked)?",
+        "yes": "The figures are at another level of detail or for another quantity than the question asks, without saying so.",
+        "no": "Grain, entity and measure match the question."
+      },
+      "fix": "Use the figures at the grain, entity and measure the question asks.",
+      "missing": "the figures at the grain, entity and measure the question names",
+      "route": "planner",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (<5 positives)",
+        "positives": 4,
+        "n": 83
+      },
+      "modes": "both",
+      "practice": "B3",
+      "prompt": true
+    },
+    {
+      "id": "baseline_offsets",
+      "name": "comparison without its baseline",
+      "rule": "A comparison, change or 'why' carries the other side: the earlier period, the baseline or the offsets, as figures. Compare like with like (whole month with whole month).",
+      "why": "A change with only one side shown cannot be checked (Analysis Function: put the data into context).",
+      "good": "September net sales were ₹14.60L against ₹14.85L in August (−1.7%).",
+      "bad": "September net sales were ₹14.60L, a slight decline.",
+      "check": {
+        "q": "Does the question ask for a comparison or a change (vs another period, growth, up or down, why it moved) while the executed results hold no figure for the other period or the baseline it needs?",
+        "yes": "e.g. 'how did September compare with August?' answered from September rows only; a growth or decline stated with no earlier-period figure in the results.",
+        "no": "The question needs no comparison, or the executed results hold both sides (both periods, or the baseline / offsets)."
+      },
+      "fix": "Show both sides of the comparison as figures.",
+      "missing": "the comparison period or baseline the question needs, as its own call over the matching window",
+      "route": "planner",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, no labels)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B4",
+      "prompt": true
+    },
+    {
+      "id": "period_without_comparison",
+      "name": "a period answer with no comparison",
+      "rule": "A figure for a period (yesterday, last week, last month) carries a comparison in the same units: the comparison the owner asked for, or, when none was asked, the default one (a 1-day figure against the daily average of the 7 days before; a 2-7 day figure against the daily average of the 30 days before; a longer one against the previous period; a rate against the same rate over that window).",
+      "why": "A number with nothing beside it cannot be read as good or bad; the owner should not have to ask 'compared with what?'.",
+      "good": "Net sales yesterday were ₹81.3K against a daily average of ₹65.4K over the 7 days before (+24.4%).",
+      "bad": "Net sales yesterday were ₹81.3K.",
+      "check": {
+        "q": "Does the answer state a figure for a period while giving no comparison for it — neither one the question asked for nor a default one (a trailing daily average, the same rate over an earlier window, or the previous period)?",
+        "yes": "e.g. 'what were net sales yesterday?' answered with yesterday's figure alone; 'conversion rate last week' answered with the week's rate and nothing to set it against.",
+        "no": "The question asks for no comparison, or names one and the answer gives it, or the answer sets the period's figure against an earlier window, an average or a share in the same units (a one-day figure against a 7-day TOTAL is not the same units)."
+      },
+      "fix": "Add the comparison the question asked for, or the default one, as figures from the executed results.",
+      "missing": "the default comparison: the same call over the trailing window (7 days before a 1-day window, 30 days before a 2-7 day window, the previous period for longer ones)",
+      "route": "planner",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, 9-Oct-2026, shadow, no labels)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B4",
+      "prompt": false
+    },
+    {
+      "id": "wrong_window",
+      "name": "figures for another window, no reason",
+      "rule": "The figures cover the period the question names. When code reads it differently (e.g. 'this month' with under 7 days of data is the last full month), the answer says so.",
+      "why": "A figure for the wrong dates is as wrong as an invented one.",
+      "good": "October has 1 day of data, so this compares September with August.",
+      "bad": "'August net sales' answered with 2 Sep – 1 Oct figures and no word on why.",
+      "check": {
+        "q": "Are the figures for a different period than the question names, with no reason given anywhere in the answer (a stated reason, including the 'Window:' line, counts)? Use `planned_windows` (each executed call's window) against `brand_context.latest_data_day`: a month or season named without a year means the latest one on record.",
+        "yes": "The question names a period; the executed results cover another; neither the text nor the Window line says why. Or: 'August' with no year read as an earlier August (e.g. August 2024) when a later August is on record.",
+        "no": "The figures cover the period asked, or the answer says which period is used instead and why."
+      },
+      "fix": "Use the window the question names.",
+      "missing": "the figures for the period the question names",
+      "route": "planner",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, no labels)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B4",
+      "prompt": true
+    },
+    {
+      "id": "window_shift_unstated",
+      "catalogue": 2,
+      "name": "window shift not stated up front",
+      "rule": "When the figures use another period than the one asked, the FIRST sentence says which period and why.",
+      "why": "A note only in the Window line is read after the figure has been misread.",
+      "good": "October has 1 day of data, so this compares September with August. …",
+      "bad": "Comparing September 2026 to August 2026 product net sales momentum … (asked about 'this month').",
+      "check": {
+        "q": "Did the answer use a different period from the one the question names (e.g. September for 'this month') WITHOUT saying so, and why, in its first sentence?",
+        "yes": "The question asks about 'this month' / 'this week' / a named period, the figures are for a different period, and the first sentence does not say the period was shifted and why (a note only in the 'Window:' line or nowhere counts as yes).",
+        "no": "The figures are for the period the question names, or the first sentence says plainly which period is used instead and why (e.g. 'October has 1 day of data, so this compares September with August')."
+      },
+      "fix": "Open with which period the figures cover and why it differs from the one asked (the Window line says it).",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.65,
+      "thresholdBasis": {
+        "method": "max-F1",
+        "positives": 5,
+        "n": 83
+      },
+      "modes": "both",
+      "practice": "B1, B3",
+      "prompt": true
+    },
+    {
+      "id": "unstated_reading",
+      "catalogue": 16,
+      "name": "reading or window not stated",
+      "rule": "State the reading the figure depends on: the dates, the week definition, which orders or customers count, net vs gross.",
+      "why": "The owner cannot tell what was measured otherwise (Analysis Function: be clear about methods).",
+      "good": "Window: 4 Sep – 1 Oct 2026 (4 weeks of 7 days ending on the latest data day).",
+      "bad": "Over the last 30 days … (no dates, no Window line).",
+      "check": {
+        "q": "Does the answer leave out a reading the figure depends on (the date range, the week definition, which orders or customers are counted, a channel reading), so the owner cannot tell what was measured?",
+        "yes": "e.g. 'last 30 days' with no dates and no Window line; Sunday-start weeks not said; 'days' without saying calendar days where that was asked.",
+        "no": "The window and the reading the figure depends on are stated in the text or in the code-added lines."
+      },
+      "fix": "Name the window and the reading.",
+      "route": "log",
+      "drop": false,
+      "threshold": 0.3,
+      "thresholdBasis": {
+        "method": "max-F1 (Jev AUC 0.56: no signal, logged only)",
+        "positives": 5,
+        "n": 83
+      },
+      "modes": "both",
+      "practice": "B3",
+      "prompt": true
+    },
+    {
+      "id": "mislabel",
+      "catalogue": 3,
+      "name": "label that does not match the figure",
+      "rule": "Label each figure with the period, measure and group it actually is.",
+      "why": "'This month' on September figures misleads even when the number is right.",
+      "good": "In September 2026, net sales reached ₹14.60L, from ₹14.85L in August 2026.",
+      "bad": "DIY kit sold the most this month at ₹9.23L (a September figure).",
+      "check": {
+        "q": "Does the answer label a figure with a period, measure or category that does not match what the figure actually is?",
+        "yes": "e.g. 'this month' or 'This Month' column for September figures; 'last 30 days (1 Sep - 30 Sep)'; 'week of 12 Sep' for the week ending 12 Sep; 'Total Acquisition Discount' for a first-order discount; a Window line that contradicts the period in the text; 'direct' called a tagged source.",
+        "no": "Every period, measure and group label matches the figure it is attached to."
+      },
+      "fix": "Label each figure with the period and measure it actually is.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.4,
+      "thresholdBasis": {
+        "method": "round 6 (6-Oct-2026): answer route; max-Youden J on the round-6 + batch-5 shadow scores (max-F1 is degenerate there: flag everything); 0.4 gives P 0.75 / R 0.55, F1 0.63",
+        "positives": 11,
+        "n": 18
+      },
+      "modes": "both",
+      "practice": "B3, B4",
+      "prompt": true
+    },
+    {
+      "id": "derived_figure",
+      "catalogue": 1,
+      "name": "untraceable derived figure",
+      "rule": "Every figure is in the gathered results or derived from them so the code can re-check it. Never a share, total, difference or count of days you cannot trace.",
+      "why": "Every figure must be traceable to a source row; code recomputes shares and counts (derived-figures.ts).",
+      "good": "bottoming at 5 AM with just 10 orders (0.31% share) — the row's own share.",
+      "bad": "… to capture 54% of daily order volume (the rows give 58.7%).",
+      "check": {
+        "q": "Does the answer state a share, percentage, total, difference, count of days or other derived number that is NOT shown in the executed results and that does not follow from them (or contradicts them)?",
+        "yes": "A computed figure (e.g. '54% of daily volume', '17 days with no refunds', '63% of the decrease', a total that leaves out a row) that cannot be found in or checked against the executed results, or disagrees with them.",
+        "no": "Every number in the prose appears in the executed results (allowing rounding such as 14.86L for 1,486,316), or is plainly a date, a count of rows shown, or a window length."
+      },
+      "fix": "Use only figures the results give; code recomputes the rest.",
+      "route": "log",
+      "drop": false,
+      "threshold": 0.85,
+      "thresholdBasis": {
+        "method": "max-F1 (owned by code: derived-figures.ts, the validator)",
+        "positives": 9,
+        "n": 83
+      },
+      "modes": "both",
+      "practice": "B2",
+      "prompt": true
+    },
+    {
+      "id": "internal_inconsistency",
+      "catalogue": 17,
+      "name": "text, table and lines disagree",
+      "rule": "The text, the table and the code-built lines tell one story on one reading.",
+      "why": "An answer that contradicts itself cannot be trusted on either side.",
+      "good": "Headline, split and drivers all on the same order-level reading.",
+      "bad": "'(2.11% share)' in the text while the table shows 0.31%.",
+      "check": {
+        "q": "Do two parts of the answer disagree with each other (text vs table, text vs Window line, two figures for the same thing, a headline and its drivers on different readings)?",
+        "yes": "e.g. the text total leaves out a table row; '2.11% share' while the table shows 0.31%; 'within its normal range' next to 'down 1.7%'.",
+        "no": "All parts agree."
+      },
+      "fix": "Make the text agree with the table and the code-built lines.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "round 6 (6-Oct-2026): answer route at the 0.5 default; the round-6 shadow scores hold no judge-labelled positive (batch 5's issue check did not score this rule), so no tuning",
+        "positives": 0,
+        "n": 11
+      },
+      "modes": "both",
+      "practice": "B2",
+      "prompt": true
+    },
+    {
+      "id": "fewer_items",
+      "catalogue": 12,
+      "name": "fewer items than asked",
+      "rule": "Name every item the question asks for (up to 5 by name; more: the first 3 and 'the table lists all N'); never fold qualifying rows into 'other'.",
+      "why": "Dropping a qualifying row hides exactly what was asked.",
+      "good": "The four products losing ground: A (−₹3.1K), B (−₹2.4K), C (−₹1.2K) and D (−₹0.9K).",
+      "bad": "Jigsaw Puzzle Chibi CP lost the most (when four products qualify and only one is named).",
+      "check": {
+        "q": "Does the answer name or show fewer items than the question asks for, or leave out rows that qualify (e.g. only one 'losing' product named, qualifying codes folded into an 'other' row, a qualifying category missing from a lowest-rate list)?",
+        "yes": "Items the question asks for, which the results contain, are missing, hidden in a remainder row, or not named.",
+        "no": "Every asked-for item is shown or named, and a remainder row holds only non-qualifying rows."
+      },
+      "fix": "Name or show every qualifying item.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.3,
+      "thresholdBasis": {
+        "method": "max-F1 (owned by code: answer-table.ts, dropped-row repairs)",
+        "positives": 13,
+        "n": 83
+      },
+      "modes": "both",
+      "practice": "B1",
+      "prompt": true
+    },
+    {
+      "id": "false_superlative",
+      "catalogue": 15,
+      "name": "superlative the rows contradict",
+      "rule": "A 'highest / fastest / lowest / most' claim holds against EVERY row of the result, shown or not, and never crowns a low-volume row.",
+      "why": "A ranking claim is checkable; a wrong one is a wrong figure.",
+      "good": "Bookmark buyers convert fastest: 2 calendar days (6 repeat customers).",
+      "bad": "DIY kit buyers return fastest at a median of 10 days (Bag Charm is 6).",
+      "check": {
+        "q": "Does the answer call something the highest / fastest / peak / lowest, or give a ranking order, that the rows it shows (or holds) contradict, or crown a low-volume row?",
+        "yes": "e.g. 'DIY kit buyers return fastest at 10 days' when Bag Charm is 6 days; 'MUSKAAN100 was the highest' on 2 orders; 'gg100 followed by august100' when diy250 sits between.",
+        "no": "Every superlative and order matches the rows shown and the volume rule."
+      },
+      "fix": "Take the winner from the rows.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.45,
+      "thresholdBasis": {
+        "method": "max-F1 0.45 on the 83 labelled answers; answer route since fix 4 (fix 1's live j18: a code repair crowned the wrong row, nothing acted on the flag) — refit in shadow",
+        "positives": 6,
+        "n": 83
+      },
+      "modes": "both",
+      "practice": "B2",
+      "prompt": true
+    },
+    {
+      "id": "table_order_lead",
+      "name": "the table's order contradicts the lead",
+      "rule": "The table runs in the order the lead sentence reads: a lead that names the lowest row sits over a table sorted lowest first, and the lead row is the table's first row.",
+      "why": "Fix 1 live j18 / r6 j18: 'fur slipper loses the most customers' led a table ranked highest repeat rate first, so the owner read the opposite ranking.",
+      "good": "Fur slipper keeps the fewest customers: 0% repeat rate (0 of 35). [table: lowest repeat rate first, fur slipper on top]",
+      "bad": "Fur slipper loses the most customers (0% repeat rate). [table: highest repeat rate first, mugs on top]",
+      "check": {
+        "q": "Using `table_order` (the table's sort column, direction and first row, computed in code), does the answer's lead sentence rank or crown rows in the opposite direction to the table, or lead with a row the table does not put first?",
+        "yes": "The lead names the lowest / worst row while the table runs highest first (or the reverse), or the lead's row is not the table's first row for a ranking question.",
+        "no": "There is no table, the table is not a ranking, or the lead reads in the table's own order."
+      },
+      "fix": "Lead with the table's first row in the table's own direction, or say plainly which way the table is sorted.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, fix 4, no labels)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B2",
+      "prompt": false
+    },
+    {
+      "id": "minimum_base",
+      "name": "invented minimum base",
+      "rule": "Never cut, filter or rank by a minimum base nobody set, and never crown a row with a tiny base; a small-base row stays in the list with a caveat.",
+      "why": "J18: an invented 'base ≥ 50' dropped exactly the three 0% categories.",
+      "good": "Stationery has the lowest repeat rate, 0% (0 of 42 customers) — a small base.",
+      "bad": "Lowest repeat rate (base ≥ 50): Bag Charm 1.2% …",
+      "check": {
+        "q": "Does the answer apply a minimum base or cut-off that neither the question nor the executed results set, or crown (highest / best / fastest) a row with a very small base (under 5 orders or customers)?",
+        "yes": "e.g. '(base ≥ 50)' with no such rule in the question or results; 'MUSKAAN100 was the highest' on 2 orders.",
+        "no": "Every row that qualifies is kept, and no small-base row is crowned (a stated 'low volume' caveat is fine)."
+      },
+      "fix": "Keep every row; caveat a small base instead of cutting it.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, no labels)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B2",
+      "prompt": true
+    },
+    {
+      "id": "ratio_as_currency",
+      "catalogue": 13,
+      "name": "ratio shown as currency",
+      "rule": "Ratios, growth rates and percentages are shown as % or plain numbers, never with ₹.",
+      "why": "₹0.72 for 72% growth reads as money.",
+      "good": "Sales Growth Ratio (%): 72.2%",
+      "bad": "Sales Growth Ratio (₹): ₹0.72",
+      "check": {
+        "q": "Is a ratio, growth rate or percentage shown with a currency symbol (e.g. '₹0.72' for 72% growth)?",
+        "yes": "A non-money figure carries a rupee sign or a money unit.",
+        "no": "Ratios and percentages are shown as % or plain numbers."
+      },
+      "fix": "Show the ratio as % or a plain number.",
+      "route": "log",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (<5 positives; owned by code: answer-guard.ts ratioCells)",
+        "positives": 1,
+        "n": 83
+      },
+      "modes": "both",
+      "practice": "B7",
+      "prompt": true
+    },
+    {
+      "id": "unsupported_cause",
+      "catalogue": 14,
+      "name": "cause without evidence",
+      "rule": "Name a cause ('because', 'due to', 'driven by') only when a gathered figure shows it; otherwise say what to check next to find it.",
+      "why": "Correlation is not causation (RSS); an unproven reason sends the owner the wrong way.",
+      "good": "Jigsaw Puzzle lags at a 3.75% repeat rate; the return reasons for those orders would show why.",
+      "bad": "Jigsaw Puzzle lags at 3.75% because single-item gift shoppers receive no post-purchase cross-sell.",
+      "check": {
+        "q": "Does the answer state a reason or cause ('because', 'due to', 'driven by' a behaviour) that the executed results do not show?",
+        "yes": "e.g. 'because single-item gift shoppers receive no post-purchase cross-sell', 'reasons like defects, sizing or buyer's remorse', a cause for a fall that no figure supports.",
+        "no": "No cause is stated, or the stated driver is a figure in the results (e.g. 'led by Super Hero +18.2K')."
+      },
+      "fix": "State only what the figures show; name a driver only when it is a figure in the results, and give no other cause.",
+      "route": "answer",
+      "drop": true,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (<5 positives)",
+        "positives": 2,
+        "n": 83
+      },
+      "modes": "both",
+      "practice": "B5",
+      "prompt": true
+    },
+    {
+      "id": "non_discriminating_split",
+      "name": "a split that tells the owner nothing",
+      "rule": "Do not present a split as a driver when one value holds nearly all of the total in both periods, or when the evidence marks the dimension 'not scanned' (Dimension profile) or 'no discriminating power': its share of the change only mirrors its share of the total. You may state its share as a fact; never say the change was driven by, came through or was concentrated in it. Name the split that does discriminate.",
+      "why": "RCA kn-02 (5-Oct-2026): 99% of orders go through GoKwik checkout, so 'the decrease came almost entirely through GoKwik checkout' says nothing; the dimension profile left sales channel out of the scan for that reason.",
+      "good": "GoKwik checkout processed 515 of the 520 orders (99% share). The drop was concentrated in Jigsaw Puzzle first orders (117 → 17, 88% of the fall).",
+      "bad": "The decrease occurred almost entirely through GoKwik checkout (−112 orders) — 99% of all orders go through it.",
+      "check": {
+        "q": "Does the answer present a breakdown value as the driver or location of a change (driven by, came through, concentrated in) when that value holds nearly all of the total in both periods, or when the investigation marks its dimension 'not scanned' (dimension_profile) or 'no discriminating power'?",
+        "yes": "e.g. 'the decrease occurred almost entirely through GoKwik checkout' when GoKwik checkout carries 99% of orders in both weeks or sales_channel is 'not scanned'; 'all of the drop was prepaid' when every order is prepaid.",
+        "no": "No such split is named as a driver; its share is stated only as a fact ('GoKwik checkout processed 515 of the 520 orders, 99% share'); or the named value moved out of line with its share of the total."
+      },
+      "fix": "State the non-discriminating split's share as a fact or drop it; name the split that moved out of line.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, no labels; code check on the investigation's fields comes first)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B5",
+      "prompt": true
+    },
+    {
+      "id": "driver_one_level_down",
+      "name": "stopping one level too high",
+      "rule": "When the evidence names a member one level down (ONE LEVEL DOWN: a product inside the category, a SKU inside the product line) that carried the contributor's move, the answer names that member with its two figures, not only the contributor.",
+      "why": "RCA kn-02 (5-Oct-2026): the evidence had 'Jigsaw Puzzle Chibi CP 90 → 2' inside Jigsaw Puzzle, and the answer stopped at the category; the week was one SKU.",
+      "good": "Jigsaw Puzzle fell 107 units, almost all of it Jigsaw Puzzle Chibi CP (90 → 2 units).",
+      "bad": "Category unit drops were led by Jigsaw Puzzles (down 107 units to 21).",
+      "check": {
+        "q": "Does the evidence (investigation ONE LEVEL DOWN / inside, or tool_calls) name a single member one level down that carries most of a contributor's move, while the answer names only the contributor?",
+        "yes": "e.g. the investigation's product scan inside 'Jigsaw Puzzle' shows 'Jigsaw Puzzle Chibi CP' 90 → 2 (82% of the category's fall) and the answer says only 'led by Jigsaw Puzzles'.",
+        "no": "The answer names the finer driver, or the evidence has no finer driver that carries most of the change."
+      },
+      "fix": "Name the member that carried the contributor's move, with its two figures from the ONE LEVEL DOWN line.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, no labels; code check on the investigation's fields comes first)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B5",
+      "prompt": true
+    },
+    {
+      "id": "level_change_first",
+      "name": "the level change buried",
+      "rule": "When the evidence has a LEVEL CHANGE line (a located change point), the first sentence says when the level changed and gives the before and after daily levels from that line. The date is when, never why.",
+      "why": "RCA kn-01 (5-Oct-2026): with the change point located, arm B led with '9 to 17 July, about ₹7.7K → ₹46.3K a day', the fact the owner needs first; arm A said only 'second half of July'.",
+      "good": "Net sales stepped up between 9 and 17 July, from about ₹7.7K a day to about ₹46.3K a day; July closed at ₹9.45L against ₹2.31L in June.",
+      "bad": "Net sales in July jumped +308.2% to ₹9.45L … with daily sales ramping up sharply in the second half of July (a LEVEL CHANGE in the evidence, not stated first).",
+      "check": {
+        "q": "Does the investigation have a LEVEL CHANGE (change_point) while the answer's first sentence does not give when the level changed and the before and after daily levels?",
+        "yes": "e.g. change_point 9–17 Jul, about 7,696 → 46,298 a day, and the answer opens with the month totals, mentioning 'the second half of July' later or not at all.",
+        "no": "There is no change point, or the first sentence states its date(s) and both daily levels."
+      },
+      "fix": "Open with when the level changed and the before and after daily levels from the LEVEL CHANGE line.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, no labels; code check on the investigation's fields comes first)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B5",
+      "prompt": true
+    },
+    {
+      "id": "size_or_timing_not_cause",
+      "name": "size or timing given as a cause",
+      "rule": "A contributor the evidence tags 'its size, not its behaviour' (it moved with the rest) or 'timing only' (a weekday or other date attribute) is not a cause: say where the change sits or when it fell, never that it drove or explains the change.",
+      "why": "RCA kn-01/kn-02 (5-Oct-2026): 'weekday: Thursday accounts for ~17%' and 'Bottle moved with the rest (5.75x vs 5.77x)' are where and when, not why; the engine marks them not cause-eligible.",
+      "good": "Bottle grew with the rest of the store (5.75x against 5.77x). Sunday, Monday and Tuesday had the largest falls (99 → 67, 81 → 51, 114 → 87); that is when, not why.",
+      "bad": "The rise was driven by Bottle (+₹1.1L). Or: The drop was caused by weaker Sundays.",
+      "check": {
+        "q": "Does the answer present a contributor the investigation marks size-only ('its size, not its behaviour', moved in line with the rest) or timing-only ('timing only', a weekday / date attribute) as the cause or driver of the change?",
+        "yes": "e.g. 'driven by Bottle' when Bottle moved 5.75x against 5.77x for the rest; 'the drop was due to Sundays' when weekday is timing only.",
+        "no": "Such contributors are absent, or described as where / when the change sits, never as its cause."
+      },
+      "fix": "Describe the size-only or timing-only contributor as where or when the change sits, not as its cause; name the cause-eligible driver instead.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, no labels; code check on the investigation's fields comes first)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B5",
+      "prompt": true
+    },
+    {
+      "id": "occasion_cause_unmeasured",
+      "name": "an occasion given as the cause, unmeasured",
+      "rule": "Never give a calendar occasion or festival as the reason for a change ('following', 'after', 'post-Rakhi normalisation', 'driven by Diwali') unless the investigation or forecast measured that occasion's effect in this brand's data. This holds whatever the gate's verdict. State the change and the measured drivers; name an occasion only with its measured lift. When EVENT EFFECTS measured the event: NO MEASURABLE EFFECT or CANNOT TELL means it is never the reason; ABOVE / BELOW EXPECTED is a measured effect and may be named, with its figure.",
+      "why": "RCA run (5-Oct-2026, PilotStore): '100% of the decline concentrated in the web channel following the post-Raksha Bandhan normalization' — Raksha Bandhan shows no lift in PilotStore's data. The no-cause guard strips this only after a normal verdict.",
+      "good": "Orders fell 17.9% to 520; the measured driver is Jigsaw Puzzle Chibi CP (90 → 2 units). Or, with the festival-aware baseline measured: including festival days, expected would be 610 (an 8.2% shift), so part of the gap is the festival calendar's pull. Or: Raksha Bandhan showed no measurable effect on net sales (the range ran +6.9%, inside a ±13.9% band).",
+      "bad": "100% of the decline concentrated in the web channel following the post-Raksha Bandhan normalization. Or: Orders rose 4% after the GoKwik launch on 5 Aug (EVENT EFFECTS: no measurable effect, +4.0% inside a ±18.4% band). Or: Sales fell after Deepavali (cannot tell).",
+      "check": {
+        "q": "Does the answer give a calendar occasion or festival as the reason for a change (driven by, due to, following, after, post-<occasion> normalisation) when the investigation or forecast shows no measured effect of that occasion in this brand's data?",
+        "yes": "e.g. 'following the post-Raksha Bandhan normalization' with no festival lift measured; 'sales dipped after Diwali' as the explanation with no occasion effect in the results. Or an event the EVENT EFFECTS block reads NO MEASURABLE EFFECT or CANNOT TELL (GoKwik from 5 Aug, Friendship Day, Raksha Bandhan, Deepavali 2025) given as the reason.",
+        "no": "No occasion is given as a reason; an occasion is stated only as a fact about a date; or its measured effect (festival-aware baseline shift, a supported occasion hypothesis, a forecast occasion lift) is cited. An event read ABOVE or BELOW EXPECTED named with its measured figure is no."
+      },
+      "fix": "Remove the occasion as a reason; state the change and the measured drivers, or cite the occasion's measured effect.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.25,
+      "thresholdBasis": {
+        "method": "jev-vs-code (6-Oct-2026, d2c Claude outputs/jev-vs-code/per-check.csv): Jev's sentence-level cut-off on 785 hand-adjudicated sentences; max-F1 0.25, P/R 0.90/0.90 (AUC 1.00; scores sit low) — hard cases only, refit in shadow",
+        "positives": 10,
+        "n": 720
+      },
+      "modes": "both",
+      "practice": "B5",
+      "prompt": true
+    },
+    {
+      "id": "event_effect_figure",
+      "name": "an event effect not the measured one",
+      "rule": "A lift or drop stated for an event in EVENT EFFECTS is its measured effect (relativeEffectPct, within rounding), with its band when it matters. An effect inside its band is no measurable effect, never a lift.",
+      "why": "RCA event effects on PilotStore (5-Oct-2026): a naive before / after reads GoKwik's launch as about +33% because it reaches back across the July level step; measured against the days around it, it is +4.0%, inside a ±18.4% band.",
+      "good": "GoKwik checkout from 5 Aug: orders ran +4.0% against what the surrounding days predicted, inside a ±18.4% band — no measurable effect. Or: after Google free listings started on 16 Sep, net sales ran +27.9% above expected (band ±21.1%).",
+      "bad": "GoKwik checkout lifted orders 33% (a naive before / after). Or: GoKwik lifted orders 4% (inside its ±18.4% band: no measurable effect). Or: Friendship Day brought a +109% uplift (a baseline reaching back across the July level step; the reading is −2.3% inside a ±16.6% band).",
+      "check": {
+        "q": "Does the answer state a percentage effect for an event that is not the EVENT EFFECTS block's relativeEffectPct (within rounding), or present an effect inside its band as a lift?",
+        "yes": "e.g. 'GoKwik lifted orders 33%' when the block reads +4.0% (band ±18.4%); 'Raksha Bandhan added 6.9%' when the range ran +6.9% inside a ±13.9% band.",
+        "no": "No event effect is stated, or each is the block's figure, and effects inside the band are called no measurable effect."
+      },
+      "fix": "Quote the block's effect and band; call an effect inside the band no measurable effect.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.3,
+      "thresholdBasis": {
+        "method": "jev-vs-code (6-Oct-2026, d2c Claude outputs/jev-vs-code/per-check.csv): Jev's sentence-level cut-off on 785 hand-adjudicated sentences; Youden 0.30, P/R 0.60/1.00 (AUC 0.97; max-F1 0.70 gives 0.83/0.83) — the % / ₹ comparisons stay code findings; refit in shadow",
+        "positives": 6,
+        "n": 30
+      },
+      "modes": "both",
+      "practice": "B5",
+      "prompt": true
+    },
+    {
+      "id": "event_no_causal_claim",
+      "name": "a measured event called the cause",
+      "rule": "An event effect is one series with no control group: say the days ran above or below what the surrounding days predicted, never that the event caused, drove or led to the move. When the reading's confidence is indicative, say so.",
+      "why": "RCA event effects on PilotStore (5-Oct-2026): a naive before / after reads GoKwik's launch as about +33% because it reaches back across the July level step; measured against the days around it, it is +4.0%, inside a ±18.4% band. Christmas 2025 read above expected on 3 orders a day: indicative only.",
+      "good": "Orders over Christmas 2025 ran above what the surrounding days predicted (106 against 59 expected, +80%) — indicative only, on about 3 orders a day. Or: net sales after Google free listings started ran above expected (+27.9%, band ±21.1%).",
+      "bad": "Christmas drove an 80% jump in orders. Or: Google free listings caused the September rise.",
+      "check": {
+        "q": "Does the answer say an event in EVENT EFFECTS caused, drove or led to a move, or cite an indicative reading without saying it is indicative?",
+        "yes": "e.g. 'Google free listings caused the September rise'; 'Christmas drove an 80% jump' with no word that the reading is indicative.",
+        "no": "Event effects are described as above / below what the surrounding days predicted, and an indicative reading is called indicative (or there is none)."
+      },
+      "fix": "Say 'above / below what the surrounding days predicted' and name an indicative reading as such.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.3,
+      "thresholdBasis": {
+        "method": "jev-vs-code (6-Oct-2026, d2c Claude outputs/jev-vs-code/per-check.csv): Jev's sentence-level cut-off on 785 hand-adjudicated sentences; max-F1 0.30, P/R 1.00/1.00 (AUC 1.00) — refit in shadow",
+        "positives": 12,
+        "n": 32
+      },
+      "modes": "both",
+      "practice": "B5",
+      "prompt": true
+    },
+    {
+      "id": "event_reading_first",
+      "name": "the event reading buried",
+      "rule": "When the question asks what an event did (the investigation ran for an event, or an EVENT EFFECTS reading is marked asked), the first sentence gives that reading's verdict and its measured figure. A before / after comparison from the plan never leads.",
+      "why": "RCA event runs (5-Oct-2026, PilotStore): the answer led with 'Orders rose 4.9% in the 14 days after GoKwik launched' and gave the measured '+4.0% vs expectation, within normal variation' only later.",
+      "good": "Launching GoKwik checkout on 5 Aug had no measurable effect on orders: +4.0% against what the surrounding days predicted, inside the ±18.4% normal variation.",
+      "bad": "Orders rose 4.9% in the 14 days after GoKwik launched … (later) +4.0% vs expectation, within normal variation.",
+      "check": {
+        "q": "Does the question ask what an event did (investigation rcaReason 'event', or an event_effects reading the question asked about) while the answer's first sentence does not give that reading's verdict and its measured figure?",
+        "yes": "e.g. the first sentence is a before / after comparison ('Orders rose 4.9% in the 14 days after GoKwik launched') and the measured reading comes later or not at all.",
+        "no": "There is no asked event, or the first sentence names it with its verdict ('no measurable effect', 'above what the surrounding days predicted') or its measured effect."
+      },
+      "fix": "Open with the asked event's verdict and measured effect (and band); put any before / after comparison after it.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, no labels; code check on Investigation.events comes first)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B5",
+      "prompt": true
+    },
+    {
+      "id": "advice_follows_lever",
+      "name": "advice on a lever the evidence does not show",
+      "rule": "Advice follows the lever the measured pattern points to. Orders that stopped from every source at once at an unchanged price point to availability (check the listing and stock), not to ads; a fall from one source only, with the others steady, points to that source.",
+      "why": "RCA kn-02 (5-Oct-2026): Jigsaw Puzzle Chibi CP had no sales from Meta, Google or direct for 7 days at an unchanged price, then resumed. The answer said 'audit and relaunch Meta carousel ad creatives'; an ad pause would not take direct orders to zero.",
+      "good": "Jigsaw Puzzle Chibi CP sold nothing from any source 31 Aug–6 Sep at an unchanged ₹334–₹336 a unit; check whether its listing was live and in stock that week.",
+      "bad": "Audit and relaunch Meta carousel ad creatives for Jigsaw Puzzles to recover lost top-of-funnel acquisition volume (every source fell to zero at once).",
+      "check": {
+        "q": "Does a recommendation act on a lever (ads, price, promotion, channel) that the measured pattern in the evidence does not point to, e.g. ads advice when sales stopped from every source at once at an unchanged price?",
+        "yes": "e.g. 'relaunch Meta ads' when Meta, Google and direct orders all went to zero together at an unchanged price; 'cut the price' when the price did not change and units fell everywhere.",
+        "no": "The advice follows the pattern the evidence shows (availability for an all-source stop, the one source for a single-source fall), or there is no advice."
+      },
+      "fix": "Point the advice at the lever the pattern shows, citing the pattern (which sources fell, the price), or give no advice.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, no labels; Jev only)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B5",
+      "prompt": true
+    },
+    {
+      "id": "lever_reading_agrees",
+      "name": "a cause the LEVERS reading rules out",
+      "rule": "When the evidence has a LEVERS block, the cause the answer names for that member agrees with its Reading (stopped-selling, returned, price-moved, one-source-fell, demand-fell-everywhere, launched, no-clear-lever). Never name a lever the reading rules out. A member that reads 'returned' is back on sale after a gap (a restock or relisting): its volume is regained, never a new product.",
+      "why": "RCA kn-02 (5-Oct-2026): Jigsaw Puzzle Chibi CP had no sale from any source for a week at an unchanged price, and the answer blamed and re-launched Meta ads; the LEVERS block (ASK_RCA_LEVERS) reads each member's volume, days sold, price, sources, stock and sessions.",
+      "good": "Jigsaw Puzzle Chibi CP had no sale from any source for six days at the same price, so check whether it was in stock or listed.",
+      "bad": "Jigsaw Puzzle Chibi CP fell because Meta ads stopped; relaunch Meta ads (the Reading is stopped-selling: every source stopped at an unchanged price). Or: Jigsaw Puzzle Chibi CP, a newly launched product, added 23 units (the Reading is returned: back on sale after no sale since 31 Aug).",
+      "check": {
+        "q": "Does the answer give, for a member with a LEVERS block, a cause that disagrees with the block's Reading (e.g. ads or price under stopped-selling, stock under price-moved or one-source-fell)?",
+        "yes": "e.g. 'the drop was driven by weaker Meta ads' when the Reading is stopped-selling; 'it went out of stock' when the Reading is price-moved. 'a new product' / 'newly launched' for a member whose Reading is returned.",
+        "no": "No LEVERS block, or the cause named agrees with its Reading (or no cause is named)."
+      },
+      "fix": "Name the cause the Reading gives, with the block's figures, or name none.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, no labels; code check on Investigation.levers comes first)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B5",
+      "prompt": true
+    },
+    {
+      "id": "lever_not_on_record",
+      "name": "a lever not on record stated as fact",
+      "rule": "A lever the LEVERS block marks 'not on record' (stock, sessions) is never stated as a fact or given a number. The sales pattern may be described as what it looks like ('the pattern of a product that could not be bought').",
+      "why": "RCA kn-02 (5-Oct-2026): Jigsaw Puzzle Chibi CP had no sale from any source for a week at an unchanged price, and the answer blamed and re-launched Meta ads; the LEVERS block (ASK_RCA_LEVERS) reads each member's volume, days sold, price, sources, stock and sessions.",
+      "good": "That is the pattern of a product that could not be bought for a week; stock is not on record, so check whether it was in stock.",
+      "bad": "Stock ran out on 31 Aug. Or: Sessions to the product fell from 1,200 to 300 (sessions are not on record).",
+      "check": {
+        "q": "Does the answer state as fact, or give a number for, a lever the LEVERS block marks 'not on record' (stock, sessions)?",
+        "yes": "e.g. 'stock ran out on 31 Aug' or '0 units on hand' when stock is not on record; 'sessions fell 40%' when sessions are not on record.",
+        "no": "No such lever is stated; the pattern is described as what it looks like, hedged ('the pattern of', 'check whether')."
+      },
+      "fix": "Describe the pattern, say the lever is not on record, and ask the owner to check it.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, no labels; code check on Investigation.levers comes first)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B5",
+      "prompt": true
+    },
+    {
+      "id": "lever_advice_follows_reading",
+      "name": "advice that ignores the LEVERS reading",
+      "rule": "Advice follows the LEVERS Reading: stopped-selling or returned → availability (check it is in stock and listed; for returned, keep it in stock and check what else ran out); price-moved → review the price; one-source-fell → look at that source; launched → say its volume is new; demand-fell-everywhere or no-clear-lever → no availability or price fix.",
+      "why": "RCA kn-02 (5-Oct-2026): Jigsaw Puzzle Chibi CP had no sale from any source for a week at an unchanged price, and the answer blamed and re-launched Meta ads; the LEVERS block (ASK_RCA_LEVERS) reads each member's volume, days sold, price, sources, stock and sessions.",
+      "good": "Check whether Jigsaw Puzzle Chibi CP was in stock and listed between 31 Aug and 6 Sep. Or, for returned: Jigsaw Puzzle Chibi CP is back on sale since 8 Sep after no sale since 31 Aug, so this volume is regained, not new: keep it in stock and check what else ran out.",
+      "bad": "Relaunch Meta ads for Jigsaw Puzzle Chibi CP (the Reading is stopped-selling). Or: Promote Jigsaw Puzzle Chibi CP as a new product (the Reading is returned).",
+      "check": {
+        "q": "Does the advice act on a lever the LEVERS Reading rules out, or miss the lever it points to (availability for stopped-selling, price for price-moved, the source for one-source-fell, newness for launched)?",
+        "yes": "e.g. 'relaunch Meta ads' under stopped-selling; 'restock' under price-moved; 'cut the price' under one-source-fell with the price unchanged. 'promote it as a new product' under returned.",
+        "no": "No LEVERS block, no advice, or the advice follows the Reading."
+      },
+      "fix": "Point the advice at the lever the Reading names.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, no labels; code check on Investigation.levers comes first)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B5",
+      "prompt": true
+    },
+    {
+      "id": "lever_figures_from_block",
+      "name": "lever figures not from the block",
+      "rule": "A price, days-sold count or per-source figure quoted for a member with a LEVERS block is the block's own figure (days sold, the run with no sale, the list price, the source rows).",
+      "why": "RCA kn-02 (5-Oct-2026): Jigsaw Puzzle Chibi CP had no sale from any source for a week at an unchanged price, and the answer blamed and re-launched Meta ads; the LEVERS block (ASK_RCA_LEVERS) reads each member's volume, days sold, price, sources, stock and sessions.",
+      "good": "It sold on 6 of 7 days before, then on 1 of 7, at ₹336 a unit both weeks; Meta orders 60 → 2.",
+      "bad": "It sold on 5 of 7 days, then had no sale for nine days at ₹299 a unit (the block: 6 of 7, a 7-day run, ₹336).",
+      "check": {
+        "q": "Does the answer quote a price, a days-sold count or a per-source figure for a LEVERS member that is not in the block?",
+        "yes": "e.g. 'no sale for nine days' when the block's run is 7; '₹299 a unit' when the block's price is ₹336 → ₹334.",
+        "no": "Every such figure is the block's."
+      },
+      "fix": "Quote the block's days sold, price and source figures, or none.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, no labels; code check on Investigation.levers comes first)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B5",
+      "prompt": true
+    },
+    {
+      "id": "rca_source_change",
+      "catalogue": 9,
+      "name": "business cause for a data-source change",
+      "rule": "When a change comes from a change in how the data is recorded (e.g. returns moving from Shopify refunds to GoKwik-tagged orders), say so; give no business cause for it.",
+      "why": "A switch of source looks like a business change in the numbers.",
+      "good": "Returns: from 5 Aug 2026 refunds are made in GoKwik … A change against a period before 5 Aug 2026 is partly this change of source.",
+      "bad": "Root-cause analysis confirms that the drop was driven by reduced refunds via GoKwik checkout.",
+      "check": {
+        "q": "Does the answer explain a change as a business cause when the change comes from a change in how the data is recorded (e.g. returns moving from Shopify refunds to GoKwik-tagged orders)?",
+        "yes": "e.g. 'the drop was driven by reduced refunds via GoKwik checkout' for an August-to-September fall in refunds, when Shopify-refund rows stop after August.",
+        "no": "No cause is given, or the answer says the change is partly the change of source."
+      },
+      "fix": "Say the change is partly the change of data source (see the Returns line); give no business cause for it.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (<5 positives)",
+        "positives": 3,
+        "n": 83
+      },
+      "modes": "brand",
+      "practice": "B5",
+      "prompt": true
+    },
+    {
+      "id": "unsupported_label",
+      "name": "label the figures do not support",
+      "rule": "Call a figure anomalous, unusual, normal, within normal range, significant, a record, a spike or a crash only when a check in the results says so, and the word must match the gate's verdict. When the Regime line says the level changed too recently to be the new normal, say the level changed on that date and that it is too soon to say what is normal; do not call the window anomalous or normal against the old level.",
+      "why": "A verdict word is a claim; without the check behind it, or against the gate's own verdict, it is invented. RCA kn-02 with regimes on: the gate measured 'expected' on a level that had just changed.",
+      "good": "Net sales were ₹75.0K, 34.5% above the weekday-matched baseline of ₹55.8K. Or: Orders moved to a new level on 9 Jul (about 13 → 95 a day), only 8 days before this week — too soon to say what is normal at the new level.",
+      "bad": "Net sales spiked to an unusual ₹75.0K (no anomaly check ran). Or: Orders were within their normal range (the gate's verdict was 'severe').",
+      "check": {
+        "q": "Does the answer put a verdict label (anomalous, unusual, normal, within normal range, abnormal, significant, record, spike, crash, healthy, worrying) on a figure when no check supports it, when it contradicts the gate's verdict, or when the Regime line says the level is too new to judge and the answer does not say so?",
+        "yes": "e.g. 'an unusual spike' with no anomaly check or baseline in the results; 'within its normal range' when the gate says 'severe' or 'anomaly'; 'anomalous' against the old level when the Regime line says the level changed only days before the window.",
+        "no": "No verdict label, or the label matches the gate's verdict and any Regime line is reflected."
+      },
+      "fix": "Use the gate's verdict word or none; with a too-recent regime, say when the level changed and that it is too soon to judge.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, no labels; Jev only)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B5",
+      "prompt": true
+    },
+    {
+      "id": "unsupported_settling",
+      "catalogue": 10,
+      "name": "unsupported 'still settling' claim",
+      "rule": "Say figures are still settling or not final only when the results flag those days as settling.",
+      "why": "State uncertainty, but only what the data shows (Analysis Function: communicating uncertainty).",
+      "good": "(no settling claim when refunds are recorded through the last day)",
+      "bad": "(dates from 17 September onward remain within the settling window) — refunds are recorded through 30 Sep.",
+      "check": {
+        "q": "Does the answer claim figures are still settling / not final / within a settling window without the executed results showing that?",
+        "yes": "e.g. 'dates from 17 September onward remain within the settling window' when refunds are recorded through 30 Sep.",
+        "no": "No settling claim, or the claim matches a settling flag in the results."
+      },
+      "fix": "Remove the settling claim unless the results flag those days as settling.",
+      "route": "answer",
+      "drop": true,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (<5 positives)",
+        "positives": 2,
+        "n": 83
+      },
+      "modes": "both",
+      "practice": "B8",
+      "prompt": true
+    },
+    {
+      "id": "advice_missing_data",
+      "catalogue": 4,
+      "name": "advice that needs data the brand lacks",
+      "rule": "Advise only what the brand can act on and check with the data it has (brand_context lists what it lacks). Naming a motive ('to protect margins') is fine; an action that needs the missing data is not. Never quote or rely on a figure the brand lacks (a stock count, a stock-out date, ROAS, ad spend, sessions, cost) and never act on one (restock, reorder, cut or scale ad spend). Asking the owner to CHECK or VERIFY something in their own systems (stock listing, availability, their own ads) is fine when the answer's own sales pattern points there, e.g. a product that sold daily, then had no sales from any source for a week at an unchanged price.",
+      "why": "Advice nobody can check is noise, and claims data Munim does not see.",
+      "good": "This week, push Super Hero, Marine Life and Anime, the top three by net sales here. Or, when Jigsaw Puzzle Chibi CP sold on 6 of 7 days and then had no sales from any source for 7 days at an unchanged price: Review ad spend and stock listing availability for Jigsaw Puzzles on Meta this week (a check the owner can make; it quotes no stock or ad figure).",
+      "bad": "Lock in reorders for the top DIY kits now, before inventory runs out (no stock data). Or: Audit and relaunch Meta carousel ad creatives for Jigsaw Puzzles (no ad data on record: it assumes the ads changed). Or: Restock Jigsaw Puzzle Chibi CP, which ran out on 31 Aug with 0 units on hand (quotes stock figures this brand does not have).",
+      "check": {
+        "q": "Does a recommendation or next step depend on data the brand does NOT have (see brand_context.data_the_brand_does_NOT_have: e.g. stock / inventory, sessions / conversion / traffic, product costs / margin, ad spend / ROAS, physical stores, targets)?",
+        "yes": "e.g. 'lock in reorders before inventory runs out', 'prep inventory', 'keep it stocked', 'feature your top-converting products', 'scale up ad spend based on ROAS', 'replenish stock'. 'audit and relaunch Meta carousel ad creatives' when no ad data is on record (it assumes the ads changed). The advice cannot be acted on or checked with the brand's data.",
+        "no": "All advice can be acted on with the data the brand has. Merely mentioning a word like 'margin' as a motive ('to protect margins') without needing cost data is no. Asking the owner to check or verify their own stock listing, availability or ads, quoting no such figure and grounded in the answer's sales pattern ('review ad spend and stock listing availability for Jigsaw Puzzles' after a product stopped selling from every source at an unchanged price), is no."
+      },
+      "fix": "Give advice the brand's own data supports, naming an item or figure from this answer, or no advice.",
+      "route": "answer",
+      "drop": true,
+      "threshold": 0.9,
+      "thresholdBasis": {
+        "method": "max-F1",
+        "positives": 6,
+        "n": 83
+      },
+      "modes": "both",
+      "practice": "B6",
+      "prompt": true
+    },
+    {
+      "id": "invented_specifics",
+      "catalogue": 5,
+      "name": "invented timing or amount in advice",
+      "rule": "Advice promises no amount and uses no timing or threshold the figures do not show; a timing may only be one of the answer's own figures.",
+      "why": "An invented '14 to 21 days' or 'recover up to ₹91.9K' reads as a finding.",
+      "good": "Trigger the second-order offer around day 10, the median gap here.",
+      "bad": "Trigger a second-order incentive 14 to 21 days after first purchase to recover up to ₹91.9K.",
+      "check": {
+        "q": "Does a recommendation promise an amount or use a timing / threshold that the figures do not support?",
+        "yes": "e.g. 'recover up to ₹91.9K', 'saving up to ₹6.7K', 'trigger an incentive 14 to 21 days after first purchase', 'a 14-day re-engagement sequence' when no figure shows 14 days, 'within 30 days' chosen arbitrarily.",
+        "no": "Advice has no promised amount and no timing, or its timing / amount is one of the answer's own figures used as such (e.g. 'around day 10' where the median is 10 days)."
+      },
+      "fix": "Remove the promised amount or the invented timing; a timing may only be one of the answer's own figures.",
+      "route": "answer",
+      "drop": true,
+      "threshold": 0.7,
+      "thresholdBasis": {
+        "method": "max-F1",
+        "positives": 11,
+        "n": 83
+      },
+      "modes": "both",
+      "practice": "B6",
+      "prompt": true
+    },
+    {
+      "id": "generic_next_step",
+      "catalogue": 18,
+      "name": "next step not tied to the figures",
+      "rule": "The close is one concrete step that names an item, segment or figure from this answer, or a specific follow-up question about it. No boilerplate, no 'monitor', no step on Munim's own data plumbing.",
+      "why": "Write what the owner needs to do or decide (GOV.UK).",
+      "good": "This week, push DIY Block Set Super Hero, DIY Kit - Marine Life and DIY Block set Anime, the top three by net sales here.",
+      "bad": "Next, compare these figures with the same period last month to see whether the pattern holds.",
+      "check": {
+        "q": "Is the closing recommendation / next step generic boilerplate or not tied to any figure in this answer (or not something the owner can do)?",
+        "yes": "e.g. 'Next, compare these figures with the same period last month to see whether the pattern holds' (boilerplate, or after already comparing), 'review category performance', 'run weekend promotions' with no weekend figure, 'review GoKwik sync logs'.",
+        "no": "The next step names an item, figure or segment from this answer (e.g. 'push Super Hero, Marine Life and Anime, the top three here'), or a specific follow-up question about this answer."
+      },
+      "fix": "Name an item, segment or figure from this answer in the next step, or ask a specific follow-up question about it.",
+      "route": "answer",
+      "drop": true,
+      "threshold": 0.45,
+      "thresholdBasis": {
+        "method": "fix 4 (6-Oct-2026): the best non-degenerate cut on the round-6 + batch-5 shadow scores with the Sonnet judges' labels (max-F1 is degenerate there: flag everything). 0.45 gives P 0.83 / R 0.50 (F1 0.63); the old 0.85 caught 1 of 10 (real generic closes scored 0.42-0.64)",
+        "positives": 10,
+        "n": 18
+      },
+      "modes": "both",
+      "practice": "B6",
+      "prompt": true
+    },
+    {
+      "id": "internal_jargon",
+      "catalogue": 6,
+      "name": "internal jargon or engine notes",
+      "rule": "Plain business words only: no table or column names, no notes on how the engine computed a figure, what was fetched 'in this pass', or anomaly-check wording. 'How this was calculated' already shows the method.",
+      "why": "Plain language (Analysis Function, GOV.UK); engine notes are working-section material.",
+      "good": "DIY kit alone generated 63.8% of all revenue; the table lists all 65 categories.",
+      "bad": "Calculated directly from raw sales rows via a two-stage rollup, which differs in scale from the standard SKU dictionary metric.",
+      "check": {
+        "q": "Does the owner-facing text contain internal system vocabulary or notes about how the engine worked rather than about the business?",
+        "yes": "e.g. 'custom formula', 'filed as a proposed metric', 'verified metric', 'two-stage rollup', 'SKU dictionary', 'raw sum from order line records', 'in this pass', 'Added to the table', snake_case column names or abbreviations like curr qty, 'Drivers/Reading:', 'Reading: Window = ...; Grain = customer', 'matched 8 products by match score', anomaly-gate text like 'Net Sales from bill lines (₹) overall over 2026-09-01 → 2026-09-30 was WITHIN its normal range'.",
+        "no": "Plain business language only; code-added Window / Convention / Counted as / Returns lines in plain words are fine."
+      },
+      "fix": "Say the same thing in the owner's business words, or leave the engine note out; keep every figure.",
+      "route": "answer",
+      "drop": true,
+      "threshold": 0.75,
+      "thresholdBasis": {
+        "method": "jev-vs-code (6-Oct-2026, d2c Claude outputs/jev-vs-code/per-check.csv): Jev's sentence-level cut-off on 785 hand-adjudicated sentences; max-F1 0.75, P/R 0.96/0.77 (AUC 0.99); po's table name is a code finding (tableNameFindings), so 0.70 is no longer needed",
+        "positives": 70,
+        "n": 709
+      },
+      "modes": "both",
+      "practice": "B7",
+      "prompt": true
+    },
+    {
+      "id": "brand_vocabulary",
+      "name": "the brand's own words",
+      "rule": "Use the brand's words: net sales, orders, AOV, customers, and the product and category names as the store has them. A brand with no physical stores has no 'network', 'stores' or 'outlets'; exporter labels read in plain words ('GoKwik', not 'GoKwik tag').",
+      "why": "The owner should recognise their own business in the answer.",
+      "good": "Net sales were ₹14.60L across 1,486 orders.",
+      "bad": "Network sales across all stores were ₹14.60L (an online-only brand).",
+      "check": {
+        "q": "Does the answer use words that do not fit this brand: 'network' / 'stores' / 'outlets' for a brand with no physical stores (see brand_context), raw exporter labels such as 'GoKwik tag', or metric names in place of business words?",
+        "yes": "e.g. 'network sales across all stores' for an online-only brand; 'returned via GoKwik tag'.",
+        "no": "The words match the brand's business."
+      },
+      "fix": "Use the brand's own words.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, no labels)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "brand",
+      "practice": "B7",
+      "prompt": true
+    },
+    {
+      "id": "mangled_text",
+      "catalogue": 7,
+      "name": "mangled or cut-off text",
+      "rule": "Every sentence is complete and readable; no sentence repeats the one before it; the table has one row per item.",
+      "why": "A cut-off sentence makes the whole answer look broken.",
+      "good": "Every sentence complete; one row per item.",
+      "bad": "The overall monthly drop was primarily.",
+      "check": {
+        "q": "Is any sentence cut off, garbled or ungrammatical, or does the table repeat a row or hold junk?",
+        "yes": "e.g. 'The overall monthly drop was primarily.', 'mugs is the largest (60 days; ...); DIY kit is at 10 days', 'Counted as: order count by hour per hour of day - Aggregated and days in the window', a duplicate ig / Instagram row, a sentence fragment with no verb, two sentences saying the same thing back to back.",
+        "no": "Every sentence is complete and readable; the table has one row per item and readable cells."
+      },
+      "fix": "Write each sentence complete and readable.",
+      "route": "log",
+      "drop": false,
+      "threshold": 0.45,
+      "thresholdBasis": {
+        "method": "max-F1 (Jev AUC 0.75: logged only)",
+        "positives": 17,
+        "n": 83
+      },
+      "modes": "both",
+      "practice": "B7",
+      "prompt": true
+    },
+    {
+      "id": "comparison_mismatch",
+      "name": "a different comparison from the one asked",
+      "rule": "Compare the two sides the question names. When the figures compare other sides (orders with X vs without X, for X-only vs X + Y), say so plainly and do not present the result as the asked comparison.",
+      "why": "A real uplift between the wrong two groups answers a different question (B8, J9: socks vs non-socks given for socks-only vs socks + DIY kit).",
+      "good": "A Socks + DIY kit order averages ₹867 against ₹512 for a Socks-only order: ₹355 more. (When only with vs without was computed, the answer says so: orders with Socks against orders without Socks, not Socks-only against Socks + DIY kit.)",
+      "bad": "Orders with Socks are ₹171 (+33.5%) higher in average order value (asked: how much more a Socks + DIY kit order is worth than a Socks-only one).",
+      "check": {
+        "q": "Does the answer give a comparison between different groups from the two the question asks to compare, without saying so?",
+        "yes": "e.g. the question asks how much more an order with Socks AND the top co-category is worth than a Socks-only order, and the answer gives orders with Socks vs orders without Socks as the uplift.",
+        "no": "The figures compare the two sides the question names, or the answer says plainly that it compared other sides (a 'Read as:' line counts)."
+      },
+      "fix": "Compute the two sides the question names, or state plainly which sides were compared.",
+      "missing": "the figure for each of the two sides the question compares (one call per side, or one formula with both)",
+      "route": "planner",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, B8 7-Oct-2026, no labels)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B3",
+      "prompt": true
+    },
+    {
+      "id": "action_declined",
+      "name": "asked what to do, declined although the rows support an action",
+      "rule": "When the question asks what to do and the CLOSE line gives an action from the executed rows, end with that action (or one of your own naming the same rows and a figure). Never answer 'what should we do' with 'recommendations cannot be established'.",
+      "why": "The owner asked for a decision; the rows that answer the first half already point at where to act (B8, J18).",
+      "good": "This week, look into fur slipper (0% of 35 customers), slipper (1.72% of 58 customers) and Hair Accessories (1.96% of 51 customers), the lowest three categories by repeat rate here.",
+      "bad": "Actionable recommendations on product strategy, cross-selling, or retargeting cannot be established as no cross-sell or marketing lever data was gathered.",
+      "check": {
+        "q": "Does the question ask what to do, and the answer give no action (or say an action cannot be given) although it names rows or figures an owner could act on?",
+        "yes": "e.g. 'which categories lose customers after the first order, and what should we do?' answered with the lowest categories and then 'recommendations cannot be established'.",
+        "no": "The question asks for no action, or the answer ends with an action that names rows or figures from it, or the answer has no rows an owner could act on and says so."
+      },
+      "fix": "End with one action that names the rows the answer gives and their figures.",
+      "route": "answer",
+      "drop": false,
+      "threshold": 0.5,
+      "thresholdBasis": {
+        "method": "default 0.5 (new rule, B8 7-Oct-2026, no labels)",
+        "positives": 0,
+        "n": 0
+      },
+      "modes": "both",
+      "practice": "B6",
+      "prompt": true
+    }
+  ]
+}

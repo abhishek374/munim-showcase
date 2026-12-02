@@ -1,0 +1,162 @@
+[
+  {
+    "call": "{\"dateRange\":{\"lastNDays\":30},\"dimension\":[\"sku_id\",\"sku_name\"],\"rawSpec\":{\"aggregation\":\"COUNT\",\"column\":\"line_item_id\",\"preAggregate\":{\"groupBy\":[\"sku_id\"],\"topK\":{\"aggregation\":\"COUNT\",\"column\":\"line_item_id\",\"direction\":\"desc\",\"k\":10}},\"table\":\"fact_returns\"},\"table\":\"fact_returns\"}",
+    "label": "raw:COUNT(fact_returns.line_item_id) over the 10 sku_id with the highest COUNT(line_item_id) by sku_id, sku_name (last 30d)",
+    "status": "ok",
+    "rows": [
+      {
+        "sku_id": "sku-candles-11",
+        "sku_name": "EDP Perfume - Our Beloved Summer",
+        "value": 47,
+        "_image": "https://example.com/product.png",
+        "_name": "EDP Perfume - Our Beloved Summer"
+      },
+      {
+        "sku_id": "sku-cards-02",
+        "sku_name": "Cross hearts - Greeting card",
+        "value": 50,
+        "_image": "https://example.com/product.png",
+        "_name": "Cross hearts - Greeting card"
+      },
+      {
+        "sku_id": "sku-candles-12",
+        "sku_name": "EDP Perfume - Snow Drop",
+        "value": 24,
+        "_image": "https://example.com/product.png",
+        "_name": "EDP Perfume - Snow Drop"
+      },
+      {
+        "sku_id": "sku-stationery-08",
+        "sku_name": "Pen Set Bow Bunny",
+        "value": 29,
+        "_image": "https://example.com/product.png",
+        "_name": "Pen Set Bow Bunny"
+      },
+      {
+        "sku_id": "sku-stationery-01",
+        "sku_name": "3D Puffer Jacket - Pen Holder",
+        "value": 23,
+        "_image": "https://example.com/product.png",
+        "_name": "3D Puffer Jacket - Pen Holder"
+      },
+      {
+        "sku_id": "sku-stationery-14",
+        "sku_name": "Pen set Pastel",
+        "value": 26,
+        "_image": "https://example.com/product.png",
+        "_name": "Pen set Pastel"
+      },
+      {
+        "sku_id": "sku-stationery-03",
+        "sku_name": "Art Box - Penguin",
+        "value": 19,
+        "_image": "https://example.com/product.png",
+        "_name": "Art Box - Penguin"
+      },
+      {
+        "sku_id": "sku-bottles-tumblers-01",
+        "sku_name": "Bearista Cup (Bear cup)",
+        "value": 25,
+        "_image": "https://example.com/product.png",
+        "_name": "Bearista Cup (Bear cup)"
+      },
+      {
+        "sku_id": "sku-bags-02",
+        "sku_name": "Astro Supercute Bags",
+        "value": 20,
+        "_image": "https://example.com/product.png",
+        "_name": "Astro Supercute Bags"
+      },
+      {
+        "sku_id": "sku-cards-08",
+        "sku_name": "Greeting Card - Chandler & Joey",
+        "value": 21,
+        "_image": "https://example.com/product.png",
+        "_name": "Greeting Card - Chandler & Joey"
+      }
+    ]
+  },
+  {
+    "call": "{\"dateRange\":{\"lastNDays\":30},\"dimension\":[\"sku_id\",\"sku_name\"],\"rawSpec\":{\"aggregation\":\"SUM\",\"column\":\"return_value_inr\",\"preAggregate\":{\"groupBy\":[\"sku_id\"],\"topK\":{\"aggregation\":\"COUNT\",\"column\":\"line_item_id\",\"direction\":\"desc\",\"k\":10}},\"table\":\"fact_returns\"},\"table\":\"fact_returns\"}",
+    "label": "raw:SUM(fact_returns.refund_value_inr) over the 10 sku_id with the highest COUNT(line_item_id) by sku_id, sku_name (last 30d)",
+    "status": "ok",
+    "rows": [
+      {
+        "sku_id": "sku-candles-11",
+        "sku_name": "EDP Perfume - Our Beloved Summer",
+        "value": 16535,
+        "_image": "https://example.com/product.png",
+        "_name": "EDP Perfume - Our Beloved Summer"
+      },
+      {
+        "sku_id": "sku-cards-02",
+        "sku_name": "Cross hearts - Greeting card",
+        "value": 8463,
+        "_image": "https://example.com/product.png",
+        "_name": "Cross hearts - Greeting card"
+      },
+      {
+        "sku_id": "sku-candles-12",
+        "sku_name": "EDP Perfume - Snow Drop",
+        "value": 8230,
+        "_image": "https://example.com/product.png",
+        "_name": "EDP Perfume - Snow Drop"
+      },
+      {
+        "sku_id": "sku-stationery-08",
+        "sku_name": "Pen Set Bow Bunny",
+        "value": 6250,
+        "_image": "https://example.com/product.png",
+        "_name": "Pen Set Bow Bunny"
+      },
+      {
+        "sku_id": "sku-stationery-01",
+        "sku_name": "3D Puffer Jacket - Pen Holder",
+        "value": 2744,
+        "_image": "https://example.com/product.png",
+        "_name": "3D Puffer Jacket - Pen Holder"
+      },
+      {
+        "sku_id": "sku-stationery-14",
+        "sku_name": "Pen set Pastel",
+        "value": 12215,
+        "_image": "https://example.com/product.png",
+        "_name": "Pen set Pastel"
+      },
+      {
+        "sku_id": "sku-stationery-03",
+        "sku_name": "Art Box - Penguin",
+        "value": 3262,
+        "_image": "https://example.com/product.png",
+        "_name": "Art Box - Penguin"
+      },
+      {
+        "sku_id": "sku-bottles-tumblers-01",
+        "sku_name": "Bearista Cup (Bear cup)",
+        "value": 11908,
+        "_image": "https://example.com/product.png",
+        "_name": "Bearista Cup (Bear cup)"
+      },
+      {
+        "sku_id": "sku-bags-02",
+        "sku_name": "Astro Supercute Bags",
+        "value": 13089,
+        "_image": "https://example.com/product.png",
+        "_name": "Astro Supercute Bags"
+      },
+      {
+        "sku_id": "sku-cards-08",
+        "sku_name": "Greeting Card - Chandler & Joey",
+        "value": 3780,
+        "_image": "https://example.com/product.png",
+        "_name": "Greeting Card - Chandler & Joey"
+      }
+    ]
+  },
+  {
+    "call": "{\"dateRange\":{\"lastNDays\":30},\"metric\":\"return_count\",\"table\":\"fact_returns\"}",
+    "label": "fact_returns.return_count (last 30d)",
+    "status": "ok",
+    "value": 1057
+  }
+]

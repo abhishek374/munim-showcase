@@ -1,0 +1,33 @@
+target_key,metric_table,metric_name,comparator,value,value_high,unit,scope,description
+mtd_pace_watch_pct,v4_trading_day,mtd_pace,lt,90.0,,%,network,Below this MTD pace is watch status
+mtd_pace_attention_pct,v4_trading_day,mtd_pace,lt,80.0,,%,network,Below this MTD pace needs attention
+cover_days_target_band,v4_inventory_snapshot,days_of_cover,band,55.0,65.0,days,network,Network days-of-cover target band; also the baseline for v4_inventory_current.capital_in_stock
+aged_stock_max_pct,v4_inventory_snapshot,aged_pct,lte,10.0,,%,network,Aged (60+ day) stock target ceiling; also the baseline for v4_inventory_current.aged_stock_value
+avg_stock_age_max_days,v4_inventory_snapshot,avg_stock_age_days,lte,60.0,,days,network,Value-weighted average stock age target ceiling — the 60-day evergreen refresh cadence premise; same figure as DEAD_MIN_SHELF_DAYS in data-service/v3.py
+frozen_capital_max_pct,v4_inventory_snapshot,frozen_capital,lte,8.0,,%,network,Frozen-capital target ceiling as a percent of stock
+stockout_rate_max_pct,v4_inventory_snapshot,stockout_rate,lte,2.0,,%,network,Stock-out-rate target ceiling; also the baseline for v4_inventory_snapshot.stockouts_on_sellers
+inventory_to_sales_band,v4_inventory_snapshot,inventory_to_sales_index,band,70.0,130.0,index,network,+/-30% band around index=100 (100 = inventory share matches sales share)
+gmroi_min,v4_inventory_snapshot,gmroi,gte,2.0,,ratio,network,GMROI target floor
+campaign_roi_breakeven,campaigns,roi,gte,1.0,,x,network,Campaign ROI breakeven; also the baseline for campaigns.cost_per_incremental_rupee (inverse framing: below 1.0 is profitable)
+campaign_roi_whatsapp_target,campaigns,roi,gte,2.0,,x,network,Stretch ROI target for WhatsApp sends
+campaign_lift_meaningful_pp,campaigns,incremental_lift_pp,gt,1.5,,pp,network,Lift above this is considered meaningful for this audience
+campaign_match_rate_band,campaigns,campaign_match_rate,band,40.0,70.0,%,network,Typical Indian retail campaign match-rate range
+campaign_delivery_rate_band,campaigns,delivery_rate,band,85.0,95.0,%,network,Typical WhatsApp/SMS delivery-rate range
+campaign_open_rate_band,campaigns,open_rate,band,35.0,55.0,%,network,Typical Indian WhatsApp open-rate range
+hourly_pacing_deviation_alert_pct,hourly_billing,hourly_pacing,gt,12.0,,%,network,Deviation from the expected curve above this triggers an R2 trading alert
+billing_gap_alert_hours,hourly_billing,billing_gap,gte,2.0,,hours,network,Consecutive hours of billing gap before it is alert-worthy
+drop_reorder_window_day,drops,days_into_cycle,eq,10.0,,days,network,Reorder-window milestone in a drop's cycle
+drop_markdown_decision_day,drops,days_into_cycle,eq,21.0,,days,network,Markdown-decision milestone in a drop's cycle
+drop_sellthrough_day10_target_pct,drop_sellthrough,sell_through_by_drop,gte,50.0,,%,network,Sell-through target by day 10 of a 30-day drop cycle
+drop_sellthrough_day21_target_pct,drop_sellthrough,sell_through_by_drop,gte,80.0,,%,network,Sell-through target by day 21 of a 30-day drop cycle
+website_conversion_rate_min_pct,fact_web_event,website_conversion_rate,gte,5.5,,%,web,Website (Pixel-observed) session-to-purchase conversion floor; below this is watch status
+cart_to_purchase_rate_min_pct,fact_web_event,cart_to_purchase_rate,gte,45.0,,%,web,Cart-to-purchase conversion floor once a session has added to cart
+site_uptime_min_pct,fact_site_probe_minute,site_uptime_pct,gte,99.5,,%,web,Minimum acceptable uptime across the four probed pages; trailing window
+zero_result_search_rate_max_pct,native_search_daily,zero_result_search_rate,lte,12.0,,%,web,Zero-result search rate ceiling — currently breaching in the generated data (a deliberate demo of a real gap)
+price_review_max_days,fact_price_change,days_since_last_price_change,lte,180.0,,days,network,No SKU should go longer than this without a recorded price review — the markdown/cost-refresh cadence ceiling
+input_footfall_min_daily,v4_input_metrics,footfall,gte,1000.0,,visitors,network,Demo default per-store daily footfall floor of 1000 visitors a day; the network row scales it by the number of stores; not scaled by store size or footprint
+input_conversion_rate_min_pct,v4_input_metrics,conversion_rate,gte,25.0,,%,network,Demo default conversion-rate floor for a gift and lifestyle retail store
+input_avg_bill_min_inr,v4_input_metrics,avg_bill_value,gte,650.0,,INR,network,Demo default average-bill floor; retune once real POS baselines exist
+input_items_per_bill_min,v4_input_metrics,items_per_bill,gte,2.3,,ratio,network,Demo default items-per-bill floor; retune once real POS baselines exist
+input_new_sku_share_band,v4_input_metrics,new_sku_share,band,8.0,15.0,%,network,Same 8 to 15 percent band the Product Catalogue board already targets for new-SKU sales share
+input_repeat_customer_share_min_pct,v4_input_metrics,repeat_customer_share,gte,40.0,,%,network,Demo default repeat-customer revenue-share floor; network only since no per-store customer-to-visit linkage exists in the data model

@@ -1,0 +1,4006 @@
+{
+ "calls": [
+  {
+   "dateRange": null,
+   "dimension": [],
+   "label": "scalar/no-window",
+   "metric": "v4_trading_day.net_sales",
+   "spec": {
+    "aggregation": "SUM",
+    "column": "net_sales_inr",
+    "filters": [
+     {
+      "column": "grain_level",
+      "op": "eq",
+      "value": "store"
+     }
+    ],
+    "kind": "simple",
+    "table": "agg_trading_day"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "channel"
+   ],
+   "label": "by channel/last28d",
+   "metric": "v4_trading_day.gross_sales",
+   "spec": {
+    "aggregation": "SUM",
+    "column": "gross_sales_inr",
+    "filters": [
+     {
+      "column": "grain_level",
+      "op": "eq",
+      "value": "store"
+     }
+    ],
+    "kind": "simple",
+    "table": "agg_trading_day"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 7,
+    "offsetDays": 7
+   },
+   "dimension": [],
+   "label": "scalar/last7d-offset7",
+   "metric": "v4_trading_day.units_sold",
+   "spec": {
+    "aggregation": "SUM",
+    "column": "units",
+    "filters": [
+     {
+      "column": "grain_level",
+      "op": "eq",
+      "value": "store"
+     }
+    ],
+    "kind": "simple",
+    "table": "agg_trading_day"
+   }
+  },
+  {
+   "dateRange": null,
+   "dimension": [],
+   "label": "scalar/no-window",
+   "metric": "v4_trading_day.baseline",
+   "spec": {
+    "aggregation": "SUM",
+    "column": "baseline_inr",
+    "filters": [
+     {
+      "column": "grain_level",
+      "op": "eq",
+      "value": "store"
+     }
+    ],
+    "kind": "simple",
+    "table": "agg_trading_day"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "channel"
+   ],
+   "label": "by channel/last28d",
+   "metric": "v4_trading_day.gross_profit",
+   "spec": {
+    "aggregation": "SUM",
+    "column": "gross_profit_inr",
+    "filters": [
+     {
+      "column": "grain_level",
+      "op": "eq",
+      "value": "store"
+     }
+    ],
+    "kind": "simple",
+    "table": "agg_trading_day"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 7,
+    "offsetDays": 7
+   },
+   "dimension": [],
+   "label": "scalar/last7d-offset7",
+   "metric": "v4_trading_day.gross_margin_pct",
+   "spec": {
+    "denominator": {
+     "aggregation": "SUM",
+     "column": "net_sales_inr",
+     "filters": [
+      {
+       "column": "grain_level",
+       "op": "eq",
+       "value": "store"
+      }
+     ],
+     "kind": "simple",
+     "table": "agg_trading_day"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "SUM",
+     "column": "gross_profit_inr",
+     "filters": [
+      {
+       "column": "grain_level",
+       "op": "eq",
+       "value": "store"
+      }
+     ],
+     "kind": "simple",
+     "table": "agg_trading_day"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 7
+   },
+   "dimension": [],
+   "label": "scalar/last7d",
+   "metric": "v4_trading_day.avg_bill_value",
+   "spec": {
+    "denominator": {
+     "aggregation": "SUM",
+     "column": "bills",
+     "filters": [
+      {
+       "column": "grain_level",
+       "op": "eq",
+       "value": "store"
+      }
+     ],
+     "kind": "simple",
+     "table": "agg_trading_day"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "SUM",
+     "column": "net_sales_inr",
+     "filters": [
+      {
+       "column": "grain_level",
+       "op": "eq",
+       "value": "store"
+      }
+     ],
+     "kind": "simple",
+     "table": "agg_trading_day"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 7
+   },
+   "dimension": [],
+   "label": "scalar/last7d",
+   "metric": "business_targets.target_value",
+   "spec": {
+    "aggregation": "MAX",
+    "column": "value",
+    "kind": "simple",
+    "table": "business_targets"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "category"
+   ],
+   "label": "by category/last28d",
+   "metric": "order_lines.category_sales",
+   "spec": {
+    "aggregation": "SUM",
+    "column": "net_sales_inr",
+    "kind": "simple",
+    "table": "sales_category_day"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 7,
+    "offsetDays": 7
+   },
+   "dimension": [],
+   "label": "scalar/last7d-offset7",
+   "metric": "sales_sku_day.sku_units",
+   "spec": {
+    "aggregation": "SUM",
+    "column": "units",
+    "kind": "simple",
+    "table": "sales_sku_day"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [],
+   "label": "scalar/last28d",
+   "metric": "sales_sku_day.sku_discount",
+   "spec": {
+    "aggregation": "SUM",
+    "column": "discount_inr",
+    "kind": "simple",
+    "table": "sales_sku_day"
+   }
+  },
+  {
+   "dateRange": null,
+   "dimension": [],
+   "label": "scalar/no-window",
+   "metric": "sales_sku_day.sku_discount_rate_pct",
+   "spec": {
+    "denominator": {
+     "aggregation": "SUM",
+     "column": "gross_sales_inr",
+     "kind": "simple",
+     "table": "sales_sku_day"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "SUM",
+     "column": "discount_inr",
+     "kind": "simple",
+     "table": "sales_sku_day"
+    },
+    "scale": 100
+   }
+  },
+  {
+   "dateRange": null,
+   "dimension": [],
+   "label": "scalar/no-window",
+   "metric": "sales_line.median_bill_value",
+   "spec": {
+    "aggregation": "MEDIAN",
+    "column": "net_sales_inr",
+    "kind": "simple",
+    "preAggregate": {
+     "aggregation": "SUM",
+     "groupBy": [
+      "txn_id"
+     ]
+    },
+    "table": "sales_line"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "hour"
+   ],
+   "label": "by hour/last28d",
+   "metric": "sales_line.avg_bill_value",
+   "spec": {
+    "aggregation": "AVG",
+    "column": "net_sales_inr",
+    "kind": "simple",
+    "preAggregate": {
+     "aggregation": "SUM",
+     "groupBy": [
+      "txn_id"
+     ]
+    },
+    "table": "sales_line"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 7
+   },
+   "dimension": [],
+   "label": "scalar/last7d",
+   "metric": "sales_line.units_per_bill",
+   "spec": {
+    "aggregation": "AVG",
+    "column": "qty",
+    "kind": "simple",
+    "preAggregate": {
+     "aggregation": "SUM",
+     "groupBy": [
+      "txn_id"
+     ]
+    },
+    "table": "sales_line"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "sku_id"
+   ],
+   "label": "by sku_id/last28d",
+   "metric": "sales_line.lines_per_bill",
+   "spec": {
+    "aggregation": "AVG",
+    "column": "line_id",
+    "kind": "simple",
+    "preAggregate": {
+     "aggregation": "COUNT",
+     "groupBy": [
+      "txn_id"
+     ]
+    },
+    "table": "sales_line"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [],
+   "label": "scalar/last28d",
+   "metric": "stores.sales_per_sqft",
+   "spec": {
+    "denominator": {
+     "attr": "sqft",
+     "kind": "store_attr"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "SUM",
+     "column": "net_sales_inr",
+     "filters": [
+      {
+       "column": "grain_level",
+       "op": "eq",
+       "value": "store"
+      }
+     ],
+     "kind": "simple",
+     "table": "agg_trading_day"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 7
+   },
+   "dimension": [],
+   "label": "baselineWindow=7",
+   "metric": "campaigns.incremental_revenue",
+   "spec": {
+    "aggregation": "SUM",
+    "baselineWindow": 7,
+    "column": "incremental_revenue_inr",
+    "kind": "simple",
+    "table": "agg_campaign"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "campaign_name"
+   ],
+   "label": "by campaign_name/last28d",
+   "metric": "campaigns.incremental_lift_pp",
+   "spec": {
+    "aggregation": "AVG",
+    "column": "lift_pp",
+    "kind": "simple",
+    "table": "agg_campaign"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 7
+   },
+   "dimension": [],
+   "label": "scalar/last7d",
+   "metric": "campaigns.holdout_purchase_rate",
+   "spec": {
+    "denominator": {
+     "aggregation": "COUNT",
+     "column": "customer_id",
+     "filters": [
+      {
+       "column": "arm",
+       "op": "eq",
+       "value": "holdout"
+      }
+     ],
+     "kind": "simple",
+     "table": "campaign_send"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "SUM",
+     "column": "converted",
+     "filters": [
+      {
+       "column": "arm",
+       "op": "eq",
+       "value": "holdout"
+      }
+     ],
+     "kind": "simple",
+     "table": "campaign_send"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "month"
+   ],
+   "label": "by month/last28d",
+   "metric": "campaigns.treated_avg_basket",
+   "spec": {
+    "denominator": {
+     "aggregation": "SUM",
+     "column": "converted",
+     "filters": [
+      {
+       "column": "arm",
+       "op": "eq",
+       "value": "treated"
+      }
+     ],
+     "kind": "simple",
+     "table": "campaign_send"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "SUM",
+     "column": "revenue_30d_inr",
+     "filters": [
+      {
+       "column": "arm",
+       "op": "eq",
+       "value": "treated"
+      }
+     ],
+     "kind": "simple",
+     "table": "campaign_send"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "campaign_name"
+   ],
+   "label": "by campaign_name/last28d",
+   "metric": "campaigns.delivery_rate",
+   "spec": {
+    "denominator": {
+     "aggregation": "COUNT",
+     "column": "customer_id",
+     "kind": "simple",
+     "table": "campaign_send"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "SUM",
+     "column": "delivered",
+     "kind": "simple",
+     "table": "campaign_send"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [],
+   "label": "scalar/last28d",
+   "metric": "campaigns.revenue_per_1000_sent",
+   "spec": {
+    "denominator": {
+     "aggregation": "COUNT",
+     "column": "customer_id",
+     "kind": "simple",
+     "table": "campaign_send"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "SUM",
+     "column": "revenue_30d_inr",
+     "filters": [
+      {
+       "column": "arm",
+       "op": "eq",
+       "value": "treated"
+      }
+     ],
+     "kind": "simple",
+     "table": "campaign_send"
+    },
+    "scale": 1000
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "month"
+   ],
+   "label": "by month/last28d",
+   "metric": "campaigns.cost_per_incremental_rupee",
+   "spec": {
+    "denominator": {
+     "aggregation": "SUM",
+     "column": "incremental_revenue_inr",
+     "kind": "simple",
+     "table": "agg_campaign"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "SUM",
+     "column": "cost_inr",
+     "kind": "simple",
+     "table": "agg_campaign"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "drop_name"
+   ],
+   "label": "by drop_name/last28d",
+   "metric": "drops.days_into_cycle",
+   "spec": {
+    "aggregation": "MAX",
+    "column": "days_live",
+    "kind": "simple",
+    "table": "agg_drop_status"
+   }
+  },
+  {
+   "dateRange": null,
+   "dimension": [],
+   "label": "scalar/no-window",
+   "metric": "v4_customer_day.identified_sales",
+   "spec": {
+    "aggregation": "SUM",
+    "column": "sales",
+    "kind": "simple",
+    "table": "customer_visits"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 7
+   },
+   "dimension": [],
+   "label": "baselineWindow=7",
+   "metric": "v4_customer_day.identified_customers",
+   "spec": {
+    "aggregation": "COUNT_DISTINCT",
+    "baselineWindow": 7,
+    "column": "customer_id",
+    "kind": "simple",
+    "table": "customer_visits"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "customer_type"
+   ],
+   "label": "by customer_type/last28d",
+   "metric": "v4_customer_day.identified_spend_per_customer",
+   "spec": {
+    "denominator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "customer_id",
+     "kind": "simple",
+     "table": "customer_visits"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "SUM",
+     "column": "sales",
+     "kind": "simple",
+     "table": "customer_visits"
+    }
+   }
+  },
+  {
+   "dateRange": null,
+   "dimension": [],
+   "label": "sameWeekday28+preAggregate",
+   "metric": "customer_cohorts.repeat_customers",
+   "spec": {
+    "aggregation": "MEDIAN",
+    "column": "repeat_customers",
+    "kind": "simple",
+    "preAggregate": {
+     "aggregation": "MAX",
+     "groupBy": [
+      "week_ending"
+     ]
+    },
+    "sameWeekdayWindowDays": 28,
+    "table": "agg_customer_week"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 7
+   },
+   "dimension": [],
+   "label": "scalar/last7d",
+   "metric": "customer_cohorts.reactivated_customers",
+   "spec": {
+    "aggregation": "MAX",
+    "column": "reactivated_customers",
+    "kind": "simple",
+    "table": "agg_customer_week"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 90
+   },
+   "dimension": [],
+   "label": "scalar/last90d",
+   "metric": "customer_cohorts.rakhi_only_cohort",
+   "spec": {
+    "aggregation": "MAX",
+    "column": "rakhi_only_cohort",
+    "kind": "simple",
+    "table": "agg_customer_week"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "sku_id"
+   ],
+   "label": "by sku_id/last28d",
+   "metric": "sku_weekly_sales.sku_units_sold",
+   "spec": {
+    "aggregation": "SUM",
+    "column": "units_sold",
+    "kind": "simple",
+    "table": "sku_weekly_sales"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "payment_method"
+   ],
+   "label": "by payment_method/last28d",
+   "metric": "fact_web_event.sessions",
+   "spec": {
+    "aggregation": "COUNT_DISTINCT",
+    "column": "munim_session_id",
+    "kind": "simple",
+    "table": "fact_web_event"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "payment_gateway"
+   ],
+   "label": "by payment_gateway/last28d",
+   "metric": "fact_web_event.unique_clients",
+   "spec": {
+    "aggregation": "COUNT_DISTINCT",
+    "column": "client_id",
+    "kind": "simple",
+    "table": "fact_web_event"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "had_error"
+   ],
+   "label": "by had_error/last28d",
+   "metric": "fact_web_event.viewing_sessions",
+   "spec": {
+    "aggregation": "COUNT_DISTINCT",
+    "column": "munim_session_id",
+    "filters": [
+     {
+      "column": "event_name",
+      "op": "eq",
+      "value": "product_view"
+     }
+    ],
+    "kind": "simple",
+    "table": "fact_web_event"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "os"
+   ],
+   "label": "by os/last28d",
+   "metric": "fact_web_event.cart_sessions",
+   "spec": {
+    "aggregation": "COUNT_DISTINCT",
+    "column": "munim_session_id",
+    "filters": [
+     {
+      "column": "event_name",
+      "op": "eq",
+      "value": "add_to_cart"
+     }
+    ],
+    "kind": "simple",
+    "table": "fact_web_event"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "browser"
+   ],
+   "label": "by browser/last28d",
+   "metric": "fact_web_event.checkout_sessions",
+   "spec": {
+    "aggregation": "COUNT_DISTINCT",
+    "column": "munim_session_id",
+    "filters": [
+     {
+      "column": "event_name",
+      "op": "eq",
+      "value": "checkout_start"
+     }
+    ],
+    "kind": "simple",
+    "table": "fact_web_event"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "page_type"
+   ],
+   "label": "by page_type/last28d",
+   "metric": "fact_web_event.purchase_sessions",
+   "spec": {
+    "aggregation": "COUNT_DISTINCT",
+    "column": "munim_session_id",
+    "filters": [
+     {
+      "column": "event_name",
+      "op": "eq",
+      "value": "purchase"
+     }
+    ],
+    "kind": "simple",
+    "table": "fact_web_event"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "utm_source"
+   ],
+   "label": "by utm_source/last28d",
+   "metric": "fact_web_event.website_conversion_rate",
+   "spec": {
+    "denominator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "kind": "simple",
+     "table": "fact_web_event"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "filters": [
+      {
+       "column": "event_name",
+       "op": "eq",
+       "value": "purchase"
+      }
+     ],
+     "kind": "simple",
+     "table": "fact_web_event"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "utm_source"
+   ],
+   "label": "by utm_source/last28d",
+   "metric": "fact_web_event.cart_to_purchase_rate",
+   "spec": {
+    "denominator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "filters": [
+      {
+       "column": "event_name",
+       "op": "eq",
+       "value": "add_to_cart"
+      }
+     ],
+     "kind": "simple",
+     "table": "fact_web_event"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "filters": [
+      {
+       "column": "event_name",
+       "op": "eq",
+       "value": "purchase"
+      }
+     ],
+     "kind": "simple",
+     "table": "fact_web_event"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "page_type"
+   ],
+   "label": "by page_type/last28d",
+   "metric": "fact_web_event.session_to_view_rate",
+   "spec": {
+    "denominator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "kind": "simple",
+     "table": "fact_web_event"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "filters": [
+      {
+       "column": "event_name",
+       "op": "eq",
+       "value": "product_view"
+      }
+     ],
+     "kind": "simple",
+     "table": "fact_web_event"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "page_type"
+   ],
+   "label": "by page_type/last28d",
+   "metric": "fact_web_event.view_to_cart_rate",
+   "spec": {
+    "denominator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "filters": [
+      {
+       "column": "event_name",
+       "op": "eq",
+       "value": "product_view"
+      }
+     ],
+     "kind": "simple",
+     "table": "fact_web_event"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "filters": [
+      {
+       "column": "event_name",
+       "op": "eq",
+       "value": "add_to_cart"
+      }
+     ],
+     "kind": "simple",
+     "table": "fact_web_event"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "page_type"
+   ],
+   "label": "by page_type/last28d",
+   "metric": "fact_web_event.cart_to_checkout_rate",
+   "spec": {
+    "denominator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "filters": [
+      {
+       "column": "event_name",
+       "op": "eq",
+       "value": "add_to_cart"
+      }
+     ],
+     "kind": "simple",
+     "table": "fact_web_event"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "filters": [
+      {
+       "column": "event_name",
+       "op": "eq",
+       "value": "checkout_start"
+      }
+     ],
+     "kind": "simple",
+     "table": "fact_web_event"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "page_type"
+   ],
+   "label": "by page_type/last28d",
+   "metric": "fact_web_event.checkout_to_purchase_rate",
+   "spec": {
+    "denominator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "filters": [
+      {
+       "column": "event_name",
+       "op": "eq",
+       "value": "checkout_start"
+      }
+     ],
+     "kind": "simple",
+     "table": "fact_web_event"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "filters": [
+      {
+       "column": "event_name",
+       "op": "eq",
+       "value": "purchase"
+      }
+     ],
+     "kind": "simple",
+     "table": "fact_web_event"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "page_type"
+   ],
+   "label": "by page_type/last28d",
+   "metric": "fact_web_event.orders_per_purchasing_session",
+   "spec": {
+    "denominator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "filters": [
+      {
+       "column": "event_name",
+       "op": "eq",
+       "value": "purchase"
+      }
+     ],
+     "kind": "simple",
+     "table": "fact_web_event"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "order_id",
+     "kind": "simple",
+     "table": "fact_order_line"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "page_type"
+   ],
+   "label": "by page_type/last28d",
+   "metric": "fact_web_event.payment_attempt_sessions",
+   "spec": {
+    "aggregation": "COUNT_DISTINCT",
+    "column": "munim_session_id",
+    "filters": [
+     {
+      "column": "event_name",
+      "op": "eq",
+      "value": "payment_attempt"
+     }
+    ],
+    "kind": "simple",
+    "table": "fact_web_event"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "utm_source"
+   ],
+   "label": "by utm_source/last28d",
+   "metric": "fact_web_event.payment_failed_sessions",
+   "spec": {
+    "aggregation": "COUNT_DISTINCT",
+    "column": "munim_session_id",
+    "filters": [
+     {
+      "column": "event_name",
+      "op": "eq",
+      "value": "purchase_failed"
+     }
+    ],
+    "kind": "simple",
+    "table": "fact_web_event"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "device_type"
+   ],
+   "label": "by device_type/last28d",
+   "metric": "fact_web_event.payment_retry_sessions",
+   "spec": {
+    "aggregation": "COUNT_DISTINCT",
+    "column": "munim_session_id",
+    "filters": [
+     {
+      "column": "event_name",
+      "op": "eq",
+      "value": "payment_attempt"
+     },
+     {
+      "column": "payment_attempt_number",
+      "op": "gte",
+      "value": 2
+     }
+    ],
+    "kind": "simple",
+    "table": "fact_web_event"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "event_name"
+   ],
+   "label": "by event_name/last28d",
+   "metric": "fact_web_event.checkout_to_payment_rate",
+   "spec": {
+    "denominator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "filters": [
+      {
+       "column": "event_name",
+       "op": "eq",
+       "value": "checkout_start"
+      }
+     ],
+     "kind": "simple",
+     "table": "fact_web_event"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "filters": [
+      {
+       "column": "event_name",
+       "op": "eq",
+       "value": "payment_attempt"
+      }
+     ],
+     "kind": "simple",
+     "table": "fact_web_event"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "event_name"
+   ],
+   "label": "by event_name/last28d",
+   "metric": "fact_web_event.payment_success_rate",
+   "spec": {
+    "denominator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "filters": [
+      {
+       "column": "event_name",
+       "op": "eq",
+       "value": "payment_attempt"
+      }
+     ],
+     "kind": "simple",
+     "table": "fact_web_event"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "filters": [
+      {
+       "column": "event_name",
+       "op": "eq",
+       "value": "purchase"
+      }
+     ],
+     "kind": "simple",
+     "table": "fact_web_event"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "event_name"
+   ],
+   "label": "by event_name/last28d",
+   "metric": "fact_web_event.payment_failure_rate",
+   "spec": {
+    "denominator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "filters": [
+      {
+       "column": "event_name",
+       "op": "eq",
+       "value": "payment_attempt"
+      }
+     ],
+     "kind": "simple",
+     "table": "fact_web_event"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "munim_session_id",
+     "filters": [
+      {
+       "column": "event_name",
+       "op": "eq",
+       "value": "purchase_failed"
+      }
+     ],
+     "kind": "simple",
+     "table": "fact_web_event"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "sku_id"
+   ],
+   "label": "by sku_id/last28d",
+   "metric": "fact_web_event_item.sku_views",
+   "spec": {
+    "aggregation": "COUNT",
+    "column": "sku_id",
+    "filters": [
+     {
+      "column": "item_action",
+      "op": "eq",
+      "value": "viewed"
+     }
+    ],
+    "kind": "simple",
+    "table": "fact_web_event_item"
+   }
+  },
+  {
+   "dateRange": null,
+   "dimension": [],
+   "label": "sameWeekday28+preAggregate",
+   "metric": "fact_order_line.orders",
+   "spec": {
+    "aggregation": "MEDIAN",
+    "column": "order_id",
+    "kind": "simple",
+    "preAggregate": {
+     "aggregation": "COUNT_DISTINCT",
+     "groupBy": [
+      "order_date"
+     ]
+    },
+    "sameWeekdayWindowDays": 28,
+    "table": "fact_order_line"
+   }
+  },
+  {
+   "dateRange": null,
+   "dimension": [],
+   "label": "sameWeekday28+preAggregate",
+   "metric": "fact_order_line.sku_net_sales",
+   "spec": {
+    "aggregation": "MEDIAN",
+    "column": "net_sales_inr",
+    "kind": "simple",
+    "preAggregate": {
+     "aggregation": "SUM",
+     "groupBy": [
+      "order_date"
+     ]
+    },
+    "sameWeekdayWindowDays": 28,
+    "table": "fact_order_line"
+   }
+  },
+  {
+   "dateRange": null,
+   "dimension": [],
+   "label": "scalar/no-window",
+   "metric": "fact_returns.return_rate",
+   "spec": {
+    "denominator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "order_id",
+     "kind": "simple",
+     "table": "fact_order_line"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "COUNT_DISTINCT",
+     "column": "order_id",
+     "kind": "simple",
+     "table": "fact_returns"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "month"
+   ],
+   "label": "by month/last28d",
+   "metric": "fact_returns.return_value_inr",
+   "spec": {
+    "aggregation": "SUM",
+    "column": "refund_value_inr",
+    "kind": "simple",
+    "table": "fact_returns"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "sku_id"
+   ],
+   "label": "by sku_id/last28d",
+   "metric": "fact_returns.restock_rate",
+   "spec": {
+    "denominator": {
+     "aggregation": "SUM",
+     "column": "qty",
+     "kind": "simple",
+     "table": "fact_returns"
+    },
+    "kind": "ratio",
+    "numerator": {
+     "aggregation": "SUM",
+     "column": "qty",
+     "filters": [
+      {
+       "column": "disposition",
+       "op": "eq",
+       "value": "restock"
+      }
+     ],
+     "kind": "simple",
+     "table": "fact_returns"
+    }
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "month"
+   ],
+   "label": "by month/last28d",
+   "metric": "fact_site_probe_minute.avg_response_time_ms",
+   "spec": {
+    "aggregation": "AVG",
+    "column": "response_time_ms",
+    "kind": "simple",
+    "table": "fact_site_probe_minute"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "price_type"
+   ],
+   "label": "by price_type/last28d",
+   "metric": "fact_price_change.effective_discount_pct",
+   "spec": {
+    "aggregation": "AVG",
+    "column": "markdown_depth_pct",
+    "filters": [
+     {
+      "column": "reason",
+      "op": "in",
+      "value": [
+       "seasonal_markdown",
+       "promotional"
+      ]
+     }
+    ],
+    "kind": "simple",
+    "table": "fact_price_change"
+   }
+  },
+  {
+   "dateRange": {
+    "lastNDays": 28
+   },
+   "dimension": [
+    "search_query"
+   ],
+   "label": "by search_query/last28d",
+   "metric": "native_search_daily.searches",
+   "spec": {
+    "aggregation": "SUM",
+    "column": "searches",
+    "kind": "simple",
+    "table": "native_search_daily"
+   }
+  }
+ ],
+ "results": [
+  {
+   "error": null,
+   "label": "scalar/no-window",
+   "metric": "v4_trading_day.net_sales",
+   "value": 3190649348.0
+  },
+  {
+   "error": null,
+   "label": "by channel/last28d",
+   "metric": "v4_trading_day.gross_sales",
+   "value": [
+    {
+     "channel": "STORES",
+     "value": 234528298.0
+    },
+    {
+     "channel": "web",
+     "value": 34222433.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "scalar/last7d-offset7",
+   "metric": "v4_trading_day.units_sold",
+   "value": 146283.0
+  },
+  {
+   "error": null,
+   "label": "scalar/no-window",
+   "metric": "v4_trading_day.baseline",
+   "value": 2556779102.5
+  },
+  {
+   "error": null,
+   "label": "by channel/last28d",
+   "metric": "v4_trading_day.gross_profit",
+   "value": [
+    {
+     "channel": "STORES",
+     "value": 64509400.0
+    },
+    {
+     "channel": "web",
+     "value": 9821150.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "scalar/last7d-offset7",
+   "metric": "v4_trading_day.gross_margin_pct",
+   "value": 0.3585207752302221
+  },
+  {
+   "error": null,
+   "label": "scalar/last7d",
+   "metric": "v4_trading_day.avg_bill_value",
+   "value": 1459.9531241473396
+  },
+  {
+   "error": "HTTPException: 400: table 'business_targets' has no date column \u2014 dateRange not supported",
+   "label": "scalar/last7d",
+   "metric": "business_targets.target_value",
+   "value": null
+  },
+  {
+   "error": null,
+   "label": "by category/last28d",
+   "metric": "order_lines.category_sales",
+   "value": [
+    {
+     "category": "Bags & Totes",
+     "value": 31722129.0
+    },
+    {
+     "category": "Candles & Fragrance",
+     "value": 35047619.0
+    },
+    {
+     "category": "DIY & Craft Kits",
+     "value": 25227270.0
+    },
+    {
+     "category": "Drinkware",
+     "value": 33801556.0
+    },
+    {
+     "category": "Greeting Cards",
+     "value": 10028834.0
+    },
+    {
+     "category": "Home Decor",
+     "value": 27317937.0
+    },
+    {
+     "category": "Plushies & Soft Toys",
+     "value": 24070184.0
+    },
+    {
+     "category": "Stationery & Diaries",
+     "value": 18889080.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "scalar/last7d-offset7",
+   "metric": "sales_sku_day.sku_units",
+   "value": 146283.0
+  },
+  {
+   "error": null,
+   "label": "scalar/last28d",
+   "metric": "sales_sku_day.sku_discount",
+   "value": 62646122.0
+  },
+  {
+   "error": null,
+   "label": "scalar/no-window",
+   "metric": "sales_sku_day.sku_discount_rate_pct",
+   "value": 17.78501621308594
+  },
+  {
+   "error": null,
+   "label": "scalar/no-window",
+   "metric": "sales_line.median_bill_value",
+   "value": 1351.0
+  },
+  {
+   "error": null,
+   "label": "by hour/last28d",
+   "metric": "sales_line.avg_bill_value",
+   "value": [
+    {
+     "hour": 10,
+     "value": 1455.577976362064
+    },
+    {
+     "hour": 11,
+     "value": 1463.3539011201235
+    },
+    {
+     "hour": 12,
+     "value": 1467.2491450192827
+    },
+    {
+     "hour": 13,
+     "value": 1469.802368100296
+    },
+    {
+     "hour": 14,
+     "value": 1452.1196749569071
+    },
+    {
+     "hour": 15,
+     "value": 1460.5435532317276
+    },
+    {
+     "hour": 16,
+     "value": 1463.536502946955
+    },
+    {
+     "hour": 17,
+     "value": 1459.1838124865908
+    },
+    {
+     "hour": 18,
+     "value": 1462.9050308999613
+    },
+    {
+     "hour": 19,
+     "value": 1479.149898167006
+    },
+    {
+     "hour": 20,
+     "value": 1472.2621029386785
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "scalar/last7d",
+   "metric": "sales_line.units_per_bill",
+   "value": 2.474652114597544
+  },
+  {
+   "error": null,
+   "label": "by sku_id/last28d",
+   "metric": "sales_line.lines_per_bill",
+   "value": [
+    {
+     "sku_id": "sku-bags-01",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bags-02",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bags-03",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bags-04",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bags-05",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bags-06",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bags-07",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bags-08",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bags-09",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bags-10",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bags-11",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bags-12",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bags-13",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bags-14",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bags-15",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-01",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-02",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-03",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-04",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-05",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-06",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-07",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-08",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-09",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-10",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-11",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-12",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-13",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-14",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-15",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-candles-01",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-candles-02",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-candles-03",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-candles-04",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-candles-05",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-candles-06",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-candles-07",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-candles-08",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-candles-09",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-candles-10",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-candles-11",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-candles-12",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-candles-13",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-candles-14",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-cards-02",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-cards-03",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-cards-04",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-cards-05",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-cards-06",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-cards-08",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-cards-10",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-cards-11",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-cards-12",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-cards-13",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-cards-14",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-cards-15",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-decor-01",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-decor-02",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-decor-03",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-decor-04",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-decor-05",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-decor-06",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-decor-07",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-decor-08",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-decor-09",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-decor-10",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-decor-11",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-decor-12",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-decor-13",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-decor-14",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-decor-15",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-diy-01",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-diy-02",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-diy-03",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-diy-04",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-diy-05",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-diy-06",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-diy-07",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-diy-08",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-diy-09",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-diy-10",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-diy-11",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-diy-12",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-diy-13",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-diy-14",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-diy-15",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-plush-01",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-plush-02",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-plush-03",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-plush-05",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-plush-06",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-plush-07",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-plush-08",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-plush-10",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-plush-11",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-plush-12",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-plush-13",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-plush-14",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-plush-15",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-stationery-01",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-stationery-02",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-stationery-03",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-stationery-04",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-stationery-05",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-stationery-06",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-stationery-07",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-stationery-08",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-stationery-09",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-stationery-11",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-stationery-12",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-stationery-13",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-stationery-14",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-stationery-15",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "scalar/last28d",
+   "metric": "stores.sales_per_sqft",
+   "value": 17511.011809685642
+  },
+  {
+   "error": null,
+   "label": "baselineWindow=7",
+   "metric": "campaigns.incremental_revenue",
+   "value": null
+  },
+  {
+   "error": null,
+   "label": "by campaign_name/last28d",
+   "metric": "campaigns.incremental_lift_pp",
+   "value": [
+    {
+     "campaign_name": "Campaign 12",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "scalar/last7d",
+   "metric": "campaigns.holdout_purchase_rate",
+   "value": 0.8003095975232198
+  },
+  {
+   "error": null,
+   "label": "by month/last28d",
+   "metric": "campaigns.treated_avg_basket",
+   "value": [
+    {
+     "month": "2026-06",
+     "value": 3016.841070570009
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by campaign_name/last28d",
+   "metric": "campaigns.delivery_rate",
+   "value": [
+    {
+     "campaign_name": "Campaign 12",
+     "value": 0.9396874397067335
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "scalar/last28d",
+   "metric": "campaigns.revenue_per_1000_sent",
+   "value": 2179133.629172294
+  },
+  {
+   "error": null,
+   "label": "by month/last28d",
+   "metric": "campaigns.cost_per_incremental_rupee",
+   "value": [
+    {
+     "month": "2026-06",
+     "value": -0.2153623336662476
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by drop_name/last28d",
+   "metric": "drops.days_into_cycle",
+   "value": [
+    {
+     "drop_name": "Rakhi Gifting Range 2026",
+     "value": 6.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "scalar/no-window",
+   "metric": "v4_customer_day.identified_sales",
+   "value": 1697812710.0
+  },
+  {
+   "error": null,
+   "label": "baselineWindow=7",
+   "metric": "v4_customer_day.identified_customers",
+   "value": 12187.5
+  },
+  {
+   "error": null,
+   "label": "by customer_type/last28d",
+   "metric": "v4_customer_day.identified_spend_per_customer",
+   "value": [
+    {
+     "customer_type": "repeat",
+     "value": 3001.5448693365474
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "sameWeekday28+preAggregate",
+   "metric": "customer_cohorts.repeat_customers",
+   "value": 10840.0
+  },
+  {
+   "error": null,
+   "label": "scalar/last7d",
+   "metric": "customer_cohorts.reactivated_customers",
+   "value": 210.0
+  },
+  {
+   "error": null,
+   "label": "scalar/last90d",
+   "metric": "customer_cohorts.rakhi_only_cohort",
+   "value": 4914.0
+  },
+  {
+   "error": null,
+   "label": "by sku_id/last28d",
+   "metric": "sku_weekly_sales.sku_units_sold",
+   "value": [
+    {
+     "sku_id": "sku-bags-01",
+     "value": 919.0
+    },
+    {
+     "sku_id": "sku-bags-02",
+     "value": 7656.0
+    },
+    {
+     "sku_id": "sku-bags-03",
+     "value": 1529.0
+    },
+    {
+     "sku_id": "sku-bags-04",
+     "value": 1591.0
+    },
+    {
+     "sku_id": "sku-bags-05",
+     "value": 2976.0
+    },
+    {
+     "sku_id": "sku-bags-06",
+     "value": 2473.0
+    },
+    {
+     "sku_id": "sku-bags-07",
+     "value": 1167.0
+    },
+    {
+     "sku_id": "sku-bags-08",
+     "value": 2961.0
+    },
+    {
+     "sku_id": "sku-bags-09",
+     "value": 1228.0
+    },
+    {
+     "sku_id": "sku-bags-10",
+     "value": 2272.0
+    },
+    {
+     "sku_id": "sku-bags-11",
+     "value": 1837.0
+    },
+    {
+     "sku_id": "sku-bags-12",
+     "value": 2149.0
+    },
+    {
+     "sku_id": "sku-bags-13",
+     "value": 1777.0
+    },
+    {
+     "sku_id": "sku-bags-14",
+     "value": 2782.0
+    },
+    {
+     "sku_id": "sku-bags-15",
+     "value": 1433.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-01",
+     "value": 8644.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-02",
+     "value": 1469.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-03",
+     "value": 2559.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-04",
+     "value": 7191.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-05",
+     "value": 4579.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-06",
+     "value": 6961.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-07",
+     "value": 2891.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-08",
+     "value": 692.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-09",
+     "value": 533.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-10",
+     "value": 2362.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-11",
+     "value": 3073.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-12",
+     "value": 1234.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-13",
+     "value": 2021.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-14",
+     "value": 1408.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-15",
+     "value": 6164.0
+    },
+    {
+     "sku_id": "sku-candles-01",
+     "value": 3058.0
+    },
+    {
+     "sku_id": "sku-candles-02",
+     "value": 2378.0
+    },
+    {
+     "sku_id": "sku-candles-03",
+     "value": 3430.0
+    },
+    {
+     "sku_id": "sku-candles-04",
+     "value": 4834.0
+    },
+    {
+     "sku_id": "sku-candles-05",
+     "value": 3265.0
+    },
+    {
+     "sku_id": "sku-candles-06",
+     "value": 2569.0
+    },
+    {
+     "sku_id": "sku-candles-07",
+     "value": 2293.0
+    },
+    {
+     "sku_id": "sku-candles-08",
+     "value": 2288.0
+    },
+    {
+     "sku_id": "sku-candles-09",
+     "value": 5511.0
+    },
+    {
+     "sku_id": "sku-candles-10",
+     "value": 3844.0
+    },
+    {
+     "sku_id": "sku-candles-11",
+     "value": 16484.0
+    },
+    {
+     "sku_id": "sku-candles-12",
+     "value": 3935.0
+    },
+    {
+     "sku_id": "sku-candles-13",
+     "value": 2252.0
+    },
+    {
+     "sku_id": "sku-candles-14",
+     "value": 3394.0
+    },
+    {
+     "sku_id": "sku-cards-02",
+     "value": 11893.0
+    },
+    {
+     "sku_id": "sku-cards-03",
+     "value": 2856.0
+    },
+    {
+     "sku_id": "sku-cards-04",
+     "value": 4211.0
+    },
+    {
+     "sku_id": "sku-cards-05",
+     "value": 2980.0
+    },
+    {
+     "sku_id": "sku-cards-06",
+     "value": 3673.0
+    },
+    {
+     "sku_id": "sku-cards-08",
+     "value": 4437.0
+    },
+    {
+     "sku_id": "sku-cards-10",
+     "value": 4596.0
+    },
+    {
+     "sku_id": "sku-cards-11",
+     "value": 2841.0
+    },
+    {
+     "sku_id": "sku-cards-12",
+     "value": 2051.0
+    },
+    {
+     "sku_id": "sku-cards-13",
+     "value": 4260.0
+    },
+    {
+     "sku_id": "sku-cards-14",
+     "value": 4183.0
+    },
+    {
+     "sku_id": "sku-cards-15",
+     "value": 3169.0
+    },
+    {
+     "sku_id": "sku-decor-01",
+     "value": 1142.0
+    },
+    {
+     "sku_id": "sku-decor-02",
+     "value": 2173.0
+    },
+    {
+     "sku_id": "sku-decor-03",
+     "value": 985.0
+    },
+    {
+     "sku_id": "sku-decor-04",
+     "value": 677.0
+    },
+    {
+     "sku_id": "sku-decor-05",
+     "value": 2866.0
+    },
+    {
+     "sku_id": "sku-decor-06",
+     "value": 5507.0
+    },
+    {
+     "sku_id": "sku-decor-07",
+     "value": 58.0
+    },
+    {
+     "sku_id": "sku-decor-08",
+     "value": 2728.0
+    },
+    {
+     "sku_id": "sku-decor-09",
+     "value": 532.0
+    },
+    {
+     "sku_id": "sku-decor-10",
+     "value": 801.0
+    },
+    {
+     "sku_id": "sku-decor-11",
+     "value": 602.0
+    },
+    {
+     "sku_id": "sku-decor-12",
+     "value": 4990.0
+    },
+    {
+     "sku_id": "sku-decor-13",
+     "value": 1998.0
+    },
+    {
+     "sku_id": "sku-decor-14",
+     "value": 2159.0
+    },
+    {
+     "sku_id": "sku-decor-15",
+     "value": 2204.0
+    },
+    {
+     "sku_id": "sku-diy-01",
+     "value": 1435.0
+    },
+    {
+     "sku_id": "sku-diy-02",
+     "value": 75.0
+    },
+    {
+     "sku_id": "sku-diy-03",
+     "value": 1641.0
+    },
+    {
+     "sku_id": "sku-diy-04",
+     "value": 2255.0
+    },
+    {
+     "sku_id": "sku-diy-05",
+     "value": 4127.0
+    },
+    {
+     "sku_id": "sku-diy-06",
+     "value": 2075.0
+    },
+    {
+     "sku_id": "sku-diy-07",
+     "value": 3052.0
+    },
+    {
+     "sku_id": "sku-diy-08",
+     "value": 995.0
+    },
+    {
+     "sku_id": "sku-diy-09",
+     "value": 2831.0
+    },
+    {
+     "sku_id": "sku-diy-10",
+     "value": 1861.0
+    },
+    {
+     "sku_id": "sku-diy-11",
+     "value": 2567.0
+    },
+    {
+     "sku_id": "sku-diy-12",
+     "value": 1445.0
+    },
+    {
+     "sku_id": "sku-diy-13",
+     "value": 858.0
+    },
+    {
+     "sku_id": "sku-diy-14",
+     "value": 1595.0
+    },
+    {
+     "sku_id": "sku-diy-15",
+     "value": 6895.0
+    },
+    {
+     "sku_id": "sku-plush-01",
+     "value": 4026.0
+    },
+    {
+     "sku_id": "sku-plush-02",
+     "value": 2225.0
+    },
+    {
+     "sku_id": "sku-plush-03",
+     "value": 75.0
+    },
+    {
+     "sku_id": "sku-plush-05",
+     "value": 1653.0
+    },
+    {
+     "sku_id": "sku-plush-06",
+     "value": 3669.0
+    },
+    {
+     "sku_id": "sku-plush-07",
+     "value": 2023.0
+    },
+    {
+     "sku_id": "sku-plush-08",
+     "value": 9458.0
+    },
+    {
+     "sku_id": "sku-plush-10",
+     "value": 1914.0
+    },
+    {
+     "sku_id": "sku-plush-11",
+     "value": 507.0
+    },
+    {
+     "sku_id": "sku-plush-12",
+     "value": 72.0
+    },
+    {
+     "sku_id": "sku-plush-13",
+     "value": 1489.0
+    },
+    {
+     "sku_id": "sku-plush-14",
+     "value": 1504.0
+    },
+    {
+     "sku_id": "sku-plush-15",
+     "value": 2201.0
+    },
+    {
+     "sku_id": "sku-stationery-01",
+     "value": 6030.0
+    },
+    {
+     "sku_id": "sku-stationery-02",
+     "value": 3819.0
+    },
+    {
+     "sku_id": "sku-stationery-03",
+     "value": 6078.0
+    },
+    {
+     "sku_id": "sku-stationery-04",
+     "value": 3629.0
+    },
+    {
+     "sku_id": "sku-stationery-05",
+     "value": 3587.0
+    },
+    {
+     "sku_id": "sku-stationery-06",
+     "value": 2877.0
+    },
+    {
+     "sku_id": "sku-stationery-07",
+     "value": 1550.0
+    },
+    {
+     "sku_id": "sku-stationery-08",
+     "value": 10441.0
+    },
+    {
+     "sku_id": "sku-stationery-09",
+     "value": 72.0
+    },
+    {
+     "sku_id": "sku-stationery-11",
+     "value": 104.0
+    },
+    {
+     "sku_id": "sku-stationery-12",
+     "value": 2392.0
+    },
+    {
+     "sku_id": "sku-stationery-13",
+     "value": 5956.0
+    },
+    {
+     "sku_id": "sku-stationery-14",
+     "value": 7960.0
+    },
+    {
+     "sku_id": "sku-stationery-15",
+     "value": 2423.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by payment_method/last28d",
+   "metric": "fact_web_event.sessions",
+   "value": [
+    {
+     "payment_method": "COD",
+     "value": 1500.0
+    },
+    {
+     "payment_method": "Card",
+     "value": 4622.0
+    },
+    {
+     "payment_method": "UPI",
+     "value": 10109.0
+    },
+    {
+     "payment_method": "Wallet",
+     "value": 2162.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by payment_gateway/last28d",
+   "metric": "fact_web_event.unique_clients",
+   "value": [
+    {
+     "payment_gateway": "CCAvenue",
+     "value": 904.0
+    },
+    {
+     "payment_gateway": "PayU",
+     "value": 4505.0
+    },
+    {
+     "payment_gateway": "Razorpay",
+     "value": 9790.0
+    },
+    {
+     "payment_gateway": "Stripe",
+     "value": 2601.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by had_error/last28d",
+   "metric": "fact_web_event.viewing_sessions",
+   "value": [
+    {
+     "had_error": 0,
+     "value": 156370.0
+    },
+    {
+     "had_error": 1,
+     "value": 12790.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by os/last28d",
+   "metric": "fact_web_event.cart_sessions",
+   "value": [
+    {
+     "os": "Android",
+     "value": 15709.0
+    },
+    {
+     "os": "Windows",
+     "value": 3164.0
+    },
+    {
+     "os": "iOS",
+     "value": 9101.0
+    },
+    {
+     "os": "macOS",
+     "value": 1762.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by browser/last28d",
+   "metric": "fact_web_event.checkout_sessions",
+   "value": [
+    {
+     "browser": "Chrome",
+     "value": 1926.0
+    },
+    {
+     "browser": "Chrome Mobile",
+     "value": 10624.0
+    },
+    {
+     "browser": "Firefox",
+     "value": 392.0
+    },
+    {
+     "browser": "Safari",
+     "value": 1121.0
+    },
+    {
+     "browser": "Safari Mobile",
+     "value": 5997.0
+    },
+    {
+     "browser": "Samsung Internet",
+     "value": 886.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by page_type/last28d",
+   "metric": "fact_web_event.purchase_sessions",
+   "value": [
+    {
+     "page_type": "checkout",
+     "value": 15678.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by utm_source/last28d",
+   "metric": "fact_web_event.website_conversion_rate",
+   "value": [
+    {
+     "utm_source": "direct",
+     "value": 0.07050670002963158
+    },
+    {
+     "utm_source": "google",
+     "value": 0.06973458632294113
+    },
+    {
+     "utm_source": "instagram",
+     "value": 0.06840603982937744
+    },
+    {
+     "utm_source": "whatsapp",
+     "value": 0.07165939570205203
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by utm_source/last28d",
+   "metric": "fact_web_event.cart_to_purchase_rate",
+   "value": [
+    {
+     "utm_source": "direct",
+     "value": 0.5300742574257425
+    },
+    {
+     "utm_source": "google",
+     "value": 0.5285129932627527
+    },
+    {
+     "utm_source": "instagram",
+     "value": 0.519992042967973
+    },
+    {
+     "utm_source": "whatsapp",
+     "value": 0.539209726443769
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by page_type/last28d",
+   "metric": "fact_web_event.session_to_view_rate",
+   "value": [
+    {
+     "page_type": "product",
+     "value": 1.0
+    },
+    {
+     "page_type": "cart",
+     "value": 0.0
+    },
+    {
+     "page_type": "checkout",
+     "value": 0.0
+    },
+    {
+     "page_type": "home",
+     "value": 0.0
+    },
+    {
+     "page_type": "search",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by page_type/last28d",
+   "metric": "fact_web_event.view_to_cart_rate",
+   "value": [
+    {
+     "page_type": "cart",
+     "value": null
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by page_type/last28d",
+   "metric": "fact_web_event.cart_to_checkout_rate",
+   "value": [
+    {
+     "page_type": "checkout",
+     "value": null
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by page_type/last28d",
+   "metric": "fact_web_event.checkout_to_purchase_rate",
+   "value": [
+    {
+     "page_type": "checkout",
+     "value": 0.7484961329132054
+    }
+   ]
+  },
+  {
+   "error": "HTTPException: 400: dimension 'page_type' not on table 'fact_order_line'",
+   "label": "by page_type/last28d",
+   "metric": "fact_web_event.orders_per_purchasing_session",
+   "value": null
+  },
+  {
+   "error": null,
+   "label": "by page_type/last28d",
+   "metric": "fact_web_event.payment_attempt_sessions",
+   "value": [
+    {
+     "page_type": "checkout",
+     "value": 17812.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by utm_source/last28d",
+   "metric": "fact_web_event.payment_failed_sessions",
+   "value": [
+    {
+     "utm_source": "direct",
+     "value": 1178.0
+    },
+    {
+     "utm_source": "google",
+     "value": 1306.0
+    },
+    {
+     "utm_source": "instagram",
+     "value": 1537.0
+    },
+    {
+     "utm_source": "whatsapp",
+     "value": 502.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by device_type/last28d",
+   "metric": "fact_web_event.payment_retry_sessions",
+   "value": [
+    {
+     "device_type": "desktop",
+     "value": 462.0
+    },
+    {
+     "device_type": "mobile",
+     "value": 2256.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by event_name/last28d",
+   "metric": "fact_web_event.checkout_to_payment_rate",
+   "value": [
+    {
+     "event_name": "payment_attempt",
+     "value": null
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by event_name/last28d",
+   "metric": "fact_web_event.payment_success_rate",
+   "value": [
+    {
+     "event_name": "purchase",
+     "value": null
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by event_name/last28d",
+   "metric": "fact_web_event.payment_failure_rate",
+   "value": [
+    {
+     "event_name": "purchase_failed",
+     "value": null
+    }
+   ]
+  },
+  {
+   "error": "HTTPException: 400: table 'fact_web_event_item' has no date column \u2014 dateRange not supported",
+   "label": "by sku_id/last28d",
+   "metric": "fact_web_event_item.sku_views",
+   "value": null
+  },
+  {
+   "error": null,
+   "label": "sameWeekday28+preAggregate",
+   "metric": "fact_order_line.orders",
+   "value": 558.0
+  },
+  {
+   "error": null,
+   "label": "sameWeekday28+preAggregate",
+   "metric": "fact_order_line.sku_net_sales",
+   "value": 949057.0
+  },
+  {
+   "error": null,
+   "label": "scalar/no-window",
+   "metric": "fact_returns.return_rate",
+   "value": 0.0534424501689451
+  },
+  {
+   "error": null,
+   "label": "by month/last28d",
+   "metric": "fact_returns.return_value_inr",
+   "value": [
+    {
+     "month": "2026-07",
+     "value": 237199.0
+    },
+    {
+     "month": "2026-08",
+     "value": 386596.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by sku_id/last28d",
+   "metric": "fact_returns.restock_rate",
+   "value": [
+    {
+     "sku_id": "sku-bags-02",
+     "value": 0.55
+    },
+    {
+     "sku_id": "sku-bags-03",
+     "value": 0.6
+    },
+    {
+     "sku_id": "sku-bags-04",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bags-05",
+     "value": 0.7
+    },
+    {
+     "sku_id": "sku-bags-06",
+     "value": 0.5
+    },
+    {
+     "sku_id": "sku-bags-07",
+     "value": 0.8571428571428571
+    },
+    {
+     "sku_id": "sku-bags-08",
+     "value": 0.6666666666666666
+    },
+    {
+     "sku_id": "sku-bags-09",
+     "value": 0.5
+    },
+    {
+     "sku_id": "sku-bags-10",
+     "value": 0.7272727272727273
+    },
+    {
+     "sku_id": "sku-bags-11",
+     "value": 0.6666666666666666
+    },
+    {
+     "sku_id": "sku-bags-12",
+     "value": 0.4444444444444444
+    },
+    {
+     "sku_id": "sku-bags-13",
+     "value": 0.3333333333333333
+    },
+    {
+     "sku_id": "sku-bags-14",
+     "value": 0.2857142857142857
+    },
+    {
+     "sku_id": "sku-bags-15",
+     "value": 0.3333333333333333
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-01",
+     "value": 0.4090909090909091
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-02",
+     "value": 0.5714285714285714
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-03",
+     "value": 0.625
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-04",
+     "value": 0.7142857142857143
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-05",
+     "value": 0.7777777777777778
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-06",
+     "value": 0.5714285714285714
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-07",
+     "value": 0.5
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-08",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-09",
+     "value": 0.5
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-10",
+     "value": 0.6
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-11",
+     "value": 0.5833333333333334
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-12",
+     "value": 0.5
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-13",
+     "value": 0.5
+    },
+    {
+     "sku_id": "sku-bottles-tumblers-15",
+     "value": 0.5625
+    },
+    {
+     "sku_id": "sku-candles-01",
+     "value": 0.5833333333333334
+    },
+    {
+     "sku_id": "sku-candles-02",
+     "value": 0.5
+    },
+    {
+     "sku_id": "sku-candles-03",
+     "value": 0.3
+    },
+    {
+     "sku_id": "sku-candles-04",
+     "value": 0.6666666666666666
+    },
+    {
+     "sku_id": "sku-candles-05",
+     "value": 0.5714285714285714
+    },
+    {
+     "sku_id": "sku-candles-06",
+     "value": 0.6363636363636364
+    },
+    {
+     "sku_id": "sku-candles-07",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-candles-08",
+     "value": 0.6666666666666666
+    },
+    {
+     "sku_id": "sku-candles-09",
+     "value": 0.6
+    },
+    {
+     "sku_id": "sku-candles-10",
+     "value": 0.7857142857142857
+    },
+    {
+     "sku_id": "sku-candles-11",
+     "value": 0.6170212765957447
+    },
+    {
+     "sku_id": "sku-candles-12",
+     "value": 0.75
+    },
+    {
+     "sku_id": "sku-candles-14",
+     "value": 0.8
+    },
+    {
+     "sku_id": "sku-cards-02",
+     "value": 0.72
+    },
+    {
+     "sku_id": "sku-cards-03",
+     "value": 0.25
+    },
+    {
+     "sku_id": "sku-cards-04",
+     "value": 0.6666666666666666
+    },
+    {
+     "sku_id": "sku-cards-05",
+     "value": 0.4444444444444444
+    },
+    {
+     "sku_id": "sku-cards-06",
+     "value": 0.6
+    },
+    {
+     "sku_id": "sku-cards-08",
+     "value": 0.8
+    },
+    {
+     "sku_id": "sku-cards-10",
+     "value": 0.9
+    },
+    {
+     "sku_id": "sku-cards-11",
+     "value": 0.7
+    },
+    {
+     "sku_id": "sku-cards-12",
+     "value": 0.6
+    },
+    {
+     "sku_id": "sku-cards-13",
+     "value": 0.3076923076923077
+    },
+    {
+     "sku_id": "sku-cards-14",
+     "value": 0.45454545454545453
+    },
+    {
+     "sku_id": "sku-cards-15",
+     "value": 0.6923076923076923
+    },
+    {
+     "sku_id": "sku-decor-01",
+     "value": 0.75
+    },
+    {
+     "sku_id": "sku-decor-02",
+     "value": 0.75
+    },
+    {
+     "sku_id": "sku-decor-03",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-decor-04",
+     "value": 0.6666666666666666
+    },
+    {
+     "sku_id": "sku-decor-05",
+     "value": 0.7777777777777778
+    },
+    {
+     "sku_id": "sku-decor-06",
+     "value": 0.47058823529411764
+    },
+    {
+     "sku_id": "sku-decor-08",
+     "value": 0.2857142857142857
+    },
+    {
+     "sku_id": "sku-decor-09",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-decor-10",
+     "value": 0.5
+    },
+    {
+     "sku_id": "sku-decor-12",
+     "value": 0.5882352941176471
+    },
+    {
+     "sku_id": "sku-decor-13",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-decor-14",
+     "value": 0.8
+    },
+    {
+     "sku_id": "sku-decor-15",
+     "value": 0.4166666666666667
+    },
+    {
+     "sku_id": "sku-diy-01",
+     "value": 0.5833333333333334
+    },
+    {
+     "sku_id": "sku-diy-03",
+     "value": 0.5
+    },
+    {
+     "sku_id": "sku-diy-04",
+     "value": 0.2
+    },
+    {
+     "sku_id": "sku-diy-05",
+     "value": 0.6
+    },
+    {
+     "sku_id": "sku-diy-07",
+     "value": 0.14285714285714285
+    },
+    {
+     "sku_id": "sku-diy-08",
+     "value": 0.5
+    },
+    {
+     "sku_id": "sku-diy-09",
+     "value": 0.8
+    },
+    {
+     "sku_id": "sku-diy-10",
+     "value": 0.4
+    },
+    {
+     "sku_id": "sku-diy-11",
+     "value": 0.9375
+    },
+    {
+     "sku_id": "sku-diy-12",
+     "value": 0.6
+    },
+    {
+     "sku_id": "sku-diy-13",
+     "value": 0.625
+    },
+    {
+     "sku_id": "sku-diy-14",
+     "value": 0.5714285714285714
+    },
+    {
+     "sku_id": "sku-diy-15",
+     "value": 0.4666666666666667
+    },
+    {
+     "sku_id": "sku-plush-01",
+     "value": 0.6
+    },
+    {
+     "sku_id": "sku-plush-02",
+     "value": 0.8333333333333334
+    },
+    {
+     "sku_id": "sku-plush-05",
+     "value": 0.8
+    },
+    {
+     "sku_id": "sku-plush-06",
+     "value": 0.6666666666666666
+    },
+    {
+     "sku_id": "sku-plush-07",
+     "value": 0.6666666666666666
+    },
+    {
+     "sku_id": "sku-plush-10",
+     "value": 0.3333333333333333
+    },
+    {
+     "sku_id": "sku-plush-11",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-plush-14",
+     "value": 0.25
+    },
+    {
+     "sku_id": "sku-stationery-01",
+     "value": 0.7619047619047619
+    },
+    {
+     "sku_id": "sku-stationery-02",
+     "value": 0.5
+    },
+    {
+     "sku_id": "sku-stationery-03",
+     "value": 0.7222222222222222
+    },
+    {
+     "sku_id": "sku-stationery-04",
+     "value": 0.42857142857142855
+    },
+    {
+     "sku_id": "sku-stationery-05",
+     "value": 0.5625
+    },
+    {
+     "sku_id": "sku-stationery-06",
+     "value": 0.6
+    },
+    {
+     "sku_id": "sku-stationery-07",
+     "value": 0.6
+    },
+    {
+     "sku_id": "sku-stationery-08",
+     "value": 0.6
+    },
+    {
+     "sku_id": "sku-stationery-11",
+     "value": 1.0
+    },
+    {
+     "sku_id": "sku-stationery-13",
+     "value": 0.5
+    },
+    {
+     "sku_id": "sku-stationery-14",
+     "value": 0.5
+    },
+    {
+     "sku_id": "sku-stationery-15",
+     "value": 0.8
+    },
+    {
+     "sku_id": "sku-candles-13",
+     "value": 0.0
+    },
+    {
+     "sku_id": "sku-plush-03",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by month/last28d",
+   "metric": "fact_site_probe_minute.avg_response_time_ms",
+   "value": [
+    {
+     "month": "2026-07",
+     "value": 287.733671875
+    },
+    {
+     "month": "2026-08",
+     "value": 286.7143880208333
+    }
+   ]
+  },
+  {
+   "error": null,
+   "label": "by price_type/last28d",
+   "metric": "fact_price_change.effective_discount_pct",
+   "value": []
+  },
+  {
+   "error": null,
+   "label": "by search_query/last28d",
+   "metric": "native_search_daily.searches",
+   "value": [
+    {
+     "search_query": "(400ml)",
+     "value": 316.0
+    },
+    {
+     "search_query": "(700ml)",
+     "value": 322.0
+    },
+    {
+     "search_query": "(900ml)",
+     "value": 304.0
+    },
+    {
+     "search_query": "(chibi)",
+     "value": 346.0
+    },
+    {
+     "search_query": "a5 notebook",
+     "value": 321.0
+    },
+    {
+     "search_query": "airpods case",
+     "value": 902.0
+    },
+    {
+     "search_query": "animal",
+     "value": 305.0
+    },
+    {
+     "search_query": "annoy",
+     "value": 325.0
+    },
+    {
+     "search_query": "apparel",
+     "value": 352.0
+    },
+    {
+     "search_query": "arirang",
+     "value": 328.0
+    },
+    {
+     "search_query": "art",
+     "value": 316.0
+    },
+    {
+     "search_query": "backpack",
+     "value": 327.0
+    },
+    {
+     "search_query": "bag",
+     "value": 333.0
+    },
+    {
+     "search_query": "bags",
+     "value": 325.0
+    },
+    {
+     "search_query": "bear",
+     "value": 304.0
+    },
+    {
+     "search_query": "beauty",
+     "value": 334.0
+    },
+    {
+     "search_query": "bin",
+     "value": 326.0
+    },
+    {
+     "search_query": "blossoms",
+     "value": 316.0
+    },
+    {
+     "search_query": "bolster plush",
+     "value": 334.0
+    },
+    {
+     "search_query": "bouquet",
+     "value": 331.0
+    },
+    {
+     "search_query": "box",
+     "value": 319.0
+    },
+    {
+     "search_query": "brass lantern",
+     "value": 321.0
+    },
+    {
+     "search_query": "bread",
+     "value": 315.0
+    },
+    {
+     "search_query": "bunny",
+     "value": 295.0
+    },
+    {
+     "search_query": "candle making kit",
+     "value": 317.0
+    },
+    {
+     "search_query": "candles",
+     "value": 359.0
+    },
+    {
+     "search_query": "canvas tote",
+     "value": 309.0
+    },
+    {
+     "search_query": "card",
+     "value": 322.0
+    },
+    {
+     "search_query": "card box (12)",
+     "value": 312.0
+    },
+    {
+     "search_query": "cart",
+     "value": 357.0
+    },
+    {
+     "search_query": "cat",
+     "value": 328.0
+    },
+    {
+     "search_query": "ceramic coaster set",
+     "value": 340.0
+    },
+    {
+     "search_query": "check",
+     "value": 301.0
+    },
+    {
+     "search_query": "chibi",
+     "value": 325.0
+    },
+    {
+     "search_query": "coconut",
+     "value": 337.0
+    },
+    {
+     "search_query": "corduroy",
+     "value": 282.0
+    },
+    {
+     "search_query": "cp",
+     "value": 321.0
+    },
+    {
+     "search_query": "craft",
+     "value": 319.0
+    },
+    {
+     "search_query": "cup)",
+     "value": 338.0
+    },
+    {
+     "search_query": "cushion plush",
+     "value": 296.0
+    },
+    {
+     "search_query": "desk organiser",
+     "value": 314.0
+    },
+    {
+     "search_query": "dog",
+     "value": 345.0
+    },
+    {
+     "search_query": "drop",
+     "value": 310.0
+    },
+    {
+     "search_query": "eclair",
+     "value": 326.0
+    },
+    {
+     "search_query": "elephant",
+     "value": 299.0
+    },
+    {
+     "search_query": "embroidery kit",
+     "value": 320.0
+    },
+    {
+     "search_query": "feels",
+     "value": 314.0
+    },
+    {
+     "search_query": "flower",
+     "value": 347.0
+    },
+    {
+     "search_query": "foil card pack",
+     "value": 322.0
+    },
+    {
+     "search_query": "friends",
+     "value": 307.0
+    },
+    {
+     "search_query": "fries",
+     "value": 346.0
+    },
+    {
+     "search_query": "frog",
+     "value": 321.0
+    },
+    {
+     "search_query": "gel pen trio",
+     "value": 360.0
+    },
+    {
+     "search_query": "giraffe",
+     "value": 324.0
+    },
+    {
+     "search_query": "glass carafe",
+     "value": 326.0
+    },
+    {
+     "search_query": "gogh",
+     "value": 352.0
+    },
+    {
+     "search_query": "graphic",
+     "value": 321.0
+    },
+    {
+     "search_query": "heart",
+     "value": 316.0
+    },
+    {
+     "search_query": "holder",
+     "value": 324.0
+    },
+    {
+     "search_query": "hp",
+     "value": 301.0
+    },
+    {
+     "search_query": "hug",
+     "value": 312.0
+    },
+    {
+     "search_query": "insulated flask",
+     "value": 310.0
+    },
+    {
+     "search_query": "joey",
+     "value": 318.0
+    },
+    {
+     "search_query": "jute shopper",
+     "value": 292.0
+    },
+    {
+     "search_query": "keychain plush",
+     "value": 357.0
+    },
+    {
+     "search_query": "kit",
+     "value": 343.0
+    },
+    {
+     "search_query": "kitty",
+     "value": 350.0
+    },
+    {
+     "search_query": "laptop sleeve",
+     "value": 1184.0
+    },
+    {
+     "search_query": "light",
+     "value": 350.0
+    },
+    {
+     "search_query": "love",
+     "value": 326.0
+    },
+    {
+     "search_query": "me",
+     "value": 316.0
+    },
+    {
+     "search_query": "ml)",
+     "value": 344.0
+    },
+    {
+     "search_query": "model",
+     "value": 298.0
+    },
+    {
+     "search_query": "paint",
+     "value": 335.0
+    },
+    {
+     "search_query": "paint by number",
+     "value": 311.0
+    },
+    {
+     "search_query": "panda",
+     "value": 338.0
+    },
+    {
+     "search_query": "pastel",
+     "value": 316.0
+    },
+    {
+     "search_query": "paw",
+     "value": 331.0
+    },
+    {
+     "search_query": "penguin",
+     "value": 330.0
+    },
+    {
+     "search_query": "perforated",
+     "value": 311.0
+    },
+    {
+     "search_query": "perfume",
+     "value": 908.0
+    },
+    {
+     "search_query": "perk)",
+     "value": 286.0
+    },
+    {
+     "search_query": "phone charger",
+     "value": 897.0
+    },
+    {
+     "search_query": "photo frame",
+     "value": 349.0
+    },
+    {
+     "search_query": "pig",
+     "value": 305.0
+    },
+    {
+     "search_query": "pink",
+     "value": 294.0
+    },
+    {
+     "search_query": "plant",
+     "value": 322.0
+    },
+    {
+     "search_query": "plush toy (l)",
+     "value": 333.0
+    },
+    {
+     "search_query": "plush toy (s)",
+     "value": 312.0
+    },
+    {
+     "search_query": "plushies",
+     "value": 323.0
+    },
+    {
+     "search_query": "pompom",
+     "value": 328.0
+    },
+    {
+     "search_query": "pop",
+     "value": 338.0
+    },
+    {
+     "search_query": "pop up card",
+     "value": 319.0
+    },
+    {
+     "search_query": "postcard set",
+     "value": 345.0
+    },
+    {
+     "search_query": "print",
+     "value": 350.0
+    },
+    {
+     "search_query": "printed",
+     "value": 332.0
+    },
+    {
+     "search_query": "processes",
+     "value": 312.0
+    },
+    {
+     "search_query": "racoon",
+     "value": 326.0
+    },
+    {
+     "search_query": "reed diffuser",
+     "value": 294.0
+    },
+    {
+     "search_query": "reminder",
+     "value": 293.0
+    },
+    {
+     "search_query": "resin art kit",
+     "value": 330.0
+    },
+    {
+     "search_query": "room",
+     "value": 342.0
+    },
+    {
+     "search_query": "room spray",
+     "value": 345.0
+    },
+    {
+     "search_query": "schedule",
+     "value": 343.0
+    },
+    {
+     "search_query": "show",
+     "value": 320.0
+    },
+    {
+     "search_query": "sip",
+     "value": 341.0
+    },
+    {
+     "search_query": "sipper bottle",
+     "value": 325.0
+    },
+    {
+     "search_query": "sling bag",
+     "value": 315.0
+    },
+    {
+     "search_query": "soy candle",
+     "value": 325.0
+    },
+    {
+     "search_query": "steel tumbler",
+     "value": 342.0
+    },
+    {
+     "search_query": "sticky note set",
+     "value": 312.0
+    },
+    {
+     "search_query": "summer",
+     "value": 338.0
+    },
+    {
+     "search_query": "sunglasses",
+     "value": 898.0
+    },
+    {
+     "search_query": "terracotta planter",
+     "value": 335.0
+    },
+    {
+     "search_query": "terrarium kit",
+     "value": 330.0
+    },
+    {
+     "search_query": "thank you cards (6)",
+     "value": 345.0
+    },
+    {
+     "search_query": "trauma",
+     "value": 319.0
+    },
+    {
+     "search_query": "travel",
+     "value": 335.0
+    },
+    {
+     "search_query": "travel mug",
+     "value": 327.0
+    },
+    {
+     "search_query": "tree",
+     "value": 342.0
+    },
+    {
+     "search_query": "tv",
+     "value": 328.0
+    },
+    {
+     "search_query": "undated planner",
+     "value": 301.0
+    },
+    {
+     "search_query": "unicorn",
+     "value": 328.0
+    },
+    {
+     "search_query": "votive trio",
+     "value": 321.0
+    },
+    {
+     "search_query": "wall hanging",
+     "value": 343.0
+    },
+    {
+     "search_query": "wallet men",
+     "value": 891.0
+    },
+    {
+     "search_query": "watch strap",
+     "value": 871.0
+    },
+    {
+     "search_query": "wax melt set",
+     "value": 313.0
+    },
+    {
+     "search_query": "weekend duffle",
+     "value": 336.0
+    },
+    {
+     "search_query": "wireless mouse",
+     "value": 931.0
+    },
+    {
+     "search_query": "wood",
+     "value": 330.0
+    },
+    {
+     "search_query": "wooden",
+     "value": 338.0
+    },
+    {
+     "search_query": "you",
+     "value": 307.0
+    }
+   ]
+  }
+ ]
+}

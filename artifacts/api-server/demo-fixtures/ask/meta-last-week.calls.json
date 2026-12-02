@@ -1,0 +1,26 @@
+[
+  {
+    "call": "{\"dateRange\":{\"lastNDays\":7},\"metric\":\"meta_spend\",\"table\":\"meta_ads\"}",
+    "label": "meta_ads.meta_spend (last 7d)",
+    "status": "ok",
+    "value": 1150192
+  },
+  {
+    "call": "{\"dateRange\":{\"lastNDays\":7},\"metric\":\"roas\",\"table\":\"meta_ads\"}",
+    "label": "meta_ads.roas (last 7d)",
+    "status": "ok",
+    "value": 2.0119206184706555
+  },
+  {
+    "call": "{\"dateRange\":{\"lastNDays\":7,\"offsetDays\":7},\"metric\":\"meta_spend\",\"table\":\"meta_ads\"}",
+    "label": "meta_ads.meta_spend (2026-07-26 → 2026-08-01, 7 days earlier)",
+    "status": "ok",
+    "value": 1715543
+  },
+  {
+    "call": "{\"dateRange\":{\"lastNDays\":7,\"offsetDays\":7},\"metric\":\"roas\",\"table\":\"meta_ads\"}",
+    "label": "meta_ads.roas (2026-07-26 → 2026-08-01, 7 days earlier)",
+    "status": "ok",
+    "value": 2.169324231453248
+  }
+]

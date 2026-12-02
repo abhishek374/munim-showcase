@@ -1,0 +1,15 @@
+{
+  "forecast/stores?horizon=all": "f1371015a794e8df.json",
+  "hourly/today?nowHour=16": "77bdd2f0f3a0768c.json",
+  "meta": "cb030491157b26a5.json",
+  "product/attributes": "8c96cecfb2ca7ea0.json",
+  "product/catalog": "755958eae0e4d4c5.json",
+  "product/demand-calendar": "15a23de3e7ede474.json",
+  "product/exceptions": "d6918135d9fe5f7f.json",
+  "product/sku-maturity": "0dc675c7a0d9aeed.json",
+  "product/top-sellers": "688cc2c76d962772.json",
+  "product/winners-losers": "6581018ea677ac8d.json",
+  "products/status?nowHour=16": "7b91553ab6f52f18.json",
+  "trading/day?grain=channel": "7ffa702c773a3997.json",
+  "trading/day?grain=network": "df1ca8c37f2dbdf5.json"
+}

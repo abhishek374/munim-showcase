@@ -1,0 +1,658 @@
+{
+ "version": 1,
+ "functions": {
+  "aged_pct": [
+   "inventory_snapshot"
+  ],
+  "aov_basket_mix": [
+   "dim_sku",
+   "sales_line"
+  ],
+  "aov_with_category": [
+   "dim_sku",
+   "sales_line"
+  ],
+  "attach_rate": [
+   "dim_sku",
+   "sales_line"
+  ],
+  "avg_bill_value_v4": [
+   "agg_trading_day"
+  ],
+  "avg_stock_age_days": [
+   "inventory_snapshot"
+  ],
+  "billing_gap": [
+   "agg_trading_day",
+   "agg_trading_hour",
+   "dim_store",
+   "forecast_store_day"
+  ],
+  "capital_in_stock": [
+   "dim_sku",
+   "dim_store",
+   "inventory_snapshot"
+  ],
+  "category_co_occurrence": [
+   "dim_sku",
+   "sales_line"
+  ],
+  "checkout_to_purchase_rate_by_period": [
+   "fact_web_event"
+  ],
+  "conversion_rate": [
+   "agg_trading_day",
+   "footfall"
+  ],
+  "customers_came_back": [
+   "fact_customer_visit"
+  ],
+  "days_of_cover": [
+   "inventory_snapshot",
+   "sales_sku_day"
+  ],
+  "days_since_last_price_change": [
+   "fact_price_change",
+   "sales_sku_day"
+  ],
+  "days_to_n_units": [
+   "dim_sku",
+   "product_facts",
+   "sales_line"
+  ],
+  "dead_stock_value": [
+   "dim_sku",
+   "inventory_snapshot",
+   "sales_sku_day"
+  ],
+  "footfall": [
+   "footfall"
+  ],
+  "forecast_aov": [
+   "forecast_network_day"
+  ],
+  "forecast_band_coverage": [
+   "forecast_network_day",
+   "forecast_store_day",
+   "sales_sku_day"
+  ],
+  "forecast_bias": [
+   "forecast_network_day",
+   "forecast_store_day",
+   "sales_sku_day"
+  ],
+  "forecast_horizon_band_coverage": [
+   "forecast_network_horizon",
+   "sales_sku_day"
+  ],
+  "forecast_horizon_bias": [
+   "forecast_network_horizon",
+   "sales_sku_day"
+  ],
+  "forecast_horizon_wape": [
+   "forecast_network_horizon",
+   "sales_sku_day"
+  ],
+  "forecast_live_band_coverage": [
+   "forecast_vintage",
+   "sales_sku_day"
+  ],
+  "forecast_live_scored_days": [
+   "forecast_vintage",
+   "sales_sku_day"
+  ],
+  "forecast_live_wape": [
+   "forecast_vintage",
+   "sales_sku_day"
+  ],
+  "forecast_mape": [
+   "forecast_network_day",
+   "forecast_store_day",
+   "sales_sku_day"
+  ],
+  "forecast_month_backtest_wape": [
+   "forecast_month_backtest"
+  ],
+  "forecast_month_lower_80": [
+   "forecast_month"
+  ],
+  "forecast_month_net_sales": [
+   "forecast_month"
+  ],
+  "forecast_month_orders": [
+   "forecast_month"
+  ],
+  "forecast_month_upper_80": [
+   "forecast_month"
+  ],
+  "forecast_orders": [
+   "forecast_network_day",
+   "forecast_store_day"
+  ],
+  "forecast_orders_band_coverage": [
+   "agg_trading_day",
+   "forecast_network_day",
+   "forecast_store_day"
+  ],
+  "forecast_orders_bias": [
+   "agg_trading_day",
+   "forecast_network_day",
+   "forecast_store_day"
+  ],
+  "forecast_orders_horizon_band_coverage": [
+   "agg_trading_day",
+   "forecast_network_horizon"
+  ],
+  "forecast_orders_horizon_bias": [
+   "agg_trading_day",
+   "forecast_network_horizon"
+  ],
+  "forecast_orders_horizon_wape": [
+   "agg_trading_day",
+   "forecast_network_horizon"
+  ],
+  "forecast_orders_live_wape": [
+   "agg_trading_day",
+   "forecast_vintage"
+  ],
+  "forecast_orders_wape": [
+   "agg_trading_day",
+   "forecast_network_day",
+   "forecast_store_day"
+  ],
+  "forecast_sku_wape_median": [
+   "forecast_sku_day",
+   "sales_sku_day"
+  ],
+  "forecast_sku_wape_p25": [
+   "forecast_sku_day",
+   "sales_sku_day"
+  ],
+  "forecast_sku_wape_p75": [
+   "forecast_sku_day",
+   "sales_sku_day"
+  ],
+  "forecast_sku_wape_p90": [
+   "forecast_sku_day",
+   "sales_sku_day"
+  ],
+  "forecast_wape": [
+   "forecast_network_day",
+   "forecast_store_day",
+   "sales_sku_day"
+  ],
+  "forecast_year_net_sales": [
+   "forecast_month"
+  ],
+  "frozen_capital": [
+   "dim_sku",
+   "dim_store",
+   "inventory_snapshot"
+  ],
+  "funnel_revenue_exposure": [
+   "fact_order_line",
+   "fact_web_event"
+  ],
+  "funnel_stage_table": [
+   "fact_order_line",
+   "fact_web_event"
+  ],
+  "gmroi": [
+   "inventory_snapshot",
+   "sales_sku_day"
+  ],
+  "hourly_pacing": [
+   "agg_trading_day",
+   "agg_trading_hour",
+   "dim_store",
+   "forecast_store_day"
+  ],
+  "in_stock_rate": [
+   "agg_stockout_day"
+  ],
+  "inventory_to_sales_index": [
+   "dim_sku",
+   "inventory_snapshot",
+   "sales_sku_day"
+  ],
+  "items_per_bill": [
+   "agg_trading_day"
+  ],
+  "journey_event_purchase_rate": [
+   "fact_web_event"
+  ],
+  "journey_event_reach": [
+   "fact_web_event"
+  ],
+  "journey_path_sessions": [
+   "fact_web_event"
+  ],
+  "journey_stage_transitions": [
+   "fact_web_event"
+  ],
+  "meta_adset_days_below_breakeven": [
+   "bridge_order_meta_ad",
+   "business_targets",
+   "dim_meta_ad",
+   "fact_meta_ad_day",
+   "fact_order_line"
+  ],
+  "meta_spend_below_breakeven": [
+   "bridge_order_meta_ad",
+   "business_targets",
+   "dim_meta_ad",
+   "fact_meta_ad_day",
+   "fact_order_line"
+  ],
+  "mobile_conversion_loss": [
+   "fact_web_event"
+  ],
+  "mobile_conversion_loss_by_period": [
+   "fact_web_event"
+  ],
+  "mobile_error_segment_conversion_rate": [
+   "fact_web_event"
+  ],
+  "mobile_error_session_rate": [
+   "fact_web_event"
+  ],
+  "mobile_error_session_rate_by_period": [
+   "fact_web_event"
+  ],
+  "mobile_interaction_latency_median_by_period": [
+   "fact_web_event"
+  ],
+  "mobile_interaction_latency_percentile": [
+   "fact_web_event"
+  ],
+  "mobile_page_load_p75_by_period": [
+   "fact_web_event"
+  ],
+  "mobile_page_load_percentile": [
+   "fact_web_event"
+  ],
+  "mtd_pace_v4": [
+   "agg_trading_day",
+   "targets"
+  ],
+  "naive_forecast_wape": [
+   "forecast_network_day",
+   "forecast_store_day",
+   "sales_sku_day"
+  ],
+  "naive_horizon_wape": [
+   "forecast_network_horizon",
+   "sales_sku_day"
+  ],
+  "naive_orders_horizon_wape": [
+   "agg_trading_day",
+   "forecast_network_horizon"
+  ],
+  "naive_orders_wape": [
+   "agg_trading_day",
+   "forecast_network_day",
+   "forecast_store_day"
+  ],
+  "net_sales_gap_contribution": [
+   "fact_order_line",
+   "fact_web_event"
+  ],
+  "net_sales_identity": [
+   "fact_order_line",
+   "fact_web_event"
+  ],
+  "new_sku_share_v4": [
+   "dim_sku",
+   "sales_sku_day"
+  ],
+  "payment_attempt_to_purchase_rate_by_period": [
+   "fact_web_event"
+  ],
+  "payment_failure_rate_by_period": [
+   "fact_web_event"
+  ],
+  "payment_failure_rate_by_segment": [
+   "fact_web_event"
+  ],
+  "payment_funnel_stage_baseline_rate": [
+   "fact_web_event"
+  ],
+  "payment_funnel_stage_gap": [
+   "fact_web_event"
+  ],
+  "payment_funnel_stage_rate": [
+   "fact_web_event"
+  ],
+  "payment_funnel_stage_sessions": [
+   "fact_web_event"
+  ],
+  "payment_revenue_exposure": [
+   "fact_order_line",
+   "fact_web_event"
+  ],
+  "peak_week": [
+   "agg_trading_day"
+  ],
+  "product_journey_role": [
+   "fact_web_event",
+   "fact_web_event_item"
+  ],
+  "product_opportunity_score": [
+   "dim_sku",
+   "fact_order_line",
+   "fact_web_event",
+   "fact_web_event_item",
+   "inventory_snapshot"
+  ],
+  "product_stock_context": [
+   "fact_web_event",
+   "fact_web_event_item",
+   "inventory_snapshot"
+  ],
+  "receipts_vs_expected": [
+   "sales_sku_day",
+   "stock_movement"
+  ],
+  "repeat_customer_count_share": [
+   "fact_customer_visit"
+  ],
+  "repeat_customer_share": [
+   "customer_visits"
+  ],
+  "repeat_order_unit_share": [
+   "dim_sku",
+   "fact_order_line",
+   "sales_line"
+  ],
+  "repeat_rate_by_first_product": [
+   "customer_facts",
+   "dim_sku",
+   "fact_order_line",
+   "sales_line"
+  ],
+  "return_exposure_value": [
+   "dim_sku",
+   "fact_order_line",
+   "fact_returns",
+   "inventory_snapshot"
+  ],
+  "search_post_search_view_rate": [
+   "fact_web_event"
+  ],
+  "search_query_diagnosis": [
+   "fact_web_event"
+  ],
+  "search_query_sessions": [
+   "fact_web_event"
+  ],
+  "search_revenue_exposure": [
+   "fact_order_line",
+   "fact_web_event"
+  ],
+  "search_suggestion_ctr": [
+   "fact_web_event"
+  ],
+  "search_to_cart_rate": [
+   "fact_web_event"
+  ],
+  "search_to_purchase_rate": [
+   "fact_web_event"
+  ],
+  "shopify_abc_net_sales": [
+   "dim_sku",
+   "sales_sku_day"
+  ],
+  "shopify_abc_sku_count": [
+   "dim_sku",
+   "sales_sku_day"
+  ],
+  "shopify_cart_sessions": [
+   "native_session_funnel_daily",
+   "native_session_funnel_hourly"
+  ],
+  "shopify_cart_to_purchase_rate": [
+   "fact_order_line",
+   "native_session_funnel_daily",
+   "native_session_funnel_hourly"
+  ],
+  "shopify_checkout_sessions": [
+   "native_session_funnel_daily",
+   "native_session_funnel_hourly"
+  ],
+  "shopify_cost_coverage": [
+   "fact_order_line"
+  ],
+  "shopify_discounts": [
+   "fact_order",
+   "fact_returns"
+  ],
+  "shopify_first_time_customers": [
+   "fact_order"
+  ],
+  "shopify_gross_sales": [
+   "fact_order",
+   "fact_returns"
+  ],
+  "shopify_journey_event_purchase_rate": [
+   "fact_order_line",
+   "native_session_flags_daily"
+  ],
+  "shopify_journey_event_reach": [
+   "fact_order_line",
+   "native_session_flags_daily"
+  ],
+  "shopify_mobile_interaction_latency_median_by_period": [
+   "native_web_vitals_daily"
+  ],
+  "shopify_mobile_interaction_latency_percentile": [
+   "native_web_vitals_daily"
+  ],
+  "shopify_mobile_page_load_p75_by_period": [
+   "native_web_vitals_daily"
+  ],
+  "shopify_mobile_page_load_percentile": [
+   "native_web_vitals_daily"
+  ],
+  "shopify_net_sales": [
+   "fact_order",
+   "fact_returns"
+  ],
+  "shopify_net_sales_gap_contribution": [
+   "fact_order_line",
+   "native_session_funnel_daily",
+   "native_session_funnel_hourly"
+  ],
+  "shopify_net_sales_identity": [
+   "fact_order_line",
+   "native_session_funnel_daily",
+   "native_session_funnel_hourly"
+  ],
+  "shopify_net_sales_with_cost": [
+   "fact_order_line"
+  ],
+  "shopify_net_sales_without_cost": [
+   "fact_order_line"
+  ],
+  "shopify_new_discount_codes": [
+   "fact_order_discount"
+  ],
+  "shopify_order_return_rate": [
+   "fact_order",
+   "fact_returns"
+  ],
+  "shopify_order_share": [
+   "fact_order"
+  ],
+  "shopify_product_unit_return_rate": [
+   "dim_sku",
+   "fact_order_line",
+   "fact_returns"
+  ],
+  "shopify_returning_customer_rate": [
+   "fact_order"
+  ],
+  "shopify_returning_customers": [
+   "fact_order"
+  ],
+  "shopify_returns": [
+   "fact_order",
+   "fact_returns"
+  ],
+  "shopify_sales_breakdown": [
+   "fact_order",
+   "fact_returns"
+  ],
+  "shopify_search_post_search_view_rate": [
+   "native_search_funnel_daily"
+  ],
+  "shopify_search_query_sessions": [
+   "native_session_flags_daily"
+  ],
+  "shopify_search_to_cart_rate": [
+   "native_session_flags_daily"
+  ],
+  "shopify_search_to_purchase_rate": [
+   "fact_order_line",
+   "native_session_flags_daily"
+  ],
+  "shopify_session_to_cart_rate": [
+   "native_session_funnel_daily",
+   "native_session_funnel_hourly"
+  ],
+  "shopify_session_to_view_rate": [
+   "native_session_flags_daily"
+  ],
+  "shopify_sessions": [
+   "native_session_funnel_daily",
+   "native_session_funnel_hourly"
+  ],
+  "shopify_shipping_charges": [
+   "fact_order",
+   "fact_returns"
+  ],
+  "shopify_taxes": [
+   "fact_order",
+   "fact_returns"
+  ],
+  "shopify_total_sales": [
+   "fact_order",
+   "fact_returns"
+  ],
+  "shopify_unique_clients": [
+   "fact_order_line",
+   "native_visitors"
+  ],
+  "shopify_view_to_cart_rate": [
+   "native_session_flags_daily"
+  ],
+  "shopify_viewing_sessions": [
+   "native_session_flags_daily"
+  ],
+  "shopify_website_conversion_rate": [
+   "fact_order_line",
+   "native_session_funnel_daily",
+   "native_session_funnel_hourly"
+  ],
+  "site_health_now": [
+   "fact_site_probe_minute"
+  ],
+  "site_probe_percentile": [
+   "fact_site_probe_minute"
+  ],
+  "site_probe_uptime": [
+   "fact_site_probe_minute"
+  ],
+  "sku_cart_to_purchase_rate": [
+   "fact_web_event",
+   "fact_web_event_item"
+  ],
+  "sku_entry_sessions": [
+   "dim_sku",
+   "fact_web_event",
+   "fact_web_event_item"
+  ],
+  "sku_purchase_rate_vs_category_gap": [
+   "dim_sku",
+   "fact_web_event",
+   "fact_web_event_item"
+  ],
+  "sku_purchase_sessions": [
+   "dim_sku",
+   "fact_web_event",
+   "fact_web_event_item"
+  ],
+  "sku_view_sessions": [
+   "dim_sku",
+   "fact_web_event",
+   "fact_web_event_item"
+  ],
+  "sku_view_to_cart_rate": [
+   "fact_web_event",
+   "fact_web_event_item"
+  ],
+  "spend_per_customer_60d": [
+   "customer_facts",
+   "fact_order_line",
+   "sales_line"
+  ],
+  "stockout_lost_sales": [
+   "dim_sku",
+   "dim_store",
+   "inventory_snapshot",
+   "sales_sku_day"
+  ],
+  "stockout_rate": [
+   "inventory_snapshot",
+   "sales_sku_day"
+  ],
+  "stockout_risk_per_day": [
+   "dim_sku",
+   "inventory_snapshot",
+   "sales_sku_day"
+  ],
+  "stockouts_on_sellers": [
+   "dim_sku",
+   "inventory_snapshot",
+   "sales_sku_day"
+  ],
+  "target_v4": [
+   "agg_trading_day",
+   "targets"
+  ],
+  "transfer_freeable": [
+   "dim_sku",
+   "inventory_snapshot",
+   "sales_sku_day"
+  ],
+  "transfer_volume": [
+   "stock_movement"
+  ],
+  "turns": [
+   "inventory_snapshot",
+   "sales_sku_day"
+  ],
+  "vs_target": [
+   "agg_trading_day",
+   "targets"
+  ],
+  "web_conversion_window": [
+   "fact_order_line",
+   "fact_web_event"
+  ],
+  "web_kpi_baseline": [
+   "fact_order_line",
+   "fact_web_event"
+  ],
+  "web_kpi_today_cumulative": [
+   "fact_order_line",
+   "fact_web_event"
+  ],
+  "writeoff_rate": [
+   "sales_sku_day",
+   "stock_movement"
+  ],
+  "writeoff_value_inr": [
+   "stock_movement"
+  ]
+ }
+}

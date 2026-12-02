@@ -1,0 +1,1304 @@
+{
+ "results": [
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "scalar",
+   "value": 3190649348.0
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "scalar/last7d",
+   "value": 53507282.0
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "scalar/offset7",
+   "value": 85982200.0
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "scalar/mtd",
+   "value": 75607271.0
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "by store_id",
+   "value": [
+    {
+     "store_id": "s1",
+     "value": 16107277.0
+    },
+    {
+     "store_id": "s10",
+     "value": 7782564.0
+    },
+    {
+     "store_id": "s11",
+     "value": 13547323.0
+    },
+    {
+     "store_id": "s2",
+     "value": 30640986.0
+    },
+    {
+     "store_id": "s3",
+     "value": 24664727.0
+    },
+    {
+     "store_id": "s4",
+     "value": 12339001.0
+    },
+    {
+     "store_id": "s5",
+     "value": 17559600.0
+    },
+    {
+     "store_id": "s6",
+     "value": 13329256.0
+    },
+    {
+     "store_id": "s7",
+     "value": 15421709.0
+    },
+    {
+     "store_id": "s8",
+     "value": 17424746.0
+    },
+    {
+     "store_id": "s9",
+     "value": 10583360.0
+    },
+    {
+     "store_id": "web",
+     "value": 26704060.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "by date",
+   "value": [
+    {
+     "date": "2026-08-04",
+     "value": 3328530.0
+    },
+    {
+     "date": "2026-08-05",
+     "value": 3426347.0
+    },
+    {
+     "date": "2026-08-06",
+     "value": 3578253.0
+    },
+    {
+     "date": "2026-08-07",
+     "value": 4469058.0
+    },
+    {
+     "date": "2026-08-08",
+     "value": 9112194.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "by month",
+   "value": [
+    {
+     "month": "2025-02",
+     "value": 49736356.0
+    },
+    {
+     "month": "2025-03",
+     "value": 196714186.0
+    },
+    {
+     "month": "2025-04",
+     "value": 113652532.0
+    },
+    {
+     "month": "2025-05",
+     "value": 193072167.0
+    },
+    {
+     "month": "2025-06",
+     "value": 184561413.0
+    },
+    {
+     "month": "2025-07",
+     "value": 146704206.0
+    },
+    {
+     "month": "2025-08",
+     "value": 301780716.0
+    },
+    {
+     "month": "2025-09",
+     "value": 140839796.0
+    },
+    {
+     "month": "2025-10",
+     "value": 228474710.0
+    },
+    {
+     "month": "2025-11",
+     "value": 124366210.0
+    },
+    {
+     "month": "2025-12",
+     "value": 197761398.0
+    },
+    {
+     "month": "2026-01",
+     "value": 186174272.0
+    },
+    {
+     "month": "2026-02",
+     "value": 174685190.0
+    },
+    {
+     "month": "2026-03",
+     "value": 178995517.0
+    },
+    {
+     "month": "2026-04",
+     "value": 120743900.0
+    },
+    {
+     "month": "2026-05",
+     "value": 198756070.0
+    },
+    {
+     "month": "2026-06",
+     "value": 199578205.0
+    },
+    {
+     "month": "2026-07",
+     "value": 178445233.0
+    },
+    {
+     "month": "2026-08",
+     "value": 75607271.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "by virtual channel",
+   "value": [
+    {
+     "channel": "STORES",
+     "value": 46504777.0
+    },
+    {
+     "channel": "web",
+     "value": 7002505.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "call filter",
+   "value": 16107277.0
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "AVG",
+   "value": [
+    {
+     "store_id": "s1",
+     "value": 575259.8928571428
+    },
+    {
+     "store_id": "s10",
+     "value": 277948.71428571426
+    },
+    {
+     "store_id": "s11",
+     "value": 483832.96428571426
+    },
+    {
+     "store_id": "s2",
+     "value": 1094320.9285714286
+    },
+    {
+     "store_id": "s3",
+     "value": 880883.1071428572
+    },
+    {
+     "store_id": "s4",
+     "value": 440678.60714285716
+    },
+    {
+     "store_id": "s5",
+     "value": 627128.5714285715
+    },
+    {
+     "store_id": "s6",
+     "value": 476044.85714285716
+    },
+    {
+     "store_id": "s7",
+     "value": 550775.3214285715
+    },
+    {
+     "store_id": "s8",
+     "value": 622312.3571428572
+    },
+    {
+     "store_id": "s9",
+     "value": 377977.14285714284
+    },
+    {
+     "store_id": "web",
+     "value": 953716.4285714285
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "MEDIAN",
+   "value": 423510.5
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "MAX",
+   "value": [
+    {
+     "store_id": "s1",
+     "value": 2089284.0
+    },
+    {
+     "store_id": "s10",
+     "value": 993646.0
+    },
+    {
+     "store_id": "s11",
+     "value": 1859966.0
+    },
+    {
+     "store_id": "s2",
+     "value": 4115230.0
+    },
+    {
+     "store_id": "s3",
+     "value": 3319780.0
+    },
+    {
+     "store_id": "s4",
+     "value": 1607922.0
+    },
+    {
+     "store_id": "s5",
+     "value": 2230579.0
+    },
+    {
+     "store_id": "s6",
+     "value": 1746219.0
+    },
+    {
+     "store_id": "s7",
+     "value": 2359829.0
+    },
+    {
+     "store_id": "s8",
+     "value": 2307354.0
+    },
+    {
+     "store_id": "s9",
+     "value": 1372126.0
+    },
+    {
+     "store_id": "web",
+     "value": 3600591.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "COUNT",
+   "value": 336.0
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "preAggregate+MEDIAN",
+   "value": 5071113.0
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "sameWeekday28",
+   "value": 7513548.0
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "sameWeekday28 grouped",
+   "value": [
+    {
+     "store_id": "s1",
+     "value": 605650.0
+    },
+    {
+     "store_id": "s10",
+     "value": 304127.0
+    },
+    {
+     "store_id": "s11",
+     "value": 503245.0
+    },
+    {
+     "store_id": "s2",
+     "value": 1160100.5
+    },
+    {
+     "store_id": "s3",
+     "value": 973155.0
+    },
+    {
+     "store_id": "s4",
+     "value": 458665.0
+    },
+    {
+     "store_id": "s5",
+     "value": 636685.0
+    },
+    {
+     "store_id": "s6",
+     "value": 477686.5
+    },
+    {
+     "store_id": "s7",
+     "value": 584198.0
+    },
+    {
+     "store_id": "s8",
+     "value": 653375.0
+    },
+    {
+     "store_id": "s9",
+     "value": 402214.5
+    },
+    {
+     "store_id": "web",
+     "value": 949057.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "sameWeekday28 +occasions",
+   "value": 7513548.0
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "baselineWindow=7",
+   "value": 34906184.0
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "baselineWindow=7 grouped",
+   "value": [
+    {
+     "store_id": "s1",
+     "value": 2827309.0
+    },
+    {
+     "store_id": "s10",
+     "value": 1357485.0
+    },
+    {
+     "store_id": "s11",
+     "value": 2358712.0
+    },
+    {
+     "store_id": "s2",
+     "value": 5371883.0
+    },
+    {
+     "store_id": "s3",
+     "value": 4135812.5
+    },
+    {
+     "store_id": "s4",
+     "value": 2086992.5
+    },
+    {
+     "store_id": "s5",
+     "value": 3040123.0
+    },
+    {
+     "store_id": "s6",
+     "value": 2265131.5
+    },
+    {
+     "store_id": "s7",
+     "value": 2647820.0
+    },
+    {
+     "store_id": "s8",
+     "value": 2988987.5
+    },
+    {
+     "store_id": "s9",
+     "value": 1872364.0
+    },
+    {
+     "store_id": "web",
+     "value": 4528100.5
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "ratio",
+   "value": [
+    {
+     "store_id": "s1",
+     "value": 1433.0317615658364
+    },
+    {
+     "store_id": "s10",
+     "value": 1405.8099710982658
+    },
+    {
+     "store_id": "s11",
+     "value": 1460.1555292088813
+    },
+    {
+     "store_id": "s2",
+     "value": 1415.8112004435818
+    },
+    {
+     "store_id": "s3",
+     "value": 1456.4350162385592
+    },
+    {
+     "store_id": "s4",
+     "value": 1425.6500288850375
+    },
+    {
+     "store_id": "s5",
+     "value": 1423.443579766537
+    },
+    {
+     "store_id": "s6",
+     "value": 1432.3292499462711
+    },
+    {
+     "store_id": "s7",
+     "value": 1456.6646831019175
+    },
+    {
+     "store_id": "s8",
+     "value": 1466.4825786904562
+    },
+    {
+     "store_id": "s9",
+     "value": 1426.9057570446273
+    },
+    {
+     "store_id": "web",
+     "value": 1683.736443883985
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "sessions by device",
+   "value": [
+    {
+     "device_type": "desktop",
+     "value": 9936.0
+    },
+    {
+     "device_type": "mobile",
+     "value": 48547.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "events count",
+   "value": [
+    {
+     "utm_source": "direct",
+     "value": 256182.0
+    },
+    {
+     "utm_source": "google",
+     "value": 265448.0
+    },
+    {
+     "utm_source": "instagram",
+     "value": 321502.0
+    },
+    {
+     "utm_source": "whatsapp",
+     "value": 105459.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "nullable int dimension",
+   "value": [
+    {
+     "payment_attempt_number": 1,
+     "value": 35624.0
+    },
+    {
+     "payment_attempt_number": 2,
+     "value": 5436.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "gte filter",
+   "value": 5436.0
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "customer_type",
+   "value": [
+    {
+     "customer_type": "repeat",
+     "value": 114834038.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "order lines",
+   "value": [
+    {
+     "sales_channel": "online",
+     "value": 26704060.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "returns",
+   "value": [
+    {
+     "reason_code": "changed_mind",
+     "value": 215120.0
+    },
+    {
+     "reason_code": "other",
+     "value": 69749.0
+    },
+    {
+     "reason_code": "quality",
+     "value": 186380.0
+    },
+    {
+     "reason_code": "size_issue",
+     "value": 51632.0
+    },
+    {
+     "reason_code": "wrong_item",
+     "value": 100914.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "in filter",
+   "value": [
+    {
+     "price_type": "unit_cost",
+     "value": 23.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "timestamp date column",
+   "value": [
+    {
+     "probe_type": "checkout",
+     "value": 287.43968253968256
+    },
+    {
+     "probe_type": "collection",
+     "value": 286.5834325396825
+    },
+    {
+     "probe_type": "home",
+     "value": 286.76974206349206
+    },
+    {
+     "probe_type": "product",
+     "value": 286.36289682539683
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "event items",
+   "value": []
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "hourly",
+   "value": [
+    {
+     "hour": 10,
+     "value": 2856237.0
+    },
+    {
+     "hour": 11,
+     "value": 4179385.0
+    },
+    {
+     "hour": 12,
+     "value": 5188248.0
+    },
+    {
+     "hour": 13,
+     "value": 4551117.0
+    },
+    {
+     "hour": 14,
+     "value": 3257712.0
+    },
+    {
+     "hour": 15,
+     "value": 3491445.0
+    },
+    {
+     "hour": 16,
+     "value": 4862294.0
+    },
+    {
+     "hour": 17,
+     "value": 6864001.0
+    },
+    {
+     "hour": 18,
+     "value": 7395776.0
+    },
+    {
+     "hour": 19,
+     "value": 6282082.0
+    },
+    {
+     "hour": 20,
+     "value": 4578985.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "boolean dimension",
+   "value": [
+    {
+     "is_perishable": false,
+     "value": 173101826.0
+    },
+    {
+     "is_perishable": true,
+     "value": 63916455.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "derived table (SQL view)",
+   "value": 20787.0
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "derived table (registered frame)",
+   "value": 44605.0
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "csv table",
+   "value": 2785.8
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "join dim_sku category",
+   "value": [
+    {
+     "category": "Bags & Totes",
+     "value": 8459740.0
+    },
+    {
+     "category": "Candles & Fragrance",
+     "value": 8954948.0
+    },
+    {
+     "category": "DIY & Craft Kits",
+     "value": 6778664.0
+    },
+    {
+     "category": "Drinkware",
+     "value": 8646132.0
+    },
+    {
+     "category": "Greeting Cards",
+     "value": 2644942.0
+    },
+    {
+     "category": "Home Decor",
+     "value": 7249060.0
+    },
+    {
+     "category": "Plushies & Soft Toys",
+     "value": 5944833.0
+    },
+    {
+     "category": "Stationery & Diaries",
+     "value": 4828963.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "join dim_store zone",
+   "value": [
+    {
+     "value": 42224327.0,
+     "zone": "East"
+    },
+    {
+     "value": 38536566.0,
+     "zone": "North"
+    },
+    {
+     "value": 98639656.0,
+     "zone": "South"
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "join dim_date occasion_phase",
+   "value": [
+    {
+     "occasion_phase": "peak",
+     "value": 155273100.0
+    },
+    {
+     "occasion_phase": "post",
+     "value": 17107476.0
+    },
+    {
+     "occasion_phase": "pre",
+     "value": 672161334.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "join dim_sku product_title",
+   "value": [
+    {
+     "product_title": "3D Puffer Jacket - Pen Holder",
+     "value": 788552.0
+    },
+    {
+     "product_title": "Animal Series Supercute Bag",
+     "value": 1308346.0
+    },
+    {
+     "product_title": "Art Box",
+     "value": 1310381.0
+    },
+    {
+     "product_title": "Art Box - Penguin",
+     "value": 1019651.0
+    },
+    {
+     "product_title": "Art Box - Unicorn",
+     "value": 1441576.0
+    },
+    {
+     "product_title": "Astro Supercute Bags",
+     "value": 4343087.0
+    },
+    {
+     "product_title": "Bearista Cup (Bear cup)",
+     "value": 4396322.0
+    },
+    {
+     "product_title": "Belly Pot Candle - Pink",
+     "value": 3579391.0
+    },
+    {
+     "product_title": "Bottle - 90's vibe show",
+     "value": 1114344.0
+    },
+    {
+     "product_title": "Bottle - Buddy (400ml)",
+     "value": 1779188.0
+    },
+    {
+     "product_title": "Bottle - Color Pop",
+     "value": 2436155.0
+    },
+    {
+     "product_title": "Bottle - Gingham (900ml)",
+     "value": 1454522.0
+    },
+    {
+     "product_title": "Bottle - Loop Charm (400ml)",
+     "value": 6978081.0
+    },
+    {
+     "product_title": "Bottle - Sakura Printed",
+     "value": 1120428.0
+    },
+    {
+     "product_title": "Bottle - Urban Sip",
+     "value": 433958.0
+    },
+    {
+     "product_title": "Bottle - Urban Sip (700ml)",
+     "value": 475439.0
+    },
+    {
+     "product_title": "Bottle - Vision Flow (350 ML)",
+     "value": 2454533.0
+    },
+    {
+     "product_title": "Bottle - Wooden",
+     "value": 3197830.0
+    },
+    {
+     "product_title": "Bottle Dream Pop",
+     "value": 1558313.0
+    },
+    {
+     "product_title": "Bottle Fruit Pop",
+     "value": 2161344.0
+    },
+    {
+     "product_title": "Bottle Gingham Pompom",
+     "value": 1004504.0
+    },
+    {
+     "product_title": "Bottle Graphic",
+     "value": 4736782.0
+    },
+    {
+     "product_title": "Candle - There for you",
+     "value": 5555163.0
+    },
+    {
+     "product_title": "Central Perk Caf\u00e9 Jigsaw Puzzle | 1000 Pieces | 90s Sitcom Chibi Art",
+     "value": 598049.0
+    },
+    {
+     "product_title": "Cosmetic Pouch - Corduroy",
+     "value": 2720123.0
+    },
+    {
+     "product_title": "Crochet Bag Fries",
+     "value": 1740206.0
+    },
+    {
+     "product_title": "Crochet Bag Frog",
+     "value": 2730199.0
+    },
+    {
+     "product_title": "Crochet Bag Giraffe",
+     "value": 2853414.0
+    },
+    {
+     "product_title": "Cross hearts - Greeting card",
+     "value": 2129897.0
+    },
+    {
+     "product_title": "Crossbody Bag - Travel",
+     "value": 1281152.0
+    },
+    {
+     "product_title": "Cushion - Arirang",
+     "value": 1429359.0
+    },
+    {
+     "product_title": "Cushion Almond tree",
+     "value": 1354837.0
+    },
+    {
+     "product_title": "Cushion Bread",
+     "value": 1836608.0
+    },
+    {
+     "product_title": "Cushion Chibi - HP",
+     "value": 416594.0
+    },
+    {
+     "product_title": "Cushion Flower",
+     "value": 1577514.0
+    },
+    {
+     "product_title": "Cushion- 90's TV show (Chibi)",
+     "value": 6251020.0
+    },
+    {
+     "product_title": "Cushion- 90's Tv show (Central perk)",
+     "value": 76574.0
+    },
+    {
+     "product_title": "DIY 3D Bouquet",
+     "value": 34383.0
+    },
+    {
+     "product_title": "DIY Block Set TV",
+     "value": 1079403.0
+    },
+    {
+     "product_title": "DIY Block Set Wood",
+     "value": 1959061.0
+    },
+    {
+     "product_title": "DIY Flower Craft",
+     "value": 1724834.0
+    },
+    {
+     "product_title": "DIY Food Cart",
+     "value": 1191395.0
+    },
+    {
+     "product_title": "DIY Fuse Bead Kit",
+     "value": 1930263.0
+    },
+    {
+     "product_title": "DIY Hello Kitty Dream Room",
+     "value": 1022410.0
+    },
+    {
+     "product_title": "DIY Kit - 3D PhotoFrame Almond Blossoms",
+     "value": 2114003.0
+    },
+    {
+     "product_title": "DIY Kit - 3D PhotoFrame Van Gogh",
+     "value": 594700.0
+    },
+    {
+     "product_title": "DIY Kit - Miniature House Plant",
+     "value": 1993078.0
+    },
+    {
+     "product_title": "DIY Mould & Paint",
+     "value": 2037794.0
+    },
+    {
+     "product_title": "DIY Paper Model",
+     "value": 2626530.0
+    },
+    {
+     "product_title": "DIY Pixel Animal",
+     "value": 829763.0
+    },
+    {
+     "product_title": "DIY Pixel Cat",
+     "value": 1088359.0
+    },
+    {
+     "product_title": "DIY Pixel Dog",
+     "value": 1237791.0
+    },
+    {
+     "product_title": "DIY Pixel Hello Kitty",
+     "value": 4584408.0
+    },
+    {
+     "product_title": "Desk Bin",
+     "value": 745064.0
+    },
+    {
+     "product_title": "Dome Flower Light",
+     "value": 665610.0
+    },
+    {
+     "product_title": "EDP Perfume - First Love",
+     "value": 3496187.0
+    },
+    {
+     "product_title": "EDP Perfume - Our Beloved Summer",
+     "value": 7270013.0
+    },
+    {
+     "product_title": "EDP Perfume - Snow Drop",
+     "value": 3341911.0
+    },
+    {
+     "product_title": "Evil eye - Greeting card",
+     "value": 1101486.0
+    },
+    {
+     "product_title": "Favorite notification -  Greeting card",
+     "value": 390983.0
+    },
+    {
+     "product_title": "Favorite weirdo - Greeting card",
+     "value": 879002.0
+    },
+    {
+     "product_title": "Football - Kids bag",
+     "value": 1348207.0
+    },
+    {
+     "product_title": "Fridge Magent CP",
+     "value": 7329956.0
+    },
+    {
+     "product_title": "Fridge Magnet - Chibi",
+     "value": 3549372.0
+    },
+    {
+     "product_title": "Fridge Magnet - Eclair",
+     "value": 2758113.0
+    },
+    {
+     "product_title": "Fridge Magnet - Friends",
+     "value": 4295874.0
+    },
+    {
+     "product_title": "Funky Birthday - Greeting card",
+     "value": 582094.0
+    },
+    {
+     "product_title": "Fur Bag - Shoulder Bag",
+     "value": 1682170.0
+    },
+    {
+     "product_title": "Fur Bag - Unicorn",
+     "value": 5099809.0
+    },
+    {
+     "product_title": "Fur Bag - cat",
+     "value": 2814462.0
+    },
+    {
+     "product_title": "Greeting Card - Chandler & Joey",
+     "value": 787482.0
+    },
+    {
+     "product_title": "Greeting Card - I Love You",
+     "value": 1250105.0
+    },
+    {
+     "product_title": "Greeting Card - It's Okay To Feel All The Feels",
+     "value": 1134359.0
+    },
+    {
+     "product_title": "Greeting Card - Its a hug for you",
+     "value": 418201.0
+    },
+    {
+     "product_title": "Greeting Card- Sometimes You Forget That You're Amazing So This Is Your Reminder",
+     "value": 398221.0
+    },
+    {
+     "product_title": "Greeting Card- Thank You",
+     "value": 1139597.0
+    },
+    {
+     "product_title": "Greeting Card- Trust The Processes",
+     "value": 310866.0
+    },
+    {
+     "product_title": "Hand Bag",
+     "value": 1816610.0
+    },
+    {
+     "product_title": "Hand Bag - Perforated",
+     "value": 3112964.0
+    },
+    {
+     "product_title": "Hand Bag Mini Heart",
+     "value": 1812757.0
+    },
+    {
+     "product_title": "HandBag - Color Pop",
+     "value": 2134374.0
+    },
+    {
+     "product_title": "Journal - All About me",
+     "value": 1943633.0
+    },
+    {
+     "product_title": "Journal - Healing Deep Trauma",
+     "value": 1560048.0
+    },
+    {
+     "product_title": "Kids Astro Backpack",
+     "value": 1511645.0
+    },
+    {
+     "product_title": "Mini Soft Toy - Racoon",
+     "value": 2243299.0
+    },
+    {
+     "product_title": "Mini Soft Toy - Unicorn",
+     "value": 59593.0
+    },
+    {
+     "product_title": "Mini Soft Toy Bunny",
+     "value": 2499991.0
+    },
+    {
+     "product_title": "Mini Soft Toy Elephant",
+     "value": 4809851.0
+    },
+    {
+     "product_title": "Mini Soft Toy Pig",
+     "value": 2715862.0
+    },
+    {
+     "product_title": "Mini Soft toy - Polar Bear",
+     "value": 2569952.0
+    },
+    {
+     "product_title": "Pen Holder Apparel",
+     "value": 1111874.0
+    },
+    {
+     "product_title": "Pen Set Bow Bunny",
+     "value": 2203276.0
+    },
+    {
+     "product_title": "Pen Set Bow Cat",
+     "value": 36563.0
+    },
+    {
+     "product_title": "Pen Set Cat Print",
+     "value": 39553.0
+    },
+    {
+     "product_title": "Pen Set Dog",
+     "value": 702903.0
+    },
+    {
+     "product_title": "Pen Set Flower Check",
+     "value": 2399788.0
+    },
+    {
+     "product_title": "Pen set Pastel",
+     "value": 3885663.0
+    },
+    {
+     "product_title": "Perfume - True Beauty",
+     "value": 3942881.0
+    },
+    {
+     "product_title": "Productivity Planner - Weekly Schedule",
+     "value": 1300492.0
+    },
+    {
+     "product_title": "Scented Fruits Candles",
+     "value": 3202507.0
+    },
+    {
+     "product_title": "Soft Plush Paw",
+     "value": 2453162.0
+    },
+    {
+     "product_title": "Soft Plushies",
+     "value": 658248.0
+    },
+    {
+     "product_title": "Soft Toy - Frog",
+     "value": 71033.0
+    },
+    {
+     "product_title": "Soft Toy - Large elephant",
+     "value": 1404273.0
+    },
+    {
+     "product_title": "Soft Toy - Lucky Clover Pig",
+     "value": 774738.0
+    },
+    {
+     "product_title": "Soft Toy - Mini Coconut",
+     "value": 2283676.0
+    }
+   ]
+  },
+  {
+   "error": null,
+   "fallbacks": [],
+   "label": "join customer_facts first_order_category",
+   "value": [
+    {
+     "first_order_category": "Bags & Totes",
+     "value": 1205.0
+    },
+    {
+     "first_order_category": "Candles & Fragrance",
+     "value": 2775.0
+    },
+    {
+     "first_order_category": "DIY & Craft Kits",
+     "value": 1767.0
+    },
+    {
+     "first_order_category": "Drinkware",
+     "value": 3166.0
+    },
+    {
+     "first_order_category": "Greeting Cards",
+     "value": 1159.0
+    },
+    {
+     "first_order_category": "Home Decor",
+     "value": 2382.0
+    },
+    {
+     "first_order_category": "Plushies & Soft Toys",
+     "value": 2214.0
+    },
+    {
+     "first_order_category": "Stationery & Diaries",
+     "value": 1132.0
+    }
+   ]
+  }
+ ]
+}

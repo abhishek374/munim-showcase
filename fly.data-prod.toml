@@ -1,0 +1,139 @@
+# Deploy: fly deploy -c fly.data-prod.toml
+app = "munim-data"
+primary_region = "iad"  # Virginia — closest Fly region to the self-owned Neon DB in us-east-2 (Ohio)
+
+[build]
+  dockerfile = "artifacts/data-service/Dockerfile"
+
+[env]
+  PORT = "8099"
+  # ── PROPOSED 8-Sep-2026, after the pandas engine was retired. Applied on
+  # dev (fly.data-dev.toml); left commented here for the founder to promote.
+  #
+  # Bound DuckDB explicitly rather than letting it size itself off the host.
+  # Its default thread count is the HOST's core count, not the cgroup quota —
+  # on shared-cpu-2x that is 8+ threads oversubscribing 2 vCPUs, each with
+  # its own hash-join buffers, inflating the memory tail for no throughput.
+  # Both allocations live inside this process's RSS, so they are the
+  # difference between the measured peak and the worst case.
+  #
+  # If METRIC_ENGINE is set as a Fly SECRET on this app, remove it: the
+  # service ignores it and logs a warning at startup for this release only.
+  # The DuckDB bounds are applied now (same values dev was measured with);
+  # memory_mb and concurrency below are promoted after dev runs a week.
+  DUCKDB_MEMORY_LIMIT = "768MB"
+  DUCKDB_THREADS = "2"
+  # Attached-file tables (uploads.py, 28-Sep-2026): the ONLY hosts this service
+  # will read a stored sheet from — the bucket the api-server writes to. A
+  # machine that does not hold an attached table loads it from the signed link
+  # the api-server sends (header x-upload-sources). A subdomain of a named
+  # host counts (bucket-style addresses). Unset = nothing is ever fetched.
+  UPLOAD_SOURCE_HOSTS = "fly.storage.tigris.dev,t3.storage.dev"
+  # MULTI-BRAND (release/brand-p5, docs/features/multi-brand.md): the demo
+  # (data/v3, still the default for every call without a brand) plus each
+  # /brand-data/<brand_id>/ folder whose brand.json says brand_id: <brand_id>.
+  # An empty volume serves the demo only. REQUIRES the Fly secret
+  # MUNIM_INTERNAL_TOKEN (same value as munim-intelligence): without it the
+  # service refuses to start. No MUNIM_DEFAULT_BRAND: the demo stays default.
+  MUNIM_BRANDS_ROOT = "/brand-data"
+
+# One brand_data volume per machine (each holds its own copy of the folders);
+# they must exist before the first deploy with this block.
+# ONE machine on prod since the multi-brand release (5-Oct-2026, d2c
+# "Claude outputs/prod-release/RUNBOOK.md"): POST /api/brand/refresh installs
+# a d2c delivery through munim-data.flycast, which reaches ONE machine, so a
+# second machine would keep serving the previous export. Scale back to two
+# only once an install reaches every machine.
+[mounts]
+  source = "brand_data"
+  destination = "/brand-data"
+
+[http_service]
+  internal_port = 8099
+  # false since 28-Sep-2026: the api-server reaches this app on its private
+  # address (http://munim-data.flycast), and with force_https every such
+  # request was answered 301 to an https address that has no certificate.
+  # This app has no public address, so there is no public http to protect.
+  force_https = false
+  # 2-Oct-2026: prod is a demo with no daily users, so it sleeps when idle like
+  # dev (fly.data-dev.toml): the proxy suspends both machines after a few idle
+  # minutes and resumes one on the next request (~1-3s; "suspend" keeps the
+  # warmed caches in memory). Was "off" / 1, which billed two 3 GB machines
+  # around the clock. For a live client or a demo, set back to "off" / 1.
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 0
+  # Explicit per-machine limits (5-Sep-2026 concurrency readout). Fly's
+  # default is 20 soft / 25 hard CONNECTIONS, which five open browser tabs
+  # (each holding several keep-alive sockets plus polling) exhaust — the
+  # proxy then queues everyone behind the slowest request. Counting
+  # requests instead; the ceiling is deliberately low because pandas under
+  # the GIL serialises work anyway — queueing at the proxy beats piling
+  # threads onto one interpreter and OOM-killing the machine.
+  [http_service.concurrency]
+    type = "requests"
+    # 7-Sep-2026: both machines were OOM-killed at 2048MB under the api-server's
+    # post-restart warm-up burst at 16/32. Halved so the burst queues at the proxy.
+    # Measured 7-Sep-2026 on a local instance BEFORE the memory round: 3.2GB
+    # resident at boot, 4.9GB after one pass over the web-flow endpoints, 5.9GB
+    # peak at 4 concurrent (two 503s). AFTER it (scripts/mem_probe.py): 1.5GB
+    # warm, 1.8GB after the pass, 2.7GB peak at 4 concurrent, no 503s.
+    soft_limit = 4
+    hard_limit = 8
+    # ── PROPOSED 8-Sep-2026 (founder promotes; dev is unchanged at 24/48).
+    #
+    # Both halves of the reason for 4/8 have expired. "pandas under the GIL
+    # serialises work anyway" is no longer true — DuckDB releases the GIL, so
+    # a second concurrent request now does work instead of waiting. And the
+    # OOM that halved 16/32 to 4/8 on 7-Sep happened at 5.9 GB resident; the
+    # same 48-endpoint load measured on the final tree peaks at 1.0 GB with 8
+    # full passes in flight (scripts/mem_probe.py --catalog --workers 8).
+    #
+    # So: back to the numbers that were halved, for the reason they were
+    # halved having gone. Still not Fly's default — 2 shared vCPUs mean a
+    # burst past ~16 in flight is better queued at the proxy than turned into
+    # threads, and v3.V3_HEAVY_CONCURRENCY=2 still gates the pandas-tail
+    # routes underneath either way.
+    #
+    # soft_limit = 16
+    # hard_limit = 32
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 2  # shared-cpu-2x is the smallest size that allows 4096MB
+  # First real prod deploy (1-Sep) still OOM-killed at 1024MB (anon-rss hit
+  # 876MB before the kill) — prod's warm-up burst apparently needs more
+  # headroom than dev's did. Bumping further with real margin this time.
+  # 7-Sep-2026: OOM-killed at 2048MB and again at 4096MB (exit 137) when the
+  # service needed ~5GB resident for the Web Flow board (5.9GB peak). Went to
+  # 8192MB/shared-cpu-4x for the day. The same day's memory round
+  # (metrics/web_flow.py shared base frame + bounded cache; see
+  # docs/features/metric-frame-caching.md "Memory discipline") brought the
+  # measured peak to 2.7GB at 4 concurrent board passes (1.9GB on pandas 3.0.5,
+  # landed later the same day), so back to 4096MB with ~1.4-2GB headroom. Do NOT go to 2048MB: the concurrent peak alone
+  # exceeds it. Re-measure with artifacts/data-service/scripts/mem_probe.py
+  # before changing this again.
+  #
+  # ── PROPOSED 8-Sep-2026 (founder promotes; applied on dev already).
+  # Re-measured on the final tree with scripts/mem_probe.py --catalog, all 48
+  # endpoints:
+  #
+  #     boot                    200 MB   (ready in 1.5s, first answer +0.05s)
+  #     warm-up settled         490 MB   (27s)
+  #     one sequential pass     792 MB settled / 980 MB peak
+  #     4 concurrent passes     892 MB settled / 908 MB peak
+  #     8 concurrent passes     920 MB settled / 1033 MB peak
+  #
+  # The 2.7 GB this file's note above quotes was the pre-retirement figure at
+  # 4 concurrent; it is 908 MB now. Worst case is the steady 920 MB plus one
+  # query taking the whole DUCKDB_MEMORY_LIMIT: 920 + 768 = ~1.7 GB, so 3072
+  # keeps the same ~1.4 GB margin 4096 gave the old peak. 2048 remains wrong
+  # for a NEW reason — it is under the theoretical worst case, not merely
+  # under the observed one.
+  #
+  # Promoted 8-Sep-2026 evening, same day as dev, on the founder's call: the
+  # arithmetic is identical on both machines and prod had served a full
+  # verified pass on this build. Concurrency (4/8 -> 16/32 above) still waits
+  # a week on dev. Re-measure rather than trusting these numbers if the data
+  # volume has moved.
+  memory_mb = 3072

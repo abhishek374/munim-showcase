@@ -1,0 +1,321 @@
+{
+  "config": "graph @ f86a796 — B: planner+answer gemini-3.6-flash, design review LOW, fall-over on @ 8a2956d (10-Sep)",
+  "updatedAt": "2026-09-10T13:41:41.272Z",
+  "questions": {
+    "alert-01": {
+      "verdict": "pass",
+      "score": 4,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.271Z"
+    },
+    "board-01": {
+      "verdict": "fail",
+      "score": 1,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "board-clean-control": {
+      "verdict": "pass",
+      "score": 5,
+      "runId": "2026-08-29-main-regression",
+      "engine": "graph",
+      "at": "2026-08-29T03:47:21.855Z"
+    },
+    "board-no-baseline": {
+      "verdict": "pass",
+      "score": 5,
+      "runId": "2026-08-29-shipgate-verify-t18",
+      "engine": "graph",
+      "at": "2026-08-29T03:47:46.095Z"
+    },
+    "board-sku-labels": {
+      "verdict": "pass",
+      "score": 4,
+      "runId": "2026-08-29-main-regression",
+      "engine": "graph",
+      "at": "2026-08-29T03:47:21.855Z"
+    },
+    "ds-kora": {
+      "verdict": "pass",
+      "score": 5,
+      "runId": "2026-08-29-main-regression",
+      "engine": "graph",
+      "at": "2026-08-29T03:47:21.855Z"
+    },
+    "ds-net": {
+      "verdict": "pass",
+      "score": 5,
+      "runId": "2026-08-29-main-regression",
+      "engine": "graph",
+      "at": "2026-08-29T03:47:21.855Z"
+    },
+    "ds-yela": {
+      "verdict": "pass",
+      "score": 5,
+      "runId": "2026-08-29-main-regression",
+      "engine": "graph",
+      "at": "2026-08-29T03:47:21.855Z"
+    },
+    "ex-chart-table": {
+      "verdict": "pass",
+      "score": 5,
+      "runId": "2026-08-29-main-regression",
+      "engine": "graph",
+      "at": "2026-08-29T03:47:21.855Z"
+    },
+    "ex-report": {
+      "verdict": "pass",
+      "score": 5,
+      "runId": "2026-08-29-main-regression",
+      "engine": "graph",
+      "at": "2026-08-29T03:47:21.855Z"
+    },
+    "ins-01": {
+      "verdict": "pass",
+      "score": 5,
+      "runId": "2026-08-29-main-regression",
+      "engine": "graph",
+      "at": "2026-08-29T03:47:21.855Z"
+    },
+    "ins-02": {
+      "verdict": "pass",
+      "score": 5,
+      "runId": "2026-08-29-main-regression",
+      "engine": "graph",
+      "at": "2026-08-29T03:47:21.855Z"
+    },
+    "ins-03": {
+      "verdict": "pass",
+      "score": 4,
+      "runId": "2026-08-29-shipgate-verify-t18",
+      "engine": "graph",
+      "at": "2026-08-29T03:47:46.095Z"
+    },
+    "multi-hop-compare": {
+      "verdict": "pass",
+      "score": 5,
+      "runId": "2026-08-29-main-regression",
+      "engine": "graph",
+      "at": "2026-08-29T03:47:21.855Z"
+    },
+    "rca-01": {
+      "verdict": "pass",
+      "score": 5,
+      "runId": "2026-08-29-main-regression",
+      "engine": "graph",
+      "at": "2026-08-29T03:47:21.855Z"
+    },
+    "rca-02": {
+      "verdict": "pass",
+      "score": 5,
+      "runId": "2026-08-29-shipgate-verify-t18",
+      "engine": "graph",
+      "at": "2026-08-29T03:47:46.095Z"
+    },
+    "rca-crossmetric": {
+      "verdict": "pass",
+      "score": 5,
+      "runId": "2026-08-29-main-regression",
+      "engine": "graph",
+      "at": "2026-08-29T03:47:21.855Z"
+    },
+    "rca-date-ambiguous": {
+      "verdict": "partial",
+      "score": 4,
+      "runId": "2026-08-29-main-regression",
+      "engine": "graph",
+      "at": "2026-08-29T03:47:21.855Z"
+    },
+    "alert-02": {
+      "verdict": "pass",
+      "score": 4,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "board-02": {
+      "verdict": "partial",
+      "score": 3,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "board-03": {
+      "verdict": "partial",
+      "score": 2,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "board-04": {
+      "verdict": "partial",
+      "score": 3,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "board-05": {
+      "verdict": "partial",
+      "score": 3,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "board-06": {
+      "verdict": "partial",
+      "score": 2,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "num-01": {
+      "verdict": "partial",
+      "score": 3,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "num-02": {
+      "verdict": "pass",
+      "score": 4,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "num-03": {
+      "verdict": "partial",
+      "score": 3,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "num-04": {
+      "verdict": "pass",
+      "score": 4,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "num-05": {
+      "verdict": "pass",
+      "score": 5,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "pulse-01": {
+      "verdict": "partial",
+      "score": 3,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "pulse-02": {
+      "verdict": "pass",
+      "score": 4,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "pulse-03": {
+      "verdict": "pass",
+      "score": 4,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "pulse-04": {
+      "verdict": "partial",
+      "score": 3,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "pulse-05": {
+      "verdict": "fail",
+      "score": 2,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "pulse-06": {
+      "verdict": "partial",
+      "score": 3,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "root-01": {
+      "verdict": "partial",
+      "score": 3,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "root-02": {
+      "verdict": "partial",
+      "score": 3,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "root-03": {
+      "verdict": "partial",
+      "score": 3,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "root-04": {
+      "verdict": "pass",
+      "score": 5,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "root-05": {
+      "verdict": "pass",
+      "score": 4,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "v4par-01": {
+      "verdict": "pass",
+      "score": 4,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "v4par-02": {
+      "verdict": "partial",
+      "score": 3,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "v4par-03": {
+      "verdict": "pass",
+      "score": 5,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "v4par-04": {
+      "verdict": "pass",
+      "score": 5,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    },
+    "v4par-05": {
+      "verdict": "fail",
+      "score": 0,
+      "runId": "2026-09-10-winner-B",
+      "engine": "graph",
+      "at": "2026-09-10T13:41:41.272Z"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "call": "{\"dateRange\":{\"lastNDays\":30},\"dimension\":[\"adset_name\"],\"metric\":\"roas\",\"table\":\"meta_ads\"}",
+    "label": "meta_ads.roas by adset_name (last 30d)",
+    "status": "ok",
+    "rows": [
+      {
+        "adset_name": "Advantage+ · Catalogue",
+        "value": 2.0688476104034303
+      },
+      {
+        "adset_name": "Broad · Drinkware",
+        "value": 1.4482421209104424
+      },
+      {
+        "adset_name": "Interest · Home décor",
+        "value": 2.5788503431464833
+      },
+      {
+        "adset_name": "Interest · Journaling and stationery",
+        "value": 1.8192823073748772
+      },
+      {
+        "adset_name": "Lookalike 3% · Purchasers",
+        "value": 2.1645970853662426
+      },
+      {
+        "adset_name": "Retarget 30d · Added to cart",
+        "value": 3.5520421430773563
+      },
+      {
+        "adset_name": "Retarget 7d · Viewed product",
+        "value": 4.258083185560801
+      }
+    ]
+  },
+  {
+    "call": "{\"dateRange\":{\"lastNDays\":30},\"dimension\":[\"adset_name\"],\"metric\":\"meta_spend\",\"table\":\"meta_ads\"}",
+    "label": "meta_ads.meta_spend by adset_name (last 30d)",
+    "status": "ok",
+    "rows": [
+      {
+        "adset_name": "Advantage+ · Catalogue",
+        "value": 894628
+      },
+      {
+        "adset_name": "Broad · Drinkware",
+        "value": 1173232
+      },
+      {
+        "adset_name": "Interest · Home décor",
+        "value": 409009
+      },
+      {
+        "adset_name": "Interest · Journaling and stationery",
+        "value": 477391
+      },
+      {
+        "adset_name": "Lookalike 3% · Purchasers",
+        "value": 783975
+      },
+      {
+        "adset_name": "Retarget 30d · Added to cart",
+        "value": 223809
+      },
+      {
+        "adset_name": "Retarget 7d · Viewed product",
+        "value": 297191
+      }
+    ]
+  },
+  {
+    "call": "{\"dateRange\":{\"lastNDays\":30},\"metric\":\"meta_spend_below_breakeven\",\"table\":\"meta_ads\"}",
+    "label": "meta_ads.meta_spend_below_breakeven (last 30d)",
+    "status": "ok",
+    "value": 1650623
+  }
+]

@@ -1,0 +1,237 @@
+# Deploy: fly deploy -c fly.intelligence-dev.toml
+app = "munim-dev"
+primary_region = "iad"  # Virginia — closest Fly region to the self-owned Neon DB in us-east-2 (Ohio)
+
+[build]
+  dockerfile = "artifacts/api-server/Dockerfile"
+
+[env]
+  NODE_ENV = "development"
+  PORT = "8080"
+  # The data service over Fly's PRIVATE network (28-Sep-2026, dev first):
+  # munim-data-dev.flycast is a private address inside the organisation,
+  # served by Fly's proxy, so it still wakes the suspended machine and still
+  # spreads requests over both. Plain http: the traffic never leaves Fly's
+  # network, and there is no certificate for a .flycast name.
+  #
+  # Why 1-Sep failed: that was munim-data-dev.internal, which connects
+  # STRAIGHT to the machine over IPv6, and the data service listens on IPv4
+  # only (uvicorn --host 0.0.0.0) — ECONNREFUSED from a running machine,
+  # ETIMEDOUT from a stopped one. Measured again 28-Sep from this app:
+  # .internal 12 of 12 refused; .flycast connected every time.
+  #
+  # munim-data-dev has NO public address since 28-Sep-2026 (it was removed
+  # once this line had been live and checked). A laptop or an agent session
+  # reaches it through a tunnel — AGENTS.md, "Reaching the data services".
+  DATA_SERVICE_URL = "http://munim-data-dev.flycast"
+  # Ask harness flags — keep identical to fly.intelligence-prod.toml unless an
+  # experiment is running on dev, and say so in the ledger label. Found
+  # 14-Sep-2026: design review had never been on in dev or prod, only in evals.
+  ASK_DESIGN_REVIEW = "on"
+  # ROUTER ON in dev (Abhishek, 15-Sep-2026): measured in the three-way test
+  # (eval/ask-munim/runs/2026-09-15-threeway): 0 wrong planner skips, edit
+  # turns cheapest and fastest of the three architectures. Prod follows after
+  # dev soak. ASK_ROUTER_WHY_AGENT / ASK_AGENT_VERIFY stay off pending the
+  # root-cause comparison (runs/2026-09-15-rca-flex).
+  ASK_ROUTER = "on"
+  # Board/pulse proposals in the WORKFLOW (the inline Ask-page proposal, planner
+  # skip for minor edits) plus the two new agent handoffs (unanswered contract
+  # items after the revise pass; user pushback). Dev experiment, 15-Sep-2026.
+  # ASK_AGENT_RECOVERY_AFTER stays at its default 2 until 1-vs-2 is measured.
+  ASK_WORKFLOW_PROPOSALS = "on"
+  ASK_AGENT_ON_GAPS = "on"
+  ASK_AGENT_ON_PUSHBACK = "on"
+  # The agent's finish/validator checks (finish must cite real evidence per
+  # contract item; why-questions need the investigation or a normal verdict;
+  # a data-missing validator finding re-enters the loop once). On in dev now
+  # that the agent handles recovery, pushback and gaps (Abhishek, 15-Sep-2026).
+  ASK_AGENT_VERIFY = "on"
+  # Retry resumes a failed run from its LangGraph checkpoint (POST /api/ask/resume)
+  # instead of re-planning and re-fetching. Checkpoints live in the shared Neon
+  # (schema ask_graph), released on success, swept after 14 days. Dev only for now.
+  ASK_CHECKPOINTER = "postgres"
+  # Agent loop budget, raised a little (16-Sep): 8% of agent-only turns in the
+  # three-way test stopped on the budget (defaults 10 turns / 14 tool calls).
+  ASK_AGENT_MAX_TURNS = "12"
+  ASK_AGENT_MAX_TOOL_CALLS = "18"
+  # Workflow planner profile_table fallback (Abhishek, 16-Sep-2026): when the
+  # first plan hits a semantic-layer gap (undeclared table, no fitting metric),
+  # profile up to 2 real tables (structure only, no figures) and replan once.
+  # Code-triggered, so normal questions never pay for it.
+  ASK_WORKFLOW_PROFILE_TABLE = "on"
+  # EXPERIMENT (Abhishek, 15-Sep-2026): anomaly gate v2 with the strict RCA
+  # policy, on dev only. Strict beat deviation in the 15-Sep three-way test
+  # (eval/ask-munim/runs/2026-09-15-threeway); the broken-sentence fix
+  # (fix/ask-post-answer-rewrites) is in. Prod stays off until the gate on/off
+  # check on the same questions passes. Remove both lines to end the experiment.
+  ASK_GATE_V2 = "on"
+  ASK_GATE_RCA_POLICY = "strict"
+  # LLM-steered RCA drill-down (Abhishek, 16-Sep-2026 evening), dev AND prod.
+  # Measured in the 15-Sep three-way test: steer on 5.0 vs off 4.33 (3 chains,
+  # 6 turns), 4.86 vs 5.16 cents, p50 +15 s. Bounded inside rca-graph.ts, not by
+  # the agent budget: at most 3 steering calls and 12 probe executor calls, no
+  # repeated probe, and the model only picks from a code-built allowlist.
+  # ASK_RCA_STEER_ACTIONS stays OFF — it would add LLM calls to the unattended
+  # Actions background pass.
+  ASK_RCA_STEER = "on"
+  # RCA key drivers, change points, the regime-aware gate and the per-brand
+  # dimension profile (Abhishek, 5-Oct-2026; .agents/specs/rca-augmented-analytics.md
+  # §12–§15), DEV ONLY. No LLM call is added: each is code plus data-service
+  # calls. Checked on PilotStore's evidence and three narrated questions
+  # (eval/ask-munim/runs/2026-10-05-rca-known/README.md); not yet through the
+  # Sonnet-judged bank, so prod stays off. Remove the four lines to end it.
+  ASK_RCA_KEY_DRIVERS = "on"
+  ASK_RCA_CHANGE_POINTS = "on"
+  ASK_GATE_REGIMES = "on"
+  ASK_RCA_DRIVER_PROFILE = "on"
+  # Price / availability / demand for the product RCA names (spec §16), DEV ONLY.
+  # Evidence-checked on PilotStore; no narrated run yet. Needs ASK_RCA_KEY_DRIVERS.
+  ASK_RCA_LEVERS = "on"
+  # What a dated event did to the metric (spec §17; Abhishek, 6-Oct-2026), DEV ONLY.
+  # No LLM call. Narrated on PilotStore: GoKwik from 5 Aug and Friendship Day both
+  # read "no measurable effect" with the measured figures
+  # (eval/ask-munim/runs/2026-10-05-rca-events/README.md). Prod stays off.
+  ASK_RCA_EVENTS = "on"
+  # Value discovery for the WORKFLOW (Abhishek, 16-Sep-2026 night), dev AND prod.
+  # When a plan filters on a value the column does not hold, a fuzzy search over
+  # the real data (data service /data/v3/values/search) resolves it: one match
+  # at >= 0.90 is substituted in code with no LLM call, several ask the user
+  # which one, and a failed or empty lookup leaves the plan exactly as before.
+  # Max 3 lookups per plan, 1.5 s each. The agent's distinct_values uses the same
+  # search. Covers high-cardinality columns (SKU names, customers, campaigns)
+  # that no prompt carries.
+  ASK_VALUE_DISCOVERY = "on"
+  # SWITCHED ON 28-Sep-2026 (Abhishek: "switch these on, do whatever testing is
+  # needed"), dev AND prod. Built 27-Sep behind flags that nothing turned on;
+  # measured in eval/ask-munim/runs/2026-09-28-switch-on (README there), each
+  # flag as the ONLY difference between two arms, 101 answers.
+  # Attached CSV/XLSX as a session table (T11): ON HERE, OFF IN PROD. The
+  # file's list filters in the executor, never through the model: 9 of 9 right
+  # with it on; off failed the 60-SKU list and the sheet total. A session table
+  # lives in the memory of the data-service machine that registered it, so the
+  # parsed sheet is also kept in the bucket and every request carries a signed
+  # link to it: a machine that does not hold the table loads it first. Prod
+  # stays off until that is checked here with both munim-data-dev machines up.
+  ASK_UPLOAD_TABLES = "on"
+  # Dependent plan steps (T7): "the days of cover of the 5 SKUs that grew
+  # most". 5 of 5 two-step questions right with it on (after the two fixes the
+  # run forced: the named-day rule and the rollup-row guard); off got 2 of 5.
+  ASK_PLAN_DEPENDENT_STEPS = "on"
+  # Standing-context marker: PARTIAL. It marks a snapshot fact about half the
+  # time it should (1 of 2; the first wording managed 0 of 3) and never
+  # over-marks. On because it costs nothing and is right when it fires — it is
+  # not a guarantee, and the validator does not check it.
+  ASK_STANDING_CONTEXT_MARKER = "on"
+  # Default same-units comparison for period answers + metric gotchas in the prompts (default-comparison.ts;
+  # eval/ask-munim/runs/2026-10-09-default-comparison{,-regression}/README.md)
+  ASK_DEFAULT_COMPARISON = "on"
+  ASK_METRIC_GOTCHAS = "on"
+  # Actions root clustering (T4), dev AND prod (28-Sep-2026). A group forms
+  # only under the row the investigation is about (the store's own row), and
+  # a SKU joins only when that investigation names it. On the live rows of
+  # 28-Sep no group forms, so nothing changes on screen until one does.
+  ACTIONS_CLUSTER = "on"
+  # Board index and board reads for Ask (ASK_BOARD_INDEX), and the summaries per
+  # board and across boards that replace the Actions list (ACTIONS_BOARD_SUMMARY),
+  # dev AND prod (founder, 20-Nov-2026). Eval: general-board-5 3.5/5 -> 4.5/5,
+  # control held (eval/ask-munim/runs/2026-11-19-board-index/README.md). The
+  # summaries add one flex call per board and one overall per actions pass.
+  ASK_BOARD_INDEX = "on"
+  ACTIONS_BOARD_SUMMARY = "on"
+  # Answer layout and business scorecard (founder, 20-Nov-2026): every answer
+  # leads with the verdict and one action, then "• " insight lines
+  # (ASK_ANSWER_LAYOUT); a question about the business as a whole gets the
+  # code-built scorecard: latest day vs a week earlier, month to date vs the
+  # same days last month, target pace (ASK_SCORECARD). Eval: answer-format-8
+  # 4.0 -> 6.5 of 8, format 1.9 -> 3.0 of 5
+  # (eval/ask-munim/runs/2026-11-20-answer-format/README.md).
+  ASK_ANSWER_LAYOUT = "on"
+  ASK_SCORECARD = "on"
+  # 7-Sep-2026: the dev data service now auto-suspends when idle
+  # (fly.data-dev.toml). The in-process materialization scheduler and the
+  # startup warming pass would otherwise wake it every tick / every deploy
+  # for nobody; dev boards read through on demand instead (read-through.ts
+  # computes a missing snapshot when someone actually opens the board).
+  # Prod keeps both on (fly.intelligence-prod.toml). Flip back for demos.
+  MATERIALIZATION_SCHEDULER = "off"
+  MATERIALIZATION_STARTUP_WARM = "off"
+  # Dev shares prod's Neon: while this machine is up, its 2s worker poll keeps
+  # the database awake too. Same soft-off as prod (fly.intelligence-prod.toml).
+  DB_BACKGROUND_TIMERS = "off"
+  # MULTI-BRAND (release/brand-p5, docs/features/multi-brand.md): the demo plus
+  # every brand folder under /brand-data (/brand-data/<brand_id>/brand.json,
+  # semantic_overlay.json, business_context.md, capabilities.json), the same
+  # folders munim-data-dev serves. A request's brand is the signed-in user's
+  # (users.brand_id, else users.default_brand_id, else the demo). Brand
+  # snapshot keys stay namespaced "brand:<id>:", so nothing a brand writes
+  # surfaces on the demo or on prod through the shared Neon. Secrets this mode
+  # needs (Fly secrets, never here): MUNIM_INTERNAL_TOKEN (same value as
+  # munim-data-dev), and for d2c sign-in / refresh / admin: MUNIM_SSO_SECRET,
+  # MUNIM_BRAND_REFRESH_TOKEN, ADMIN_API_TOKEN. MUNIM_BRAND_DIR / MUNIM_BRAND_ID
+  # are single-brand settings and must not be set alongside the root.
+  MUNIM_BRANDS_ROOT = "/brand-data"
+  # The d2c control plane (Settings, Business profile, Sources) linked from the
+  # left menu for brand users (feat/brand-nav-polish). Not a secret.
+  CONTROL_PLANE_URL = "https://munim-d2c-web-dev.fly.dev"
+  # Ask v2 roles, dev only (feat/ask-roles). Prod stays off.
+  ASK_ROLES = "on"
+  # The per-issue answer check, dev only (feat/ask-issue-check, 5-Oct-2026):
+  # one TypeSafe Jev request after finalize records each issue's probability
+  # and sentence on result.review.issueCheck and the "issue-check" ledger row,
+  # and changes nothing. Prod stays off. Needs the Fly secret TYPESAFE_API_KEY;
+  # without it the check is skipped ("no-key") and answers are unchanged.
+  ASK_ISSUE_CHECK = "shadow"
+  # The Ask rulebook, dev only (feat/ask-rulebook, 5-Oct-2026): one Jev request
+  # after finalize scores the answer on every rule of ask-rulebook.v1.json and
+  # records per-rule probabilities, routes and what the router would do on
+  # result.review.rulebook and the "rulebook-check" ledger row; the answer and
+  # the prompt are unchanged. It supersedes the issue check (whose node is then
+  # not visited). Prod stays off. Same TYPESAFE_API_KEY secret.
+  ASK_RULEBOOK = "shadow"
+  # PilotStore Ask root-cause fixes 3 and 5, dev only (fix/close-and-context, 6-Oct-2026; close-context.ts).
+  # ASK_EVIDENCE_CLOSE: the answer's closing step is decided from the executed record (lever readings,
+  # ranked rows, a breakdown) and is optional; no forced owner action. ASK_CONTEXT_HYGIENE: the answer
+  # prompt drops the brand context's [inferred] lines, tells one story about stores and channels, and
+  # names metrics by display name (no table ids). Brand mode only. Prod stays off.
+  ASK_EVIDENCE_CLOSE = "on"
+  ASK_CONTEXT_HYGIENE = "on"
+  # Dev shares prod's Neon, so its pulse and digest schedulers would register
+  # prod's enabled pulses and send them a second time (4-Oct-2026). Off here:
+  # no scheduled pulse/digest job registers on this server. Prod leaves it
+  # unset (default on). Manual sends still work; to fence them to test phones,
+  # set WHATSAPP_TEST_ALLOWLIST (comma-separated numbers) as a Fly secret.
+  DELIVERY_SCHEDULER = "off"
+
+[mounts]
+  source = "brand_data"
+  destination = "/brand-data"
+
+# Dev doesn't need to stay always-on — this instance's WhatsApp prefix
+# (whatsapp-auth/development) isn't the one carrying real pairing/traffic.
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  # Explicit per-machine limits (5-Sep-2026 concurrency readout). Fly's
+  # default is 20 soft / 25 hard CONNECTIONS, which five open browser tabs
+  # (each holding several keep-alive sockets plus polling) exhaust — the
+  # proxy then queues everyone behind the slowest request. Counting
+  # requests, with room for a Node event loop that mostly waits on the
+  # database and the data service, keeps small teams out of the queue.
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 60
+    hard_limit = 120
+
+[[vm]]
+  cpu_kind = "shared"
+  # WhatsApp reconnect/app-state resync is synchronous Signal-protocol crypto
+  # work — on a single core it blocked the event loop badly enough that plain
+  # page loads took 15-40s during a resync burst (1-Sep). 2 cores absorbs it.
+  cpus = 2
+  # 512MB left only ~74MB headroom once WhatsApp's key cache warmed up
+  # (409/512 MiB observed 1-Sep). Bumping for margin while the lazy-load
+  # auth-store fix (reduces the cache's steady-state size) is in progress.
+  memory_mb = 1024

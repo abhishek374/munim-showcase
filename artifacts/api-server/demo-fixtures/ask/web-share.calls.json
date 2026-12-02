@@ -1,0 +1,23 @@
+[
+  {
+    "call": "{\"dateRange\":{\"end\":\"2026-08-08\",\"start\":\"2026-08-08\"},\"dimension\":[\"channel\"],\"metric\":\"net_sales\",\"table\":\"v4_trading_day\"}",
+    "label": "v4_trading_day.net_sales by channel (2026-08-08)",
+    "status": "ok",
+    "rows": [
+      {
+        "channel": "STORES",
+        "value": 7950451
+      },
+      {
+        "channel": "web",
+        "value": 1161743
+      }
+    ]
+  },
+  {
+    "call": "{\"dateRange\":{\"end\":\"2026-08-08\",\"start\":\"2026-08-08\"},\"metric\":\"net_sales\",\"table\":\"v4_trading_day\"}",
+    "label": "v4_trading_day.net_sales (2026-08-08)",
+    "status": "ok",
+    "value": 9112194
+  }
+]

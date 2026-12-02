@@ -1,0 +1,203 @@
+{
+ "question": "Can you show me the daily net sales trend during our peak week in August?",
+ "dataDay": "2026-10-01",
+ "lastMetricCalls": [
+  {
+   "table": "derived",
+   "derived": {
+    "name": "august_daily_sales",
+    "definition": "Daily net sales in August 2024 with dim_date occasion information",
+    "query": {
+     "steps": [
+      {
+       "dateRange": {
+        "end": "2024-08-31",
+        "start": "2024-08-01"
+       },
+       "joins": [
+        {
+         "to": "dim_date",
+         "on": [
+          "date"
+         ],
+         "select": [
+          "occasion_code",
+          "occasion_phase",
+          "weekday"
+         ]
+        }
+       ],
+       "compute": [
+        {
+         "name": "m",
+         "expr": {
+          "args": [
+           "date"
+          ],
+          "fn": "month"
+         }
+        },
+        {
+         "expr": {
+          "args": [
+           "date"
+          ],
+          "fn": "year"
+         },
+         "name": "y"
+        }
+       ],
+       "where": [
+        {
+         "op": "eq",
+         "column": "grain_level",
+         "value": "network"
+        }
+       ],
+       "groupBy": [
+        "date"
+       ],
+       "name": "august_sales",
+       "measures": [
+        {
+         "column": "net_sales_inr",
+         "agg": "SUM",
+         "name": "net_sales_inr"
+        },
+        {
+         "agg": "SUM",
+         "column": "baseline_inr",
+         "name": "baseline_inr"
+        }
+       ],
+       "from": "agg_trading_day"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "table": "derived",
+   "derived": {
+    "name": "august_dim_date",
+    "definition": "August dates in dim_date with occasion details",
+    "query": {
+     "steps": [
+      {
+       "dateRange": {
+        "start": "2024-08-01",
+        "end": "2024-08-31"
+       },
+       "groupBy": [
+        "date",
+        "weekday",
+        "occasion_code",
+        "occasion_phase",
+        "holiday_name"
+       ],
+       "name": "aug_dates",
+       "from": "dim_date"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "table": "derived",
+   "derived": {
+    "name": "august_occasions",
+    "definition": "Occasion codes and phases in dim_date for August",
+    "query": {
+     "steps": [
+      {
+       "where": [
+        {
+         "op": "is_not_null",
+         "column": "occasion_code"
+        }
+       ],
+       "groupBy": [
+        "date",
+        "weekday",
+        "occasion_code",
+        "occasion_phase",
+        "holiday_name"
+       ],
+       "from": "dim_date",
+       "name": "occ"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "table": "derived",
+   "derived": {
+    "name": "august_occasions_filtered",
+    "definition": "August dates occasion codes and phases",
+    "query": {
+     "steps": [
+      {
+       "name": "aug_occ",
+       "where": [
+        {
+         "column": "occasion_code",
+         "op": "is_not_null"
+        }
+       ],
+       "from": "dim_date",
+       "dateRange": {
+        "start": "2024-08-01",
+        "end": "2024-08-31"
+       },
+       "groupBy": [
+        "date",
+        "weekday",
+        "occasion_code",
+        "occasion_phase",
+        "holiday_name"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "table": "derived",
+   "derived": {
+    "name": "august_fact_order_sales",
+    "definition": "Daily net sales in August 2024 from fact_order",
+    "query": {
+     "steps": [
+      {
+       "name": "fo_aug",
+       "measures": [
+        {
+         "name": "net_sales_inr",
+         "agg": "SUM",
+         "column": "net_sales_inr"
+        },
+        {
+         "agg": "COUNT_DISTINCT",
+         "name": "order_count",
+         "column": "order_id"
+        }
+       ],
+       "from": "fact_order",
+       "groupBy": [
+        "order_date"
+       ],
+       "orderBy": [
+        "order_date"
+       ],
+       "dateRange": {
+        "start": "2024-08-01",
+        "end": "2024-08-31"
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
